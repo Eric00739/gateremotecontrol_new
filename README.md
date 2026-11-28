@@ -43,7 +43,7 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 - `src/app/`：Next.js App Router 路由与元数据。
 - `src/components/`：首页、询盘、导航和内容组件。
 - `src/i18n/`：六种语言词典；以 `en.ts` 为键结构基准。
-- `src/data/`：兼容性、博客、服务页和站点数据。博客索引使用 `blog.ts` 的元数据，正文独立在 `blog-content.ts`；正文完整性在构建时检查。
+- `src/data/`：兼容性、博客、服务页和站点数据。博客索引使用 `blog.ts` 的元数据，正文独立在 `blog-content.ts`，4 篇核心采购指南的五语译文在 `blog-translations/`；正文完整性与链接在构建时检查。
 - `public/`：静态图片和视频；素材存在不代表公司归属或场景已核验。
 - `src/data/visuals.ts`：首页与质量页的视频帧配置、时间点、本地化 alt 键及响应式图片路径；来源记录见 `public/images/video/README.md`。
 - `src/data/generated-visuals.ts`：产品、应用、服务页与博客的 AI 示意图配置；提示词、原图校验和与处理方式见 `public/images/generated/`。
@@ -98,7 +98,7 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 
 品牌页的正文、摘要、核对清单和 FAQ 由六套词典的 `brandPage` 提供；FAQ 可见内容与结构化数据使用同一份文案。技术型号和频率是核对线索，不能改写成已经验证的兼容承诺。
 
-博客目前只发布英文正文。六语目录链接到英文原文，保留的非英文文章 URL 继续 `noindex,follow` 并 canonical 到英文。全文翻译完成后再调整收录和 hreflang。
+首页与博客中 4 篇核心采购指南（`same-shell-hidden-downgrade-remote-manufacturing-quality`、`third-party-rf-remote-brand-receiver-pairing`、`rf-remote-wholesale-price-cost-drivers`、`why-universal-remote-cannot-copy`）已发布六语正文，开放自规范 canonical、六语及 `x-default` hreflang 并纳入 sitemap；其余 22 篇技术文章目前仍只发布英文正文，非英文入口继续 `noindex,follow` 并 canonical 到英文，待后续翻译完成后再调整收录。
 
 2026-10-05 完成 18 篇英文博客的内容与事实修订，保留原布局、字体、发布日期、URL 和旧章节锚点。逐篇主要修正、资料入口及验证记录见 [BLOG_CONTENT_REVIEW.md](BLOG_CONTENT_REVIEW.md)；9 张修订概念图的提示词与校验和见 [reviewed-visuals.json](public/images/blog/reviewed-visuals.json)。导出检查覆盖正文资料链接、稳定锚点和邮件提问入口。
 

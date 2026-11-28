@@ -1,6 +1,8 @@
 # WindChord Remote 网站改造执行计划
 
-最新状态（2026-10-20）：第一性原理复盘后的手机首屏性能、首页去重、正文字号和依赖安全修补已按所有者授权直接发布，业务提交 `7001315` 的 GitHub Pages build/deploy 成功。见第 27 节。
+最新状态（2026-11-28）：已完成服务端组件拆分与全局 `I18nProvider` 瘦身、字体与对比度修复、Next.js 升级至 `16.4.6`、六语 36 个主要页面标题/摘要精简、首页 `FAQPage` 结构化数据补齐，以及 4 篇核心采购指南的五语翻译与收录接入（`d56aa67` 已推送至 `main`，GitHub Pages 部署状态待线上核对）。
+
+此前状态（2026-10-20）：第一性原理复盘后的手机首屏性能、首页去重、正文字号和依赖安全修补已按所有者授权直接发布，业务提交 `7001315` 的 GitHub Pages build/deploy 成功。见第 27 节。
 
 本地待发布（2026-10-06）：已按所有者明确的两条获客业务重写六语核心销售文案，并实现定制项目／品牌替代双询盘入口。lint、静态构建、导出校验和六语浏览器检查通过；本批未提交、推送或部署。文案与验收见 `COPY_POSITIONING_REVIEW.md` 和第 26 节。下方发布状态仍为此前版本。
 
@@ -65,19 +67,19 @@
 
 真实图片由站点所有者后续提供。图片到位前，工厂区域应采用真实可核验的文字流程，或暂时隐藏图库，不能继续把未确认图片称为 “Factory Evidence”。
 
-## 2. 当前技术事实（2026-10-06）
+## 2. 当前技术事实（2026-11-28）
 
-- 项目使用 Next.js `16.4.2` 和 App Router，依赖声明为 `^16.4.2`（2026-10-20 升级，见第 27 节）。
+- 项目使用 Next.js `16.4.6` 和 App Router，依赖声明为 `^16.4.6`（2026-11-28 升级）。
 - `next.config.mjs` 设置了 `output: 'export'`，当前产物是纯静态网站。
 - 当前部署在 GitHub Pages，运行时没有 Next.js API Route、Server Action 或服务端文件上传能力。
-- 本地化页面由 `src/app/[locale]/layout.tsx` 统一包裹 `LeadModalProvider`，子页面没有重复 Provider；旧英文入口通过 `LegacyEnglishShell` 保留自己的 Provider。
-- 当前本地首页依次展示双业务首屏、两条采购路径、产品分类、品牌替代参考、样品与订单流程、现有生产场景、应用、指南、FAQ 和双 CTA（2026-10-20 移除与流程重复的“订单准备”区块）。定制路径覆盖 RF 遥控器、接收器／控制器及汽车遥控器项目；品牌替代路径面向门与车库遥控器采购。旧 `FactoryEvidenceSection`、`StatsSection`、`QualitySection`、`OemOdmSection` 已删除；未恢复工厂证据图库。
+- 本地化页面由 `src/app/[locale]/layout.tsx` 统一包裹 `LeadModalProvider` 与精简后的 `I18nProvider`（仅向客户端传递 `header` 与 `leadModal`），子页面没有重复 Provider；旧英文入口通过 `LegacyEnglishShell` 保留自己的 Provider。
+- 当前本地首页依次展示双业务首屏、两条采购路径、产品分类、品牌替代参考、样品与订单流程、现有生产场景、应用、指南、FAQ 和双 CTA。纯展示区块已改为 Server Components，仅将视频延迟挂载（`HeroVideo`）、搜索表格（`CompatibilitySearchTable`）、FAQ 手风琴（`FaqAccordion`）、品牌参考（`BrandReferences`）、导航与询盘弹窗保留为客户端组件。旧 `FactoryEvidenceSection`、`StatsSection`、`QualitySection`、`OemOdmSection` 已删除；未恢复工厂证据图库。
 - 首页公开矩阵只有 4 条兼容性记录，兼容性详情数据只有 6 个品牌；新增的 42 个品牌询盘参考不代表已确认兼容或现货，见第 22 节。
 - 询盘支持 WhatsApp、`mailto:` 和复制内容，无附件选择器或站内上传；需求预填、草稿生命周期和邮箱要求见 README。
-- 六套词典通过 `Record<Locale, Dictionary>` 以英文键结构执行构建时类型检查；品牌详情与目录卡片使用 `brandPage.brands` 的本地化文案，FAQ 可见内容与结构化数据同源。明显西班牙语乱码已修正，未完成母语审核。
+- 六套词典通过 `Record<Locale, Dictionary>` 以英文键结构执行构建时类型检查；六语 36 个主要页面 title ≤ 65 字符、description ≤ 160 字符；品牌详情与目录卡片使用 `brandPage.brands` 的本地化文案，首页与品牌页 FAQ 可见内容与 `FAQPage` 结构化数据同源。明显西班牙语乱码已修正，未完成母语审核。
 - 普通询盘入口在每套词典共用 `inquiryCta`，英文为 `Start an Inquiry`；目录、定制与品牌替代保留专用动作。当前本地首屏两个按钮分别打开 `oem` 和 `compatibility` 询盘，两张业务卡另保留现有服务页浏览链接；通用入口使用 `quote`。表单提示随需求类型更新，导航 Contact 指向现有页脚联系方式。
-- 博客元数据在 `src/data/blog.ts`，正文在 `src/data/blog-content.ts`，构建执行正文完整性检查；不为未核实文章编造日期。
-- `npm run build` 还执行旧 URL 重定向生成、HTML 语言修正、六语 sitemap/robots 静态文件生成及 `scripts/verify-export.mjs`；当前本地校验包含 98 个 sitemap URL（72 个主要页面与 26 篇英文文章）、43 条旧重定向及六语博客完整目录中的全部英文文章链接。首页另检查双业务直接询盘及每张卡的类型／链接对应。品牌与联系方式以 `src/data/site.ts` 为准；最终更名验收与发布凭证见 `BRAND_UPDATE_REVIEW.md`。
+- 博客元数据在 `src/data/blog.ts`，英文正文在 `src/data/blog-content.ts`，4 篇核心采购指南的五语译文在 `src/data/blog-translations/`；构建执行正文完整性与锚点/链接检查，不为未核实文章编造日期。
+- `npm run build` 还执行旧 URL 重定向生成、HTML 语言修正、六语 sitemap/robots 静态文件生成及 `scripts/verify-export.mjs`；当前本地校验包含 118 个 sitemap URL（72 个主要页面、26 篇英文文章与 4 篇核心指南的 20 个多语言版本）、265 条尾斜杠重定向、43 条旧重定向、168 条 FAQ 及六语博客完整目录中的全部文章链接。首页另检查双业务直接询盘及每张卡的类型／链接对应。品牌与联系方式以 `src/data/site.ts` 为准；最终更名验收与发布凭证见 `BRAND_UPDATE_REVIEW.md`。
 - 首页视频、生产场景区域与质量页使用所有者指定的视频帧，通过 `EditorialImage` 及 `src/data/visuals.ts` 管理；来源与处理记录见第 16 节及 `public/images/video/README.md`，不作为公司归属证据。产品、应用、OEM、目录、兼容性及博客使用第 17、22 节的 AI 示意图，通过 `GeneratedImage` 和 `src/data/generated-visuals.ts` 管理。
 
 任何执行模型开始写代码前，必须重新核查这些事实，不得把本计划当作永远正确的代码快照。

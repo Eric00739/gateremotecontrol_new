@@ -28,10 +28,10 @@ sitemap 修复阶段收尾时，同一工作区的聊天“翻译并发布遥控
 | P1 | Search Console 收录与搜索表现 | 提交或检查根 sitemap 的读取状态；查看未收录原因、Google 选择的 canonical、实际搜索词和目标市场表现 |
 | P1 | 真实产品详情 | 按执行计划 D4/B05，先准备 3–5 个真实系列：编号、频率、协议、适用接收器、图片及确认过的商业条件，再建立详情页 |
 | P1 | 公司与作者身份 | 公司名称与品牌已发布；按 D1/D5/B04 补可公开核验的工厂关系、联系人、完整地址和审核过的法律文本，再扩充 About/Contact |
-| P2 | 标题长度 | 首次检查旧品牌版本有 16 页超过 65 字符线索；更名后需重新测量，不能沿用旧计数。后续保留主题与型号，按实际展示评估冗余词 |
+| 已完成 | 标题与摘要长度 | 2026-11-28 已精简六语 36 个主要页面的 `title`（≤ 65 字符）与 `description`（≤ 160 字符），并补齐各页 `openGraph.images`、`twitter: summary_large_image` 及首页 `FAQPage` JSON-LD |
 | P2 | 博客目录摘要 | 首次检查的五种非英文目录摘要为 174–203 字符，是历史测量。后续复核当前摘要，压缩重复说明并保持搜索与社交摘要同源 |
-| P2 | 尾斜杠旧链接 | 首次检查 `/en/` 返回 404，规范 `/en` 正常。先从 Search Console 或真实外链确认需求，并重新核对正式响应，再补具体重定向；本轮未做迁移 |
-| P2 | 多语言文章 | 当前正文只有英文；非英文文章入口保留 `noindex,follow` 并 canonical 到英文。完整翻译及审核前不加入 sitemap 或文章 hreflang |
+| 已完成 | 尾斜杠旧链接 | PR `#2`（`9d2c679`）已补齐 265 条尾斜杠重定向至无斜杠规范页 |
+| 进行中 | 多语言文章 | 4 篇核心采购指南已完成五语翻译并接入六语 sitemap（共 118 条 URL）与 `hreflang`；其余 22 篇文章保留 `noindex,follow` 并 canonical 到英文，待后续翻译及审核后再开放收录 |
 | P2 | 性能与搜索结果展示 | 发布后测代表页面的移动性能，并用 Rich Results Test 检查文章；本次未运行新的 Lighthouse 或取得 Search Console 数据 |
 
 标题和摘要的字符数是排查线索，不是 Google 的硬限制。Google 会依据设备宽度截断标题；先保证主题清楚和各页内容独立。[Google 标题说明](https://developers.google.com/search/docs/appearance/title-link)
