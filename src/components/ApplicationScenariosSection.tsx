@@ -1,11 +1,8 @@
-'use client';
-
 import { applications } from '@/data/homepage';
-import { useDict } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 import GeneratedImage from './GeneratedImage';
 
-export default function ApplicationScenariosSection() {
-  const dict = useDict();
+export default function ApplicationScenariosSection({ dict }: { dict: Dictionary }) {
 
   return (
     <section id="applications" className="bg-[#F8FAFC]">

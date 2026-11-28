@@ -8,7 +8,7 @@ import { factoryQualityPage } from '@/data/servicePages';
 import { type Locale, locales } from '@/i18n';
 import { getDictSync } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
-import { absoluteUrl, breadcrumbJsonLd, jsonLd, localizedAlternates } from '@/lib/seo';
+import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, jsonLd, localizedAlternates } from '@/lib/seo';
 
 const checkIcons = [ShieldCheck, RadioTower, FlaskConical, PackageCheck, CheckCircle2, CheckCircle2];
 
@@ -35,11 +35,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       url: `/${locale}${factoryQualityPage.path}`,
       title: page.metaTitle,
       description: page.metaDescription,
+      images: [defaultOgImage],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: page.metaTitle,
       description: page.metaDescription,
+      images: [defaultOgImage],
     },
   };
 }
@@ -100,7 +102,7 @@ export default async function FactoryQualityPage({ params }: { params: Promise<{
         </div>
       </section>
 
-      <ProductionScenes />
+      <ProductionScenes dict={dict} />
 
       <section className="bg-white">
         <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">

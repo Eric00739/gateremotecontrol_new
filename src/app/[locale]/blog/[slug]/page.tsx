@@ -13,7 +13,8 @@ import BlogCommentBox from '@/components/BlogCommentBox';
 import { defaultLocale, type Locale, locales } from '@/i18n';
 import { getDictSync } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
-import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, jsonLd } from '@/lib/seo';
+import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, jsonLd, localizedAlternates } from '@/lib/seo';
+import { getLocalizedBlogMeta, getLocalizedBlogPost, isTranslatedBlogSlug } from '@/data/blog-translations';
 
 const emptyBlogSlug = '__no-articles__';
 
@@ -100,7 +101,7 @@ function renderLinkedText(text: string, links: BlogInlineLink[] | undefined, loc
       <Link
         key={`${link.href}-${start}`}
         href={resolveInternalHref(link.href, locale)}
-        className="font-semibold text-[#C45A00] underline decoration-[#F7C88B] decoration-1 underline-offset-4 transition-colors hover:text-[#FF8A1F]"
+        className="font-semibold text-[#9A3F00] underline decoration-[#F7C88B] decoration-1 underline-offset-4 transition-colors hover:text-[#FF8A1F]"
       >
         {link.text}
       </Link>,
@@ -149,7 +150,7 @@ function RelatedArticles({
       <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p
-            className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C45A00]"
+            className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
             style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
           >
             Keep reading
@@ -177,13 +178,13 @@ function RelatedArticles({
             className="group rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5 transition-all hover:-translate-y-0.5 hover:border-[#FF8A1F]/50 hover:bg-white hover:shadow-sm"
           >
             <span
-              className="inline-flex rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C45A00]"
+              className="inline-flex rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A3F00]"
               style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
             >
               {categoryLabels[relatedPost.category] || relatedPost.category}
             </span>
             <h3
-              className="mt-4 text-lg font-bold leading-tight text-[#0F172A] transition-colors group-hover:text-[#C45A00]"
+              className="mt-4 text-lg font-bold leading-tight text-[#0F172A] transition-colors group-hover:text-[#9A3F00]"
               style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
             >
               {relatedPost.title}
@@ -222,7 +223,7 @@ function ArticleSectionsNav({
         <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 [&::-webkit-details-marker]:hidden">
           <span>
             <span
-              className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C45A00]"
+              className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
               style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
             >
               <ListChecks className="h-4 w-4" />
@@ -236,10 +237,10 @@ function ArticleSectionsNav({
             </span>
           </span>
           <span className="flex shrink-0 items-center gap-2">
-            <span className="rounded-full border border-[#F7C88B] bg-white px-3 py-1 text-[11px] font-bold text-[#C45A00]">
+            <span className="rounded-full border border-[#F7C88B] bg-white px-3 py-1 text-[11px] font-bold text-[#9A3F00]">
               {sectionCountLabel}
             </span>
-            <ChevronDown className="h-4 w-4 text-[#C45A00] transition-transform group-open:rotate-180" />
+            <ChevronDown className="h-4 w-4 text-[#9A3F00] transition-transform group-open:rotate-180" />
           </span>
         </summary>
         <nav aria-label="Article sections" className="grid gap-1 border-t border-[#E2E8F0] px-3 py-3">
@@ -249,7 +250,7 @@ function ArticleSectionsNav({
               href={`#${section.id}`}
               className="grid grid-cols-[28px_1fr] gap-3 rounded-md px-2 py-2 text-sm leading-6 text-[#475569] transition-colors hover:bg-white hover:text-[#0F172A]"
             >
-              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFE8CC] text-[11px] font-bold text-[#C45A00]">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#FFE8CC] text-[11px] font-bold text-[#9A3F00]">
                 {String(index + 1).padStart(2, '0')}
               </span>
               <span className="min-w-0 break-words">{section.title}</span>
@@ -269,7 +270,7 @@ function ArticleSectionsNav({
     <section className="overflow-hidden rounded-lg border border-[#D7E2EE] bg-white shadow-sm shadow-[#0F172A]/5">
       <div className="border-b border-[#E2E8F0] bg-[#F8FAFC] px-5 py-4">
         <p
-          className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C45A00]"
+          className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
           style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
         >
           <ListChecks className="h-4 w-4" />
@@ -282,7 +283,7 @@ function ArticleSectionsNav({
           >
             Article sections
           </h2>
-          <span className="shrink-0 rounded-full border border-[#F7C88B] bg-white px-2.5 py-1 text-[11px] font-bold text-[#C45A00]">
+          <span className="shrink-0 rounded-full border border-[#F7C88B] bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3F00]">
             {sectionCountLabel}
           </span>
         </div>
@@ -312,7 +313,7 @@ function ArticleSectionsNav({
       <div className="border-t border-[#E2E8F0] p-4">
         <a
           href="#rf-question"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#F7C88B] bg-[#FFF7ED] px-4 py-2.5 text-xs font-bold text-[#C45A00] transition-colors hover:border-[#FF8A1F] hover:bg-[#FFE8CC]"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#F7C88B] bg-[#FFF7ED] px-4 py-2.5 text-xs font-bold text-[#9A3F00] transition-colors hover:border-[#FF8A1F] hover:bg-[#FFE8CC]"
         >
           RF question <MessageSquare className="h-4 w-4" />
         </a>
@@ -359,7 +360,7 @@ function renderBlock(block: BlogPostContentBlock, index: number, locale: Locale,
         >
           {block.title && (
             <h3
-              className="mb-2 text-sm font-bold text-[#C45A00]"
+              className="mb-2 text-sm font-bold text-[#9A3F00]"
               style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
             >
               {block.title}
@@ -412,12 +413,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug, locale: rawLocale } = await params;
   const locale = locales.includes(rawLocale as Locale) ? (rawLocale as Locale) : 'en';
-  const post = blogPosts.find((item) => item.slug === slug);
-  if (!post) return { title: 'Article Not Found' };
+  const rawPost = blogPosts.find((item) => item.slug === slug);
+  if (!rawPost) return { title: 'Article Not Found' };
 
+  const isTranslated = isTranslatedBlogSlug(rawPost.slug);
+  const post = getLocalizedBlogMeta(rawPost, locale);
   const title = `${post.seoTitle || post.title} | ${siteName}`;
-  const isDefaultLocaleArticle = locale === defaultLocale;
-  const canonicalPath = `/${defaultLocale}/blog/${post.slug}`;
+  const isIndexable = locale === defaultLocale || isTranslated;
+  const canonicalLocale = isTranslated ? locale : defaultLocale;
+  const canonicalPath = `/${canonicalLocale}/blog/${post.slug}`;
   const openGraph: Metadata['openGraph'] = {
     type: 'article',
     siteName,
@@ -434,9 +438,10 @@ export async function generateMetadata({
   return {
     title,
     description: post.excerpt,
-    robots: isDefaultLocaleArticle ? undefined : { index: false, follow: true },
+    robots: isIndexable ? undefined : { index: false, follow: true },
     alternates: {
       canonical: canonicalPath,
+      ...(isTranslated ? { languages: localizedAlternates(`/blog/${post.slug}`) } : {}),
     },
     openGraph,
     twitter: {
@@ -456,8 +461,10 @@ export default async function BlogPostPage({
   const { slug, locale: rawLocale } = await params;
   const locale = locales.includes(rawLocale as Locale) ? (rawLocale as Locale) : 'en';
   const dict = getDictSync(locale);
-  const post = getBlogPost(slug);
-  if (!post) notFound();
+  const rawPost = getBlogPost(slug);
+  if (!rawPost) notFound();
+  const isTranslated = isTranslatedBlogSlug(rawPost.slug);
+  const post = getLocalizedBlogPost(rawPost, locale);
 
   const categoryLabels: Record<string, string> = {
     all: dict.blog.categories.all,
@@ -480,17 +487,18 @@ export default async function BlogPostPage({
   const articleSections = buildArticleSections(post.content);
   const publishedDateLabel = formatPublishedDate(post.publishedAt);
   const headingIdsByIndex = new Map(articleSections.map((section) => [section.blockIndex, section.id]));
-  const isDefaultLocaleArticle = locale === defaultLocale;
-  const articleJsonLd = blogPostingJsonLd({ post, locale: defaultLocale, categoryLabel });
+  const isIndexableArticle = locale === defaultLocale || isTranslated;
+  const articleLocale = isTranslated ? locale : defaultLocale;
+  const articleJsonLd = blogPostingJsonLd({ post, locale: articleLocale, categoryLabel });
   const breadcrumb = breadcrumbJsonLd([
-    { name: 'Home', url: absoluteUrl(`/${defaultLocale}`) },
-    { name: 'Blog', url: absoluteUrl(`/${defaultLocale}/blog`) },
-    { name: post.title, url: absoluteUrl(`/${defaultLocale}/blog/${post.slug}`) },
+    { name: dict.brandPage.breadcrumb.home, url: absoluteUrl(`/${articleLocale}`) },
+    { name: dict.header.blog, url: absoluteUrl(`/${articleLocale}/blog`) },
+    { name: post.title, url: absoluteUrl(`/${articleLocale}/blog/${post.slug}`) },
   ]);
 
   return (
     <div className="min-h-screen bg-white">
-      {isDefaultLocaleArticle && (
+      {isIndexableArticle && (
         <>
           <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(articleJsonLd)} />
           <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumb)} />
@@ -550,7 +558,7 @@ export default async function BlogPostPage({
           <ArticleSectionsNav sections={articleSections} readTime={post.readTime} variant="mobile" />
           <div>{post.content.map((block, index) => renderBlock(block, index, locale, headingIdsByIndex.get(index)))}</div>
           <BlogCommentBox articleTitle={post.title} />
-          <AuthorBio />
+          <AuthorBio contactLabel={dict.blogPost.contactUs} />
           <RelatedArticles currentPost={post} locale={locale} categoryLabels={categoryLabels} />
 
           <div className="mt-12 rounded-lg bg-[#062748] p-6">

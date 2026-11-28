@@ -3,8 +3,8 @@ const inquiryCta = 'Avvia una richiesta';
 
 const it = {
   meta: {
-    title: `Telecomandi RF e auto su misura | Telecomandi di ricambio per porte da garage | ${siteName}`,
-    description: 'Progetti di telecomandi RF, centraline e telecomandi auto per acquirenti B2B. Ricambi aftermarket per cancelli e garage, con verifica del modello e prove sui campioni.',
+    title: `Telecomandi RF e Auto · Ricambi Garage | ${siteName}`,
+    description: 'Progetti di telecomandi RF, centraline e telecomandi auto per B2B. Ricambi aftermarket per cancelli e garage con verifica del modello e campioni.',
   },
   announcement: {
     text: 'TELECOMANDI RF E AUTO SU MISURA | RICAMBI PER CANCELLI E GARAGE',
@@ -73,8 +73,8 @@ const it = {
     logoPackaging: 'Logo / Packaging',
   },
   compatibility: {
-    metaTitle: `Telecomandi di ricambio per cancelli e porte da garage all’ingrosso | ${siteName}`,
-    metaDescription: 'Telecomandi aftermarket di ricambio per cancelli e porte da garage, destinati agli acquirenti professionali. Indica modello originale e mercato per discutere opzioni, campioni e prezzi all’ingrosso.',
+    metaTitle: `Ricambi Telecomandi Cancelli e Garage | ${siteName}`,
+    metaDescription: 'Telecomandi aftermarket di ricambio per cancelli e garage per operatori B2B. Indica modello originale e mercato per opzioni, campioni e prezzi all’ingrosso.',
     sectionLabel: 'Telecomandi di ricambio per marchio',
     title: 'Telecomandi di ricambio per cancelli e porte da garage per acquirenti professionali',
     subtitle: 'Invia l’elenco dei modelli originali, il mercato e la quantità stimata per chiedere opzioni di ricambio, costi dei campioni e prezzi all’ingrosso. Se non conosci il modello, inizia con una foto del telecomando.',
@@ -558,8 +558,8 @@ const it = {
       { title: 'Richiedi opzioni di prodotto', description: 'Indica categoria, mercato e quantità per richiedere le informazioni di catalogo pertinenti.' },
     ],
     oem: {
-      metaTitle: `Telecomandi RF su misura, centraline e telecomandi auto | ${siteName}`,
-      metaDescription: 'Discuti progetti di telecomandi RF, ricevitori, centraline e telecomandi auto. Valuta funzioni, interfacce, marchio e requisiti dei campioni per il tuo prodotto.',
+      metaTitle: `Telecomandi RF, Centraline e Auto su Misura | ${siteName}`,
+      metaDescription: 'Progetti di telecomandi RF, ricevitori, centraline e telecomandi auto su misura. Valuta funzioni, interfacce, marchio e campioni per il tuo prodotto.',
       eyebrow: 'Progetti su misura · OEM / ODM',
       title: 'Telecomandi RF su misura, centraline e telecomandi auto',
       subtitle: 'Ti serve un comando a distanza per l’apparecchiatura o un telecomando con il tuo marchio? Dicci cosa deve fare il prodotto. Valuta con noi l’ambito tecnico, le modifiche a prodotti esistenti e i campioni necessari.',
@@ -579,7 +579,7 @@ const it = {
     },
     factoryQuality: {
       metaTitle: `Processo qualit\u00e0 e verifica | ${siteName}`,
-      metaDescription: 'Pianifica le prove sui campioni per prodotti RF su misura e telecomandi di ricambio. Valuta funzioni, compatibilità, etichette e documenti disponibili prima dell’ordine.',
+      metaDescription: 'Pianifica prove sui campioni per prodotti RF su misura e telecomandi di ricambio. Valuta funzioni, compatibilità, etichette e documenti prima dell’ordine.',
       eyebrow: 'Qualit\u00e0 e verifica',
       title: 'Concorda i criteri che campione e ordine devono soddisfare',
       subtitle: 'Traduci i requisiti in verifiche: funzioni di controllo, compatibilità del sistema, portata e confezione. Concorda condizioni di prova e documenti disponibili per il progetto.',
@@ -712,7 +712,7 @@ const it = {
     englishLabel: 'In inglese',
     sectionLabel: 'Base di Conoscenza',
     title: 'Blog e Guide di Compatibilit\u00e0',
-    subtitle: 'Prepara un progetto RF o un ordine di ricambi con guide su abbinamento tra telecomando e ricevitore, requisiti delle centraline, prove sui campioni e sviluppo OEM.',
+    subtitle: 'Guide pratiche su abbinamento telecomando-ricevitore, requisiti delle centraline, prove sui campioni e sviluppo OEM per progetti RF e ricambi.',
     searchPlaceholder: 'Cerca per marca, modello, frequenza, tipo di chip o problema...',
     searchButton: 'Cerca',
     quickLinks: {

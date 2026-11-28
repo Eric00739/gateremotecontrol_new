@@ -1,0 +1,186 @@
+'use client';
+
+import Link from 'next/link';
+import { ArrowRight, Search, X } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { compatibilityRows } from '@/data/homepage';
+import type { Dictionary } from '@/i18n/dictionaries';
+import type { Locale } from '@/i18n';
+import LeadModalTrigger from './LeadModalTrigger';
+
+type CompatibilitySearchTableProps = {
+  locale: Locale;
+  copy: Dictionary['compatibilityTable'];
+  sendModelDetailsLabel: string;
+};
+
+export default function CompatibilitySearchTable({
+  locale,
+  copy,
+  sendModelDetailsLabel,
+}: CompatibilitySearchTableProps) {
+  const [query, setQuery] = useState('');
+  const labelMap: Record<string, string> = {
+    Available: copy.available || 'Available',
+    'To Confirm': copy.toConfirm || 'To Confirm',
+    'Rolling Code': copy.rollingCode || 'Rolling Code',
+  };
+  const localizeValue = (value: string) => labelMap[value] || value;
+  const normalizedQuery = query.trim().toLowerCase();
+  const filteredRows = useMemo(() => {
+    if (!normalizedQuery) return compatibilityRows;
+
+    return compatibilityRows.filter((row) =>
+      [row.brand, row.model, row.frequency, row.codeType, row.solution, row.sampleTest]
+        .join(' ')
+        .toLowerCase()
+        .includes(normalizedQuery)
+    );
+  }, [normalizedQuery]);
+
+  return (
+    <>
+      <div className="relative max-w-xl mb-6">
+        <Search className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#94A3B8]" aria-hidden="true" />
+        <input
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder={copy.searchPlaceholder}
+          aria-label={copy.searchPlaceholder}
+          className="w-full rounded-lg border border-[#D8E4F0] bg-[#F8FAFC] py-3 pl-11 pr-10 text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none transition-colors focus:border-[#FF8A1F]/70 focus:bg-white focus:ring-2 focus:ring-[#FF8A1F]/15"
+        />
+        {query && (
+          <button
+            type="button"
+            onClick={() => setQuery('')}
+            aria-label="×"
+            className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-md text-[#64748B] transition-colors hover:bg-[#E2E8F0] hover:text-[#0F172A]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        )}
+      </div>
+
+      <div className="lg:hidden space-y-3 mb-4">
+        {filteredRows.map((row) => (
+          <div key={`${row.brand}-${row.model}`} data-model-reference={`${row.brand} ${row.model}`} className="rounded-lg border border-[#D8E4F0] bg-white p-4 shadow-sm shadow-[#062748]/5">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.14em] text-[#475569]" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
+                  {copy.brandHeader}
+                </p>
+                <h3 className="mt-1 text-base font-bold text-[#0F172A]" style={{ fontFamily: "var(--font-outfit), sans-serif" }}>
+                  {row.brand}
+                </h3>
+              </div>
+              <span className={`rounded-md px-2.5 py-1 text-xs font-bold ${row.solution === 'Available' ? 'bg-[#FF8A1F]/10 text-[#8A3600]' : 'bg-[#EFF6FF] text-[#1D4ED8]'}`}>
+                {localizeValue(row.solution)}
+              </span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.12em] text-[#475569]" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{copy.modelHeader}</p>
+                <p className="mt-1 font-semibold text-[#153A5C]">{row.model}</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.12em] text-[#475569]" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{copy.frequencyHeader}</p>
+                <p className="mt-1 font-semibold text-[#153A5C]">{localizeValue(row.frequency)}</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.12em] text-[#475569]" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{copy.codeTypeHeader}</p>
+                <p className="mt-1 text-[#64748B]">{localizeValue(row.codeType)}</p>
+              </div>
+              <div>
+                <p className="text-[10px] uppercase tracking-[0.12em] text-[#475569]" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>{copy.sampleTestHeader}</p>
+                <p className="mt-1 text-[#64748B]">{copy.testOnReceiver}</p>
+              </div>
+            </div>
+            <LeadModalTrigger
+              prefillType="compatibility"
+              inquiryContext={{ modelReference: `${row.brand} ${row.model}` }}
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0B3A63] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#062748]"
+            >
+              {copy.askReplacement}
+            </LeadModalTrigger>
+          </div>
+        ))}
+        {filteredRows.length === 0 && (
+          <div className="rounded-lg border border-[#D8E4F0] bg-white px-5 py-8 text-center text-sm text-[#64748B]">
+            {copy.noMatch}
+          </div>
+        )}
+      </div>
+
+      <div className="hidden lg:block overflow-hidden rounded-lg border border-[#D8E4F0] bg-white shadow-sm shadow-[#062748]/5 mb-4">
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-left">
+            <thead className="bg-[#F8FAFC] text-[11px] uppercase tracking-[0.14em] text-[#64748B]" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
+              <tr>
+                <th className="px-5 py-4 font-semibold">{copy.brandHeader}</th>
+                <th className="px-5 py-4 font-semibold">{copy.modelHeader}</th>
+                <th className="px-5 py-4 font-semibold">{copy.frequencyHeader}</th>
+                <th className="px-5 py-4 font-semibold">{copy.codeTypeHeader}</th>
+                <th className="px-5 py-4 font-semibold">{copy.solutionHeader}</th>
+                <th className="px-5 py-4 font-semibold">{copy.sampleTestHeader}</th>
+                <th className="px-5 py-4 font-semibold">{copy.actionHeader}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E2E8F0]">
+              {filteredRows.map((row) => (
+                <tr key={`${row.brand}-${row.model}`} data-model-reference={`${row.brand} ${row.model}`} className="text-sm text-[#0F172A] transition-colors hover:bg-[#F8FAFC]/80">
+                  <td className="px-5 py-4 font-bold">{row.brand}</td>
+                  <td className="px-5 py-4">{row.model}</td>
+                  <td className="px-5 py-4 text-[#475569]">{localizeValue(row.frequency)}</td>
+                  <td className="px-5 py-4 text-[#475569]">{localizeValue(row.codeType)}</td>
+                  <td className="px-5 py-4">
+                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${row.solution === 'Available' ? 'bg-[#FF8A1F]/10 text-[#8A3600]' : 'bg-[#EFF6FF] text-[#1D4ED8]'}`}>
+                      {localizeValue(row.solution)}
+                    </span>
+                  </td>
+                  <td className="px-5 py-4 text-[#475569]">{copy.testOnReceiver}</td>
+                  <td className="px-5 py-4">
+                    <LeadModalTrigger
+                      prefillType="compatibility"
+                      inquiryContext={{ modelReference: `${row.brand} ${row.model}` }}
+                      className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0B3A63] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#062748]"
+                    >
+                      {copy.askReplacement}
+                    </LeadModalTrigger>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        {filteredRows.length === 0 && (
+          <div className="px-5 py-8 text-center text-sm text-[#64748B]">
+            {copy.noMatch}
+          </div>
+        )}
+      </div>
+
+      {/* The table's caveat sits with the table; the directory link leads out of it. */}
+      <div className="mb-8 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <p className="max-w-2xl text-xs leading-relaxed text-[#64748B]">
+          {copy.disclaimer}
+        </p>
+        <Link href={`/${locale}/compatibility`} className="inline-flex min-h-11 flex-shrink-0 items-center gap-1.5 self-start text-sm font-bold text-[#9A3F00] transition-colors hover:text-[#7C3200] sm:self-auto">
+          {copy.viewAll} <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      {filteredRows.length === 0 && (
+        <div className="mb-6">
+          <LeadModalTrigger
+            prefillType="compatibility"
+            inquiryContext={{ modelReference: query.trim() }}
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#0B3A63] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#062748]"
+          >
+            {sendModelDetailsLabel}
+          </LeadModalTrigger>
+        </div>
+      )}
+    </>
+  );
+}

@@ -1,15 +1,12 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
 import { companyName, siteContact, siteLogoSmall, siteName } from '@/data/site';
 import LeadModalTrigger from './LeadModalTrigger';
-import { useDict, useLocale } from '@/i18n';
+import type { Locale } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 import BrandReferences from './BrandReferences';
 
-export default function Footer() {
-  const dict = useDict();
-  const locale = useLocale();
+export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const factoryQualityLabel = dict.header.factoryQuality || `${dict.header.factory} & Quality`;
   const requestCatalogLabel = dict.footer.requestCatalog || 'Request Catalog';
 
@@ -85,7 +82,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <BrandReferences compact />
+        <BrandReferences locale={locale} copy={dict.brandReferences} footerTitle={dict.footer.compatibilityReferences} compact />
 
         <div className="mt-4 border-t border-[#123D63] pt-4 flex flex-col gap-2 text-xs text-[#7F9AB7] sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-3xl leading-relaxed">

@@ -3,8 +3,8 @@ const inquiryCta = 'Iniciar una consulta';
 
 const es = {
   meta: {
-    title: `Mandos RF y de automóvil a medida | Mandos de repuesto para puertas de garaje | ${siteName}`,
-    description: 'Proyectos de mandos RF, controladores y mandos de automóvil para compradores B2B. Repuestos de posventa para portones y garajes con revisión del modelo y pruebas de muestras.',
+    title: `Mandos RF y Auto a Medida · Repuestos Garaje | ${siteName}`,
+    description: 'Proyectos de mandos RF, controladores y mandos de automóvil B2B. Repuestos de posventa para portones y garajes con revisión de modelo y muestras.',
   },
   announcement: {
     text: 'MANDOS RF Y DE AUTOMÓVIL A MEDIDA | REPUESTOS PARA PORTONES Y GARAJES',
@@ -73,8 +73,8 @@ const es = {
     logoPackaging: 'Logotipo / Empaquetado',
   },
   compatibility: {
-    metaTitle: `Mandos de repuesto para portones y puertas de garaje al por mayor | ${siteName}`,
-    metaDescription: 'Mandos de repuesto de posventa para portones y puertas de garaje para profesionales. Indique el modelo original y el mercado para consultar opciones, muestras y precios al por mayor.',
+    metaTitle: `Mandos de Repuesto para Portones y Garajes | ${siteName}`,
+    metaDescription: 'Mandos de repuesto de posventa para portones y garajes para profesionales. Indique modelo original y mercado para opciones, muestras y mayorista.',
     sectionLabel: 'Mandos de repuesto por marca',
     title: 'Mandos de repuesto para portones y puertas de garaje para profesionales',
     subtitle: 'Envíe la lista de modelos originales, el mercado de destino y la cantidad estimada para consultar opciones de repuesto, costes de muestras y precios al por mayor. Si no conoce el modelo, empiece con una foto del mando.',
@@ -558,8 +558,8 @@ const es = {
       { title: 'Consultar opciones de producto', description: 'Comparta categoría, mercado y cantidad para solicitar información de catálogo relevante.' },
     ],
     oem: {
-      metaTitle: `Mandos RF, controladores y mandos de automóvil a medida | ${siteName}`,
-      metaDescription: 'Consulte proyectos de mandos RF, receptores, controladores y mandos de automóvil. Revise funciones, interfaces, marca propia y requisitos de muestras para su producto.',
+      metaTitle: `Mandos RF, Controladores y Auto a Medida | ${siteName}`,
+      metaDescription: 'Proyectos de mandos RF, receptores, controladores y mandos de automóvil. Revise funciones, interfaces, marca propia y muestras para su producto.',
       eyebrow: 'Proyectos a medida · OEM / ODM',
       title: 'Mandos RF, controladores y mandos de automóvil a medida',
       subtitle: '¿Necesita control remoto para su equipo o un mando con su propia marca? Cuéntenos qué debe hacer el producto. Revisemos el alcance técnico, los cambios en productos existentes y los requisitos de muestras.',
@@ -579,7 +579,7 @@ const es = {
     },
     factoryQuality: {
       metaTitle: `Proceso de calidad y verificación | ${siteName}`,
-      metaDescription: 'Planifique pruebas de muestras para productos RF a medida y mandos de repuesto. Revise funciones, compatibilidad, etiquetas y registros disponibles antes del pedido.',
+      metaDescription: 'Planifique pruebas de muestras para productos RF a medida y mandos de repuesto. Revise funciones, compatibilidad, etiquetas y registros antes del pedido.',
       eyebrow: 'Calidad y verificación',
       title: 'Acuerde qué deben superar la muestra y el pedido',
       subtitle: 'Convierta los requisitos de producto en comprobaciones: funciones de control, compatibilidad del sistema, alcance y embalaje. Acuerde las condiciones de prueba y los registros disponibles para su proyecto.',
@@ -601,7 +601,7 @@ const es = {
     },
     catalog: {
       metaTitle: `Solicitar catálogo mayorista | ${siteName}`,
-      metaDescription: 'Solicite información de mandos RF, receptores, controladores, mandos de automóvil y repuestos para portones o garajes. Comparta su mercado y necesidades de compra.',
+      metaDescription: 'Solicite catálogo de mandos RF, receptores, controladores, mandos de automóvil y repuestos para portones o garajes. Indique su mercado y demanda.',
       eyebrow: 'Catálogo mayorista',
       title: 'Encuentre opciones de producto para su próximo pedido',
       subtitle: 'Cuéntenos qué desea comprar y dónde vende. Solicite información relevante y después consulte especificaciones, cantidades, marca propia y muestras de las opciones elegidas.',
@@ -712,7 +712,7 @@ const es = {
     englishLabel: 'En inglés',
     sectionLabel: 'Base de conocimientos',
     title: 'Blog y guías de compatibilidad',
-    subtitle: 'Prepare un proyecto de producto RF o un pedido de repuestos con guías sobre compatibilidad de mandos y receptores, requisitos de controladores, pruebas de muestras y desarrollo OEM.',
+    subtitle: 'Guías sobre compatibilidad de mandos y receptores, requisitos de controladores, pruebas de muestras y desarrollo OEM para proyectos RF y repuestos.',
     searchPlaceholder: 'Buscar por marca, modelo, frecuencia, tipo de chip o problema...',
     searchButton: 'Buscar',
     quickLinks: {

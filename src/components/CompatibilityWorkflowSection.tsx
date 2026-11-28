@@ -1,16 +1,13 @@
-'use client';
-
 import { verificationFields, workflowSteps } from '@/data/homepage';
 import LeadModalTrigger from './LeadModalTrigger';
-import { useDict } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 import GeneratedImage from './GeneratedImage';
 import EditorialImage from './EditorialImage';
 import ImageSourceLabel from './ImageSourceLabel';
 
 const stepVisuals = ['matching', 'learning', 'rfModule', null, 'garage', 'oemKit'] as const;
 
-export default function CompatibilityWorkflowSection() {
-  const dict = useDict();
+export default function CompatibilityWorkflowSection({ dict }: { dict: Dictionary }) {
   const steps = dict.workflowSteps || workflowSteps;
   const fields = dict.verificationFields || verificationFields;
 

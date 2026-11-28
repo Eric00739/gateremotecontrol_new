@@ -1,8 +1,6 @@
-'use client';
-
 import { ArrowRight } from 'lucide-react';
 import LeadModalTrigger from './LeadModalTrigger';
-import { useDict } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 import GeneratedImage from './GeneratedImage';
 
 const categories = [
@@ -14,8 +12,7 @@ const categories = [
   { key: 'duplicators', visual: 'learning', altKey: 'learningAlt' },
 ] as const;
 
-export default function ProductCategoriesSection() {
-  const dict = useDict();
+export default function ProductCategoriesSection({ dict }: { dict: Dictionary }) {
 
   return (
     <section id="products" className="scroll-mt-20 bg-[#F8FAFC]">

@@ -3,8 +3,8 @@ const inquiryCta = "Démarrer une demande";
 
 const fr = {
   meta: {
-    title: `Télécommandes RF et auto sur mesure | Télécommandes de remplacement pour portes de garage | ${siteName}`,
-    description: "Projets de télécommandes RF, de contrôleurs et de télécommandes automobiles pour les professionnels. Télécommandes de remplacement pour portails et garages, avec étude du modèle et essais d’échantillons.",
+    title: `Télécommandes RF & Auto · Remplacement Garage | ${siteName}`,
+    description: "Projets de télécommandes RF, contrôleurs et télécommandes auto B2B. Remplacements pour portails et garages avec étude du modèle et échantillons.",
   },
   announcement: {
     text: "TÉLÉCOMMANDES RF ET AUTOMOBILES SUR MESURE | REMPLACEMENTS POUR PORTAILS ET GARAGES",
@@ -73,8 +73,8 @@ const fr = {
     logoPackaging: "Logo / Emballage",
   },
   compatibility: {
-    metaTitle: `Télécommandes de remplacement pour portails et portes de garage en gros | ${siteName}`,
-    metaDescription: "Télécommandes de remplacement indépendantes pour portails et portes de garage, destinées aux professionnels. Indiquez le modèle d’origine et votre marché pour discuter des options, des échantillons et des prix de gros.",
+    metaTitle: `Télécommandes de Remplacement Portails B2B | ${siteName}`,
+    metaDescription: "Télécommandes de remplacement indépendantes pour portails et garages (B2B). Indiquez modèle d’origine et marché pour options, échantillons et gros.",
     sectionLabel: "Télécommandes de remplacement par marque",
     title: "Télécommandes de remplacement pour portails et portes de garage, pour les professionnels",
     subtitle: "Envoyez la liste des modèles d’origine, votre marché cible et la quantité estimée pour demander les options de remplacement, le coût des échantillons et les prix de gros. Si vous ne connaissez pas le modèle, commencez par une photo de la télécommande.",
@@ -558,8 +558,8 @@ const fr = {
       { title: "Demander des options de produits", description: "Indiquez la catégorie, le marché et la quantité pour recevoir les informations de catalogue pertinentes." },
     ],
     oem: {
-      metaTitle: `Télécommandes RF sur mesure, contrôleurs et télécommandes auto | ${siteName}`,
-      metaDescription: "Discutez de projets de télécommandes RF, récepteurs, contrôleurs et télécommandes automobiles. Examinez les fonctions, interfaces, besoins de marque et échantillons pour votre produit.",
+      metaTitle: `Télécommandes RF, Contrôleurs & Auto OEM | ${siteName}`,
+      metaDescription: "Projets de télécommandes RF, récepteurs, contrôleurs et télécommandes auto. Définissez fonctions, interfaces, marquage et échantillons sur mesure.",
       eyebrow: "Projets sur mesure · OEM / ODM",
       title: "Télécommandes RF sur mesure, contrôleurs et télécommandes automobiles",
       subtitle: "Votre équipement a besoin d’une commande à distance, ou vous souhaitez une télécommande sous votre marque ? Décrivez les fonctions attendues. Étudiez avec nous le périmètre technique, les modifications d’un produit existant et les échantillons nécessaires.",
@@ -579,7 +579,7 @@ const fr = {
     },
     factoryQuality: {
       metaTitle: `Processus qualité et vérification | ${siteName}`,
-      metaDescription: "Préparez les essais d’échantillons pour les produits RF sur mesure et les télécommandes de remplacement. Examinez les fonctions, la compatibilité, les étiquettes et les justificatifs disponibles avant commande.",
+      metaDescription: "Préparez les essais d’échantillons pour vos produits RF sur mesure et remplacements. Vérifiez fonctions, compatibilité, étiquettes et justificatifs.",
       eyebrow: "Qualité et vérification",
       title: "Convenez des critères de validation des échantillons et commandes",
       subtitle: "Traduisez vos exigences en contrôles : fonctions de commande, compatibilité du système, portée et emballage. Convenez des conditions d’essai et des justificatifs disponibles pour le projet.",
@@ -601,7 +601,7 @@ const fr = {
     },
     catalog: {
       metaTitle: `Catalogue grossiste | ${siteName}`,
-      metaDescription: "Demandez des informations sur les télécommandes RF, récepteurs, contrôleurs, télécommandes automobiles et remplacements pour portails ou garages. Indiquez votre marché et vos besoins d’achat.",
+      metaDescription: "Demandez le catalogue : télécommandes RF, récepteurs, contrôleurs, télécommandes auto et remplacements portails/garages selon votre marché.",
       eyebrow: "Catalogue de gros",
       title: "Trouvez les produits pour votre prochaine commande",
       subtitle: "Indiquez les produits recherchés et votre marché. Demandez les informations pertinentes, puis discutez des spécifications, quantités, besoins de marque et échantillons pour les options retenues.",
@@ -712,7 +712,7 @@ const fr = {
     englishLabel: "En anglais",
     sectionLabel: 'Base de connaissances',
     title: 'Blog et guides de compatibilité',
-    subtitle: "Préparez un projet RF ou une commande de remplacement avec nos guides sur la compatibilité télécommande-récepteur, les exigences des contrôleurs, les essais d’échantillons et le développement OEM.",
+    subtitle: "Guides techniques sur la compatibilité télécommande-récepteur, les contrôleurs, les essais d’échantillons et le développement OEM pour projets RF.",
     searchPlaceholder: 'Rechercher par marque, modèle, fréquence, type de puce ou problème...',
     searchButton: 'Rechercher',
     quickLinks: {

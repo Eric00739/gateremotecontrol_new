@@ -3,8 +3,8 @@ const inquiryCta = 'Iniciar uma consulta';
 
 const pt = {
   meta: {
-    title: `Controles RF e automotivos personalizados | Reposição de controles para portas de garagem | ${siteName}`,
-    description: 'Projetos de controles RF, controladores e controles automotivos para compradores B2B. Reposição para portões e garagens com análise do modelo e testes de amostras.',
+    title: `Controles RF e Auto · Reposição de Garagem | ${siteName}`,
+    description: 'Projetos de controles RF, controladores e controles automotivos B2B. Reposição para portões e garagens com análise de modelo e testes de amostras.',
   },
   announcement: {
     text: 'CONTROLES RF E AUTOMOTIVOS PERSONALIZADOS | REPOSIÇÃO PARA PORTÕES E GARAGENS',
@@ -73,8 +73,8 @@ const pt = {
     logoPackaging: 'Logotipo / Embalagem',
   },
   compatibility: {
-    metaTitle: `Controles de reposição para portões e portas de garagem no atacado | ${siteName}`,
-    metaDescription: 'Controles de reposição para portões e portas de garagem para compradores profissionais. Informe o modelo original e o mercado para consultar opções, amostras e preços no atacado.',
+    metaTitle: `Controles de Reposição para Portões B2B | ${siteName}`,
+    metaDescription: 'Controles de reposição para portões e garagens para compradores B2B. Informe modelo original e mercado para consultar opções, amostras e atacado.',
     sectionLabel: 'Controles de reposição por marca',
     title: 'Controles de reposição para portões e portas de garagem para profissionais',
     subtitle: 'Envie a lista de modelos originais, o mercado de destino e a quantidade estimada para consultar opções de reposição, custos de amostras e preços no atacado. Se não souber o modelo, comece com uma foto do controle.',
@@ -558,8 +558,8 @@ const pt = {
       { title: 'Consultar opções de produto', description: 'Compartilhe categoria, mercado e quantidade para solicitar informações relevantes do catálogo.' },
     ],
     oem: {
-      metaTitle: `Controles RF, controladores e controles automotivos personalizados | ${siteName}`,
-      metaDescription: 'Converse sobre projetos de controles RF, receptores, controladores e controles automotivos. Avalie funções, interfaces, marca própria e requisitos de amostras para seu produto.',
+      metaTitle: `Controles RF, Controladores e Auto OEM | ${siteName}`,
+      metaDescription: 'Projetos de controles RF, receptores, controladores e controles automotivos. Avalie funções, interfaces, marca própria e amostras para seu produto.',
       eyebrow: 'Projetos personalizados · OEM / ODM',
       title: 'Controles RF, controladores e controles automotivos personalizados',
       subtitle: 'Precisa de controle remoto para seu equipamento ou de um controle com sua marca? Conte o que o produto deve fazer. Avalie conosco o escopo técnico, alterações em produtos existentes e requisitos de amostras.',
@@ -579,7 +579,7 @@ const pt = {
     },
     factoryQuality: {
       metaTitle: `Processo de qualidade e verificação | ${siteName}`,
-      metaDescription: 'Planeje testes de amostras para produtos RF personalizados e controles de reposição. Avalie funções, compatibilidade, etiquetas e registros disponíveis antes do pedido.',
+      metaDescription: 'Planeje testes de amostras para produtos RF sob medida e controles de reposição. Avalie funções, compatibilidade, etiquetas e registros antes do pedido.',
       eyebrow: 'Qualidade e verificação',
       title: 'Combine os critérios de aprovação da amostra e do pedido',
       subtitle: 'Transforme os requisitos do produto em verificações: funções de controle, compatibilidade do sistema, alcance e embalagem. Combine as condições de teste e os registros disponíveis para seu projeto.',
@@ -601,7 +601,7 @@ const pt = {
     },
     catalog: {
       metaTitle: `Solicitar catálogo no atacado | ${siteName}`,
-      metaDescription: 'Solicite informações de controles RF, receptores, controladores, controles automotivos e reposição para portões ou garagens. Informe seu mercado e necessidades de compra.',
+      metaDescription: 'Solicite catálogo de controles RF, receptores, controladores, controles automotivos e reposição para portões ou garagens. Informe seu mercado e demanda.',
       eyebrow: 'Catálogo de atacado',
       title: 'Encontre opções de produto para seu próximo pedido',
       subtitle: 'Conte o que deseja comprar e onde vende. Solicite informações relevantes e depois converse sobre especificações, quantidades, marca própria e amostras das opções escolhidas.',
@@ -712,7 +712,7 @@ const pt = {
     englishLabel: 'Em inglês',
     sectionLabel: 'Base de Conhecimento',
     title: 'Blog e Guias de Compatibilidade',
-    subtitle: 'Prepare um projeto de produto RF ou um pedido de reposição com guias sobre compatibilidade de controles e receptores, requisitos de controladores, testes de amostras e desenvolvimento OEM.',
+    subtitle: 'Guias técnicos sobre compatibilidade de controles e receptores, requisitos de controladores, testes de amostras e desenvolvimento OEM para projetos RF.',
     searchPlaceholder: 'Buscar por marca, modelo, frequência, tipo de chip ou problema...',
     searchButton: 'Buscar',
     quickLinks: {

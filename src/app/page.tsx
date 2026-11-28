@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 export default function RootPage() {
   return (
     <LocaleLayout params={Promise.resolve({ locale: 'en' })}>
-      <HomePage />
+      <HomePage params={Promise.resolve({ locale: 'en' })} />
     </LocaleLayout>
   );
 }

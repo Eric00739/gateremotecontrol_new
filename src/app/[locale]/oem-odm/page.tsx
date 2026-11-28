@@ -6,8 +6,8 @@ import GeneratedImage from '@/components/GeneratedImage';
 import { oemPage } from '@/data/servicePages';
 import { type Locale, locales } from '@/i18n';
 import { getDictSync } from '@/i18n/dictionaries';
-import { siteName } from '@/data/site';
-import { absoluteUrl, breadcrumbJsonLd, jsonLd, localizedAlternates } from '@/lib/seo';
+import { siteName, siteUrl } from '@/data/site';
+import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, jsonLd, localizedAlternates } from '@/lib/seo';
 
 const iconMap = [Palette, Radio, Box, Settings, Settings, Package, FileText, Package];
 
@@ -34,11 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       url: `/${locale}${oemPage.path}`,
       title: page.metaTitle,
       description: page.metaDescription,
+      images: [defaultOgImage],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: page.metaTitle,
       description: page.metaDescription,
+      images: [defaultOgImage],
     },
   };
 }
@@ -54,8 +56,10 @@ export default async function OemOdmPage({ params }: { params: Promise<{ locale:
     name: page.title,
     description: page.metaDescription,
     url: absoluteUrl(`/${locale}${oemPage.path}`),
+    inLanguage: locale,
     provider: {
       '@type': 'Organization',
+      '@id': `${siteUrl}/#organization`,
       name: siteName,
     },
   };

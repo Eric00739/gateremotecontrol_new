@@ -40,6 +40,13 @@ async function readTextIfExists(filePath) {
 
 const problems = [];
 
+const translatedBlogSlugs = new Set([
+  'same-shell-hidden-downgrade-remote-manufacturing-quality',
+  'third-party-rf-remote-brand-receiver-pairing',
+  'rf-remote-wholesale-price-cost-drivers',
+  'why-universal-remote-cannot-copy',
+]);
+
 function visibleText(html) {
   return html
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
@@ -322,8 +329,9 @@ for (const url of sitemapUrls) {
 
   const entry = sitemapByUrl.get(url);
   const htmlAlternates = languageLinks(html, 'link');
-  const article = /^\/en\/blog\/[^/]+$/.test(urlPath);
-  const expectedAlternates = article ? new Map() : new Map([
+  const articleMatch = urlPath.match(/^\/[a-z]{2}\/blog\/([^/]+)$/);
+  const isUntranslatedArticle = Boolean(articleMatch && !translatedBlogSlugs.has(articleMatch[1]));
+  const expectedAlternates = isUntranslatedArticle ? new Map() : new Map([
     ...[...supportedLocales].map((locale) => [locale, `${siteUrl}/${locale}${urlPath.slice(firstSegment.length + 1)}`]),
     ['x-default', `${siteUrl}/en${urlPath.slice(firstSegment.length + 1)}`],
   ]);
@@ -341,11 +349,11 @@ for (const url of sitemapUrls) {
 }
 
 // 3. Every localized blog archive links to all indexable articles in initial HTML.
-const articlePaths = sitemapUrls
-  .map((url) => new URL(url).pathname)
-  .filter((urlPath) => /^\/en\/blog\/[^/]+$/.test(urlPath));
+const englishArticleSlugs = sitemapUrls
+  .map((url) => new URL(url).pathname.match(/^\/en\/blog\/([^/]+)$/)?.[1])
+  .filter(Boolean);
 
-if (articlePaths.length > 0) {
+if (englishArticleSlugs.length > 0) {
   for (const locale of supportedLocales) {
     const html = (await readTextIfExists(pathToHtmlFile(`/${locale}/blog`))) ?? '';
     const archive = html.match(/<section\b[^>]*\bid="blog-guide-archive"[^>]*>([\s\S]*?)<\/section>/)?.[1];
@@ -357,9 +365,10 @@ if (articlePaths.length > 0) {
     const linkedPaths = new Set(
       [...archive.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]),
     );
-    for (const articlePath of articlePaths) {
-      if (!linkedPaths.has(articlePath)) {
-        problems.push(`Blog archive for ${locale} does not link to ${articlePath}`);
+    for (const slug of englishArticleSlugs) {
+      const expectedPath = translatedBlogSlugs.has(slug) ? `/${locale}/blog/${slug}` : `/en/blog/${slug}`;
+      if (!linkedPaths.has(expectedPath)) {
+        problems.push(`Blog archive for ${locale} does not link to ${expectedPath}`);
       }
     }
   }
@@ -423,15 +432,17 @@ for (const post of articleData.getAllBlogPosts()) {
       cursor = start + link.text.length;
     }
   }
+  const isTranslatedSlug = translatedBlogSlugs.has(post.slug);
   for (const locale of supportedLocales) {
     const articleHtml = (await readTextIfExists(pathToHtmlFile(`/${locale}/blog/${post.slug}`))) ?? '';
     verifyPublishedDate(articleHtml, post, `/${locale}/blog/${post.slug}`);
-    const canonicalUrl = `${siteUrl}/en/blog/${post.slug}`;
+    const canonicalUrl = `${siteUrl}/${isTranslatedSlug ? locale : 'en'}/blog/${post.slug}`;
     if (articleHtml.match(/<link rel="canonical" href="([^"]*)"/)?.[1] !== canonicalUrl ||
-        (locale !== 'en' && (!hasNoindex(articleHtml) || sitemapUrlSet.has(`${siteUrl}/${locale}/blog/${post.slug}`)))) {
-      problems.push(`Untranslated article indexing policy changed: ${locale}/${post.slug}`);
+        (!isTranslatedSlug && locale !== 'en' && (!hasNoindex(articleHtml) || sitemapUrlSet.has(`${siteUrl}/${locale}/blog/${post.slug}`))) ||
+        (isTranslatedSlug && (hasNoindex(articleHtml) || !sitemapUrlSet.has(canonicalUrl)))) {
+      problems.push(`Article indexing policy mismatch: ${locale}/${post.slug}`);
     }
-    if (locale === 'en') {
+    if (locale === 'en' || isTranslatedSlug) {
       const structuredArticle = [...articleHtml.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
         .map((match) => JSON.parse(match[1]))
         .find((data) => data['@type'] === 'BlogPosting');
@@ -441,7 +452,7 @@ for (const post of articleData.getAllBlogPosts()) {
       if (!sitemapUrlSet.has(canonicalUrl) || !structuredArticle ||
           sitemapByUrl.get(canonicalUrl)?.lastModified !== undefined ||
           structuredArticle.dateModified !== undefined || modifiedTime !== undefined) {
-        problems.push(`Article modification dates must remain omitted: ${post.slug}`);
+        problems.push(`Article modification dates must remain omitted: ${locale}/${post.slug}`);
       }
     }
     const articleBody = articleHtml.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';

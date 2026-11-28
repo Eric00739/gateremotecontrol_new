@@ -8,7 +8,7 @@ import { compatibilityBrands, getCompatibilityBrand } from '@/data/compatibility
 import { type Locale, locales } from '@/i18n';
 import { getDictSync, type Dictionary } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
-import { absoluteUrl, breadcrumbJsonLd, jsonLd, localizedAlternates } from '@/lib/seo';
+import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, jsonLd, localizedAlternates } from '@/lib/seo';
 
 function getLocalizedBrandCopy(dict: Dictionary, slug: string) {
   const brands = dict.brandPage.brands;
@@ -46,11 +46,13 @@ export async function generateMetadata({ params }: { params: Promise<{ brand: st
         url: `/${locale}/compatibility/${brand.slug}`,
         title,
         description,
+        images: [defaultOgImage],
       },
       twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         title,
         description,
+        images: [defaultOgImage],
       },
     };
   })();

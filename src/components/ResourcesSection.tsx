@@ -1,11 +1,11 @@
-'use client';
-
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 import ImageSourceLabel from './ImageSourceLabel';
 import { blogPosts } from '@/data/blog';
-import { defaultLocale, useDict, useLocale } from '@/i18n';
+import { getLocalizedBlogMeta, isTranslatedBlogSlug } from '@/data/blog-translations';
+import { defaultLocale, type Locale } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 
 const buyingGuideSlugs = [
   'same-shell-hidden-downgrade-remote-manufacturing-quality',
@@ -14,9 +14,7 @@ const buyingGuideSlugs = [
   'why-universal-remote-cannot-copy',
 ];
 
-export default function ResourcesSection() {
-  const dict = useDict();
-  const locale = useLocale();
+export default function ResourcesSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const displayPosts = blogPosts.filter((post) => buyingGuideSlugs.includes(post.slug));
 
   if (displayPosts.length === 0) return null;
@@ -43,10 +41,14 @@ export default function ResourcesSection() {
 
         {/* Phones: a swipeable row of guides; from sm up, the grid. */}
         <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-          {displayPosts.map((post) => (
+          {displayPosts.map((rawPost) => {
+            const isTranslated = isTranslatedBlogSlug(rawPost.slug);
+            const post = getLocalizedBlogMeta(rawPost, locale);
+            const targetLocale = isTranslated ? locale : defaultLocale;
+            return (
             <Link
               key={post.slug}
-              href={`/${defaultLocale}/blog/${post.slug}`}
+              href={`/${targetLocale}/blog/${post.slug}`}
               className="group block w-[80%] flex-shrink-0 snap-start overflow-hidden rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] transition-all hover:border-[#FF8A1F]/40 hover:shadow-sm sm:w-auto"
             >
               {post.image && (
@@ -59,16 +61,17 @@ export default function ResourcesSection() {
                 </div>
               )}
               <div className="p-5">
-                <h3 lang="en" className="mb-2 text-[14px] font-bold leading-snug text-[#0F172A]" style={{ fontFamily: "var(--font-outfit), sans-serif" }}>{post.title}</h3>
-                <p lang="en" className="mb-4 text-sm leading-relaxed text-[#64748B]">{post.excerpt}</p>
+                <h3 lang={targetLocale} className="mb-2 text-[14px] font-bold leading-snug text-[#0F172A]" style={{ fontFamily: "var(--font-outfit), sans-serif" }}>{post.title}</h3>
+                <p lang={targetLocale} className="mb-4 text-sm leading-relaxed text-[#64748B]">{post.excerpt}</p>
                 <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#9A3F00] transition-all group-hover:gap-2" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
                   {dict.resources.readMore}
-                  {locale !== defaultLocale && <span>({dict.blog.englishLabel})</span>}
+                  {targetLocale !== locale && <span>({dict.blog.englishLabel})</span>}
                   <ArrowRight className="w-3 h-3" />
                 </span>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
         <Link href={`/${locale}/blog`} className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-[12px] font-bold text-[#9A3F00] transition-colors hover:text-[#C2410C] sm:hidden" style={{ fontFamily: "var(--font-jetbrains-mono), monospace" }}>
           {dict.resources.viewAll} <ArrowRight className="h-4 w-4" />

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { blogPosts } from '@/data/blog';
+import { isTranslatedBlogSlug } from '@/data/blog-translations';
 import { compatibilityBrands } from '@/data/compatibility';
 import { catalogPage, factoryQualityPage, oemPage } from '@/data/servicePages';
 import { defaultLocale, locales } from '@/i18n';
@@ -55,12 +56,24 @@ export function buildSitemap(): MetadataRoute.Sitemap {
   }
 
   for (const post of blogPosts) {
-    entries.push({
-      url: absoluteUrl(`/${defaultLocale}/blog/${post.slug}`),
-      changeFrequency: 'monthly',
-      priority: 0.7,
-      images: post.image ? [absoluteUrl(post.image)] : undefined,
-    });
+    if (isTranslatedBlogSlug(post.slug)) {
+      for (const locale of locales) {
+        entries.push({
+          url: absoluteUrl(`/${locale}/blog/${post.slug}`),
+          changeFrequency: 'monthly',
+          priority: 0.7,
+          alternates: { languages: localizedAlternates(`/blog/${post.slug}`) },
+          images: post.image ? [absoluteUrl(post.image)] : undefined,
+        });
+      }
+    } else {
+      entries.push({
+        url: absoluteUrl(`/${defaultLocale}/blog/${post.slug}`),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+        images: post.image ? [absoluteUrl(post.image)] : undefined,
+      });
+    }
   }
 
   return entries;

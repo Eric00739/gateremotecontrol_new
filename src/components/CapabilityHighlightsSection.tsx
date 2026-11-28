@@ -1,15 +1,12 @@
-'use client';
-
 import Link from 'next/link';
 import { ArrowRight, RadioTower, Settings } from 'lucide-react';
-import { useDict, useLocale } from '@/i18n';
+import type { Locale } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 import LeadModalTrigger from './LeadModalTrigger';
 
 const icons = [Settings, RadioTower];
 
-export default function CapabilityHighlightsSection() {
-  const locale = useLocale();
-  const dict = useDict();
+export default function CapabilityHighlightsSection({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   const section = dict.buyerPaths;
 
   return (
@@ -40,7 +37,7 @@ export default function CapabilityHighlightsSection() {
               return (
                 <article
                   key={item.href}
-                  className="group flex min-w-0 flex-col rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5"
+                  className="group flex min-w-0 flex-col rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5 transition-all duration-200 hover:border-[#CBD5E1] hover:bg-white hover:shadow-md hover:shadow-[#062748]/5"
                 >
                   <div className="mb-5 flex items-center justify-between gap-4">
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#FF8A1F]">

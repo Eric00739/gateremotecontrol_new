@@ -53,15 +53,15 @@ export default async function LocaleLayout({
   const dict = getDictSync(locale);
 
   return (
-    <I18nProvider locale={locale} dict={dict}>
+    <I18nProvider locale={locale} dict={{ header: dict.header, leadModal: dict.leadModal }}>
       <LeadModalProvider>
         <DocumentLanguage locale={locale} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organizationJsonLd())} />
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(websiteJsonLd(locale))} />
-        <AnnouncementBar />
+        <AnnouncementBar dict={dict} />
         <Header />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer locale={locale} dict={dict} />
       </LeadModalProvider>
     </I18nProvider>
   );

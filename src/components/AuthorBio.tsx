@@ -1,18 +1,15 @@
-'use client';
-
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { authorProfile } from '@/data/author';
 import LeadModalTrigger from './LeadModalTrigger';
-import { useDict } from '@/i18n';
 
 type AuthorBioProps = {
   variant?: 'article' | 'compact' | 'footer';
   className?: string;
+  contactLabel?: string;
 };
 
-export default function AuthorBio({ variant = 'article', className = '' }: AuthorBioProps) {
-  const dict = useDict();
+export default function AuthorBio({ variant = 'article', className = '', contactLabel = 'Start an Inquiry' }: AuthorBioProps) {
   if (variant === 'footer') {
     return (
       <div className={`flex items-center gap-3 ${className}`}>
@@ -70,7 +67,7 @@ export default function AuthorBio({ variant = 'article', className = '' }: Autho
           />
           <div className="min-w-0">
             <p
-              className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#C45A00]"
+              className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
               style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
             >
               About the Author
@@ -95,7 +92,7 @@ export default function AuthorBio({ variant = 'article', className = '' }: Autho
               prefillType="quote"
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#FF8A1F] px-4 py-2 text-sm font-bold text-[#062748] transition-colors hover:bg-[#F97316]"
             >
-              {dict.blogPost.contactUs} <ArrowRight className="h-4 w-4" />
+              {contactLabel} <ArrowRight className="h-4 w-4" />
             </LeadModalTrigger>
           </div>
         </div>

@@ -1,13 +1,10 @@
-'use client';
-
 import EditorialImage from './EditorialImage';
 import { editorialVisuals, type EditorialVisualId } from '@/data/visuals';
-import { useDict } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 
 const scenes: EditorialVisualId[] = ['engineering', 'production', 'boards'];
 
-export default function ProductionScenes() {
-  const dict = useDict();
+export default function ProductionScenes({ dict }: { dict: Dictionary }) {
 
   return (
     <section className="bg-white">

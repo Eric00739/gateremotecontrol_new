@@ -8,7 +8,8 @@ import { ArrowRight, ChevronLeft, ChevronRight, Clock, FileText, MessageSquare, 
 import { authorProfile } from '@/data/author';
 import { blogCategories, blogPosts, popularGuides, type BlogPostMeta } from '@/data/blog';
 import LeadModalTrigger from '@/components/LeadModalTrigger';
-import { defaultLocale, useDict, useLocale } from '@/i18n';
+import { defaultLocale, type Locale } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 
 const ARTICLES_PER_PAGE = 10;
 
@@ -44,9 +45,36 @@ function ArticleMeta({ post }: { post: BlogPostMeta }) {
   );
 }
 
-export default function BlogIndexClient() {
-  const dict = useDict();
-  const locale = useLocale();
+type LocalizedMetaOverride = {
+  title: string;
+  seoTitle?: string;
+  excerpt: string;
+  imageAlt?: string;
+  readTime?: string;
+};
+
+type BlogIndexClientProps = {
+  locale: Locale;
+  localizedMeta?: Record<string, LocalizedMetaOverride>;
+  dict: {
+    blog: Dictionary['blog'];
+    generatedVisuals: Pick<Dictionary['generatedVisuals'], 'editorialNote' | 'illustrationLabel'>;
+  };
+};
+
+export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: BlogIndexClientProps) {
+  const localizedBlogPosts = useMemo(
+    () =>
+      blogPosts.map((post) => {
+        const override = localizedMeta[post.slug];
+        return override ? { ...post, ...override } : post;
+      }),
+    [localizedMeta],
+  );
+  const articleHref = (slug: string) =>
+    `/${Object.hasOwn(localizedMeta, slug) ? locale : defaultLocale}/blog/${slug}`;
+  const articleLang = (slug: string) =>
+    Object.hasOwn(localizedMeta, slug) ? locale : defaultLocale;
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -62,14 +90,14 @@ export default function BlogIndexClient() {
 
   const topicDescriptions: Record<string, string> = {
     'rf-engineering': 'Transmitters, receivers, antennas, power budgets and repeatable bench checks.',
-    compatibility: 'Identify a remote and check it against the receiver and regional version.',
-    'rolling-code': 'What fixed and changing codes mean for enrollment and replacement.',
-    'oem-odm': 'Define the design, private-label work, approvals and records for an order.',
-    'buyer-checklist': 'Compare requirements, quotations, samples and supporting documents.',
-    troubleshooting: 'Separate battery, radio-link and pairing faults before replacing hardware.',
+    compatibility: dict.blog.topicHubs.compatibility.description,
+    'rolling-code': dict.blog.topicHubs.rollingCode.description,
+    'oem-odm': dict.blog.topicHubs.oemOdm.description,
+    'buyer-checklist': dict.blog.topicHubs.buyerChecklist.description,
+    troubleshooting: dict.blog.topicHubs.troubleshooting.description,
   };
 
-  const sortedBlogPosts = useMemo(() => sortPostsNewestFirst(blogPosts), []);
+  const sortedBlogPosts = useMemo(() => sortPostsNewestFirst(localizedBlogPosts), [localizedBlogPosts]);
 
   const filteredPosts = useMemo(() => {
     const postsByCategory = selectedCategory === 'all'
@@ -179,7 +207,7 @@ export default function BlogIndexClient() {
         onClick={() => handleCategorySelect(category.key)}
         className={`inline-flex shrink-0 items-center justify-between gap-3 rounded-lg border px-3 py-2 text-xs font-bold transition-colors ${
           isActive
-            ? 'border-[#FF8A1F] bg-[#FFF7ED] text-[#C45A00]'
+            ? 'border-[#FF8A1F] bg-[#FFF7ED] text-[#9A3F00]'
             : 'border-[#D7E2EE] bg-white text-[#475569] hover:border-[#FF8A1F]/60 hover:text-[#0F172A]'
         }`}
         style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
@@ -260,7 +288,7 @@ export default function BlogIndexClient() {
               <main id="blog-article-library" className="min-w-0">
                 <div className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-end sm:justify-between">
                   <div>
-                    <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#C45A00]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
+                    <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
                       <Search className="h-4 w-4" />
                       Library
                     </p>
@@ -297,7 +325,7 @@ export default function BlogIndexClient() {
                   >
                     <div className="p-5 sm:p-6">
                       <span
-                        className="inline-flex rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C45A00]"
+                        className="inline-flex rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A3F00]"
                         style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
                       >
                         Featured guide
@@ -357,7 +385,7 @@ export default function BlogIndexClient() {
                         return (
                           <Link
                             key={post.slug}
-                            href={`/${defaultLocale}/blog/${post.slug}`}
+                            href={articleHref(post.slug)}
                             className="group flex flex-col gap-4 px-4 py-4 transition-colors hover:bg-[#F8FAFC] sm:flex-row sm:items-start"
                           >
                             {post.image && (
@@ -377,14 +405,14 @@ export default function BlogIndexClient() {
                             )}
                             <div className="min-w-0 flex-1">
                               <span
-                                className="inline-flex max-w-full rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#C45A00]"
+                                className="inline-flex max-w-full rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A3F00]"
                                 style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
                               >
                                 {categoryLabel}
                               </span>
                               <h3
                                 lang="en"
-                                className="mt-3 text-lg font-bold leading-snug text-[#0F172A] group-hover:text-[#C45A00] sm:text-xl"
+                                className="mt-3 text-lg font-bold leading-snug text-[#0F172A] group-hover:text-[#9A3F00] sm:text-xl"
                                 style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
                               >
                                 {post.title}
@@ -413,7 +441,7 @@ export default function BlogIndexClient() {
                             type="button"
                             onClick={() => handlePageChange(currentPage - 1)}
                             disabled={currentPage === 1}
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#D7E2EE] bg-white px-3 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#FF8A1F]/60 hover:text-[#C45A00] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[#D7E2EE] disabled:hover:text-[#0F172A]"
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#D7E2EE] bg-white px-3 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#FF8A1F]/60 hover:text-[#9A3F00] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[#D7E2EE] disabled:hover:text-[#0F172A]"
                           >
                             <ChevronLeft className="h-4 w-4" />
                             {dict.blog.pagination.prev}
@@ -427,8 +455,8 @@ export default function BlogIndexClient() {
                                 aria-current={item === currentPage ? 'page' : undefined}
                                 className={`h-9 min-w-9 rounded-lg border px-3 text-xs font-bold transition-colors ${
                                   item === currentPage
-                                    ? 'border-[#FF8A1F] bg-[#FFF7ED] text-[#C45A00]'
-                                    : 'border-[#D7E2EE] bg-white text-[#0F172A] hover:border-[#FF8A1F]/60 hover:text-[#C45A00]'
+                                    ? 'border-[#FF8A1F] bg-[#FFF7ED] text-[#9A3F00]'
+                                    : 'border-[#D7E2EE] bg-white text-[#0F172A] hover:border-[#FF8A1F]/60 hover:text-[#9A3F00]'
                                 }`}
                               >
                                 {item}
@@ -446,7 +474,7 @@ export default function BlogIndexClient() {
                             type="button"
                             onClick={() => handlePageChange(currentPage + 1)}
                             disabled={currentPage === totalPages}
-                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#D7E2EE] bg-white px-3 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#FF8A1F]/60 hover:text-[#C45A00] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[#D7E2EE] disabled:hover:text-[#0F172A]"
+                            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-[#D7E2EE] bg-white px-3 text-xs font-bold text-[#0F172A] transition-colors hover:border-[#FF8A1F]/60 hover:text-[#9A3F00] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[#D7E2EE] disabled:hover:text-[#0F172A]"
                           >
                             {dict.blog.pagination.next}
                             <ChevronRight className="h-4 w-4" />
@@ -524,10 +552,10 @@ export default function BlogIndexClient() {
                           href={`/${defaultLocale}/blog/${post.slug}`}
                           className="group grid grid-cols-[28px_1fr] gap-3 rounded-md p-2 transition-colors hover:bg-[#F8FAFC]"
                         >
-                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF7ED] text-[11px] font-bold text-[#C45A00]">
+                          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF7ED] text-[11px] font-bold text-[#9A3F00]">
                             {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span lang="en" className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#C45A00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+                          <span lang="en" className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#9A3F00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
                             {post.title}
                           </span>
                         </Link>
@@ -550,7 +578,7 @@ export default function BlogIndexClient() {
                             href={`/${defaultLocale}/blog/${post.slug}`}
                             className="group flex items-start justify-between gap-3 rounded-md p-2 transition-colors hover:bg-[#F8FAFC]"
                           >
-                            <span lang="en" className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#C45A00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+                            <span lang="en" className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#9A3F00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
                               {post.title}
                             </span>
                             <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#FF8A1F]" />
@@ -621,18 +649,21 @@ export default function BlogIndexClient() {
               <p className="mt-3 text-sm leading-7 text-[#64748B]">{dict.blog.archiveDescription}</p>
             )}
             <ul className="mt-6 grid gap-x-8 gap-y-3 md:grid-cols-2">
-              {sortedBlogPosts.map((post) => (
+              {sortedBlogPosts.map((post) => {
+                const targetLang = articleLang(post.slug);
+                return (
                 <li key={post.slug}>
-                  <Link href={`/${defaultLocale}/blog/${post.slug}`} className="group flex items-start gap-3 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3 transition-colors hover:border-[#FF8A1F]">
+                  <Link href={articleHref(post.slug)} className="group flex items-start gap-3 rounded-lg border border-[#E2E8F0] bg-white px-4 py-3 transition-colors hover:border-[#FF8A1F]">
                     <FileText className="mt-0.5 h-4 w-4 shrink-0 text-[#FF8A1F]" aria-hidden="true" />
                     <span className="min-w-0 flex-1">
-                      <span className="block text-sm font-semibold leading-6 text-[#153A5C] group-hover:text-[#C45A00]" lang="en">{post.seoTitle || post.title}</span>
-                      {locale !== defaultLocale && <span className="mt-1 block text-xs text-[#64748B]">{dict.blog.englishLabel}</span>}
+                      <span className="block text-sm font-semibold leading-6 text-[#153A5C] group-hover:text-[#9A3F00]" lang={targetLang}>{post.seoTitle || post.title}</span>
+                      {targetLang !== locale && <span className="mt-1 block text-xs text-[#64748B]">{dict.blog.englishLabel}</span>}
                     </span>
                     <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#FF8A1F]" aria-hidden="true" />
                   </Link>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </section>

@@ -1,10 +1,7 @@
-'use client';
-
 import LeadModalTrigger from './LeadModalTrigger';
-import { useDict } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 
-export default function AnnouncementBar() {
-  const dict = useDict();
+export default function AnnouncementBar({ dict }: { dict: Dictionary }) {
 
   return (
     <div className="bg-[#062748] relative overflow-hidden border-b border-[#123D63]">

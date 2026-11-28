@@ -9,7 +9,7 @@ import { type Locale, locales } from '@/i18n';
 import { getDictSync, type Dictionary } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
 import BrandReferences from '@/components/BrandReferences';
-import { absoluteUrl, breadcrumbJsonLd, jsonLd, localizedAlternates } from '@/lib/seo';
+import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, jsonLd, localizedAlternates } from '@/lib/seo';
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -34,11 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
         url: `/${locale}/compatibility`,
         title,
         description: dict.compatibility.metaDescription,
+        images: [defaultOgImage],
       },
       twitter: {
-        card: 'summary',
+        card: 'summary_large_image',
         title,
         description: dict.compatibility.metaDescription,
+        images: [defaultOgImage],
       },
     };
   })();
@@ -115,7 +117,7 @@ export default async function CompatibilityPage({
       </section>
 
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-16">
-        <BrandReferences />
+        <BrandReferences locale={locale} copy={dict.brandReferences} />
       </section>
 
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">

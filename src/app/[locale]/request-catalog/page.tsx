@@ -7,7 +7,7 @@ import { catalogPage } from '@/data/servicePages';
 import { type Locale, locales } from '@/i18n';
 import { getDictSync } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
-import { absoluteUrl, breadcrumbJsonLd, jsonLd, localizedAlternates } from '@/lib/seo';
+import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, jsonLd, localizedAlternates } from '@/lib/seo';
 
 const requirementIcons = [PackageSearch, Globe2, ListChecks, Camera];
 
@@ -34,11 +34,13 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       url: `/${locale}${catalogPage.path}`,
       title: page.metaTitle,
       description: page.metaDescription,
+      images: [defaultOgImage],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: page.metaTitle,
       description: page.metaDescription,
+      images: [defaultOgImage],
     },
   };
 }

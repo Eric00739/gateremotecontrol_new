@@ -2,14 +2,21 @@
 
 import Link from 'next/link';
 import { brandReferenceGroups, brandReferences } from '@/data/brandReferences';
-import { useDict, useLocale } from '@/i18n';
+import type { Locale } from '@/i18n';
+import type { Dictionary } from '@/i18n/dictionaries';
 import LeadModalTrigger from './LeadModalTrigger';
 
-export default function BrandReferences({ compact = false }: { compact?: boolean }) {
-  const dict = useDict();
-  const locale = useLocale();
-  const copy = dict.brandReferences;
-
+export default function BrandReferences({
+  locale,
+  copy,
+  footerTitle,
+  compact = false,
+}: {
+  locale: Locale;
+  copy: Dictionary['brandReferences'];
+  footerTitle?: string;
+  compact?: boolean;
+}) {
   if (compact) {
     const className = 'inline-flex min-h-11 items-center rounded-md border border-[#2A587C] px-2.5 py-1 text-xs text-[#C7D7E8] transition-colors hover:border-[#FF8A1F] hover:text-[#FF8A1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8A1F]';
     return (
@@ -17,7 +24,7 @@ export default function BrandReferences({ compact = false }: { compact?: boolean
         <details className="group" data-footer-brands>
           <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-md py-2 text-sm font-semibold text-[#F7FBFF] transition-colors hover:text-[#FF8A1F] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF8A1F] [&::-webkit-details-marker]:hidden">
             <span>
-              <span>{dict.footer.compatibilityReferences} <span className="ml-1 text-xs font-normal text-[#7F9AB7]">({brandReferences.length})</span></span>
+              <span>{footerTitle} <span className="ml-1 text-xs font-normal text-[#7F9AB7]">({brandReferences.length})</span></span>
               <span className="mt-1 block text-xs font-normal leading-relaxed text-[#C7D7E8]">{copy.independentNote}</span>
             </span>
             <svg className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">

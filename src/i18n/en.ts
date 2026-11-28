@@ -3,7 +3,7 @@ const inquiryCta = 'Start an Inquiry';
 
 const en = {
   meta: {
-    title: `Custom RF & Car Remotes | Garage Door Remote Replacements | ${siteName}`,
+    title: `Custom RF & Car Remotes · Gate Replacements | ${siteName}`,
     description: 'RF remote, controller and automotive remote projects for B2B buyers. Source aftermarket gate and garage remotes with model review and sample testing.',
   },
   announcement: {
@@ -73,7 +73,7 @@ const en = {
     logoPackaging: 'Logo / Packaging',
   },
   compatibility: {
-    metaTitle: `Wholesale Gate & Garage Door Replacement Remotes | ${siteName}`,
+    metaTitle: `Wholesale Gate & Garage Remote Replacements | ${siteName}`,
     metaDescription: 'Aftermarket gate and garage door replacement remotes for trade buyers. Share the original model and market to discuss options, samples and bulk pricing.',
     sectionLabel: 'Brand Replacement Remotes',
     title: 'Gate & Garage Door Replacement Remotes for Trade Buyers',
@@ -558,7 +558,7 @@ const en = {
       { title: 'Request Product Options', description: 'Share the category, market and quantity to request relevant catalog information.' },
     ],
     oem: {
-      metaTitle: `Custom RF Remotes, Controllers & Car Remotes | ${siteName}`,
+      metaTitle: `Custom RF, Controller & Car Remote Projects | ${siteName}`,
       metaDescription: 'Discuss RF remotes, receivers, controllers and automotive remote projects. Review functions, interfaces, branding and sample requirements for your product.',
       eyebrow: 'Custom Projects · OEM / ODM',
       title: 'Custom RF Remotes, Controllers & Car Remotes',

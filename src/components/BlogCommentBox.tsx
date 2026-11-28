@@ -43,7 +43,7 @@ export default function BlogCommentBox({ articleTitle }: { articleTitle: string 
       <div id="comments" className="flex scroll-mt-24 flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
           <p
-            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#C45A00]"
+            className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9A3F00]"
             style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
           >
             <MessageSquare className="h-4 w-4" />
