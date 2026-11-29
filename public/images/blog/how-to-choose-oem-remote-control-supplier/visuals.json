@@ -1,0 +1,100 @@
+{
+  "slug": "how-to-choose-oem-remote-control-supplier",
+  "createdAt": "2026-11-29",
+  "kind": "diagram",
+  "tool": "Owner-supplied technical diagram; sharp WebP conversion",
+  "usage": "Technical or conceptual diagram for explanation; not a guaranteed specification for every model.",
+  "processing": "EXIF auto-oriented; aspect ratio preserved without cropping; responsive WebP (1280px/640px/320px).",
+  "assets": [
+    {
+      "id": "oem-supplier-audit-checklist",
+      "kind": "diagram",
+      "sourceFile": "media_1795920007861_e55355af.jpg",
+      "sourceSha256": "a59c22a42c9b6b9e3ba3248476fc14e78e797b53aeebd1a4cda2c7682fa6a64f",
+      "designIntent": "12-point OEM supplier audit checklist infographic for RF remote controls",
+      "files": [
+        {
+          "file": "oem-supplier-audit-checklist.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 101444,
+          "sha256": "af6f455799044d61ec2e1b9dda05ab89cffa256be7b551428a6691311ba88131"
+        },
+        {
+          "file": "oem-supplier-audit-checklist-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 51320,
+          "sha256": "db04de4aeb02c8c9f489816cbdb7a2d8f44fdf80f36ae61218bb30a24dc445da"
+        },
+        {
+          "file": "oem-supplier-audit-checklist-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 18688,
+          "sha256": "1de634d27a7ef0cdfd9529d34c7b1604f1e26bc34f2223182c67213aab8da927"
+        }
+      ]
+    },
+    {
+      "id": "rf-performance-testing-bench",
+      "kind": "illustration",
+      "sourceFile": "media_1795920007862_cdd0ec30.jpg",
+      "sourceSha256": "e5dc6f563726e9679e4b24d35da3fe6580fff70b7e52b3842c374a94875acfb3",
+      "designIntent": "Illustrative RF performance test bench with spectrum analyzer and RF test jig",
+      "files": [
+        {
+          "file": "rf-performance-testing-bench.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 114594,
+          "sha256": "1ed4d8be6463b37bb3d8a566ebb9579b4784d6f7cbfecfe3d6535118a03befce"
+        },
+        {
+          "file": "rf-performance-testing-bench-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 53988,
+          "sha256": "0f72244f2130c60378684dc54d623c97def554e868e96ad4e79ada77b0bdb231"
+        },
+        {
+          "file": "rf-performance-testing-bench-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 17852,
+          "sha256": "21abe87f0020bd27c7bc7a65ec4fe3838a0792fa18341ab8f847b75dcf5bbe96"
+        }
+      ]
+    },
+    {
+      "id": "rf-remote-pcb-components",
+      "kind": "diagram",
+      "sourceFile": "media_1795920007863_d084efbe.jpg",
+      "sourceSha256": "dcb5326452b79fc49e0e439a4fe187310075d6a60ccf276968533b74b8e71f6f",
+      "designIntent": "Exploded RF remote control diagram labeling PCB antenna, SAW resonator, tactile switches, encoder IC, and battery contacts",
+      "files": [
+        {
+          "file": "rf-remote-pcb-components.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 78100,
+          "sha256": "35b1e0496b83ed5029dabc28a017088cc9147613c4e0da44e239ede864ecb231"
+        },
+        {
+          "file": "rf-remote-pcb-components-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 30374,
+          "sha256": "e79aa932790b99e3d97670304f024d568e9c65409f531c1b8b79e975c5878836"
+        },
+        {
+          "file": "rf-remote-pcb-components-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 9970,
+          "sha256": "2bc36d901314e6585ee643c9ca99238212e570190ebbfa13e68a18bc19b36f02"
+        }
+      ]
+    }
+  ]
+}

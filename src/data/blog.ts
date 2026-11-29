@@ -111,6 +111,26 @@ export const popularGuides = [
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    title: 'How to Choose an OEM Remote Control Supplier: A 12-Point Audit Checklist',
+    seoTitle: 'How to Choose an OEM Remote Control Supplier',
+    category: 'oem-odm',
+    excerpt: 'Use this 12-point audit checklist to evaluate an OEM remote control supplier on RF compatibility, QC, customization, compliance, pricing, and delivery.',
+    slug: 'how-to-choose-oem-remote-control-supplier',
+    author: 'Eric Huang',
+    publishedAt: '2026-11-29',
+    readTime: '12 min read',
+    image: '/images/blog/how-to-choose-oem-remote-control-supplier/oem-supplier-audit-checklist.webp',
+    thumbnail: '/images/blog/how-to-choose-oem-remote-control-supplier/oem-supplier-audit-checklist-320.webp',
+    imageSrcSet: '/images/blog/how-to-choose-oem-remote-control-supplier/oem-supplier-audit-checklist-320.webp 320w, /images/blog/how-to-choose-oem-remote-control-supplier/oem-supplier-audit-checklist-640.webp 640w, /images/blog/how-to-choose-oem-remote-control-supplier/oem-supplier-audit-checklist.webp 1024w',
+    imageAlt: 'Infographic summarizing the 12-point OEM remote control supplier audit checklist covering RF specialization, compatibility, customization, components, QC, RF testing, samples, lead time, MOQ, compliance, packaging, and after-sales support',
+    imageCaption: 'Quick-reference summary of the 12 audit checkpoints to verify before shortlisting an OEM RF remote control supplier.',
+    relatedSlugs: [
+      'oem-odm-hardware-future',
+      'same-shell-hidden-downgrade-remote-manufacturing-quality',
+      'rf-remote-wholesale-price-cost-drivers',
+    ],
+  },
+  {
     title: 'Fixed Code vs Rolling Code: How to Identify Your Gate Remote in 2 Minutes',
     seoTitle: 'Fixed vs Rolling Code: Identify Your Gate Remote',
     category: 'rolling-code',
