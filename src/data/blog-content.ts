@@ -11,6 +11,262 @@ export type BlogPost = BlogPostMeta & {
 /** Full article bodies, keyed by slug. Split from blog.ts so client list pages
  * ship only metadata instead of every article's full text. */
 export const blogContentBySlug: Record<string, BlogPostContentBlock[]> = {
+  'fixed-code-vs-rolling-code-identify-gate-remote': [
+    {
+      type: 'paragraph',
+      text: 'Two gate remotes can share the same outer casing, identical button layout, and even the same operating frequency, yet fail to operate the same gate. Manufacturers frequently reuse standard plastic housings across completely different internal circuit boards and encoder chips.',
+    },
+    {
+      type: 'paragraph',
+      text: 'For homeowners, installers, and trade buyers sourcing an aftermarket replacement gate remote, matching frequency alone does not guarantee gate remote compatibility. This guide walks through a practical 2-minute initial check—along with the limits of visual inspection—so you can tell whether a gate remote uses fixed code, EV1527 learning code, or rolling code before placing an order.',
+      links: [
+        {
+          text: 'aftermarket replacement gate remote',
+          href: '/compatibility',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'fixed-vs-rolling-difference',
+      text: 'Fixed Code vs Rolling Code: What Is the Difference?',
+    },
+    {
+      type: 'paragraph',
+      text: 'When comparing fixed code vs rolling code systems, the core technical difference is whether the transmitted code stays static on every button press or includes dynamically changing encrypted data verified by the receiver.',
+    },
+    {
+      type: 'paragraph',
+      text: 'A fixed code remote sends the exact same preset digital code every time you press a button. The gate receiver listens for that static binary sequence; whenever the received code matches what is stored or set on the receiver, the gate activates. Classic PT2262-based designs often configure their address using an internal row of physical DIP switches (tiny ON/OFF sliders matched to the receiver), while other fixed-code boards set their static address via soldered PCB pads. Because fixed-code hardware is simple and economical, it is commonly found on older residential gates, basic garage openers, parking barriers, and utility access doors.',
+    },
+    {
+      type: 'image',
+      src: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-code-dip-switch-pcb.webp',
+      srcSet: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-code-dip-switch-pcb-320.webp 320w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-code-dip-switch-pcb-640.webp 640w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-code-dip-switch-pcb.webp 1024w',
+      alt: 'Conceptual PCB layout of a fixed-code 433.92 MHz gate remote showing an 8-position red DIP switch bank, helical antenna, encoder IC, and 12V A23 battery',
+      caption: 'Conceptual fixed-code hardware layout: physical DIP switches set a static address code that stays identical on every press. Not all fixed-code boards include physical switches.',
+    },
+    {
+      type: 'heading',
+      id: 'ev1527-learning-code',
+      text: 'What About EV1527 Learning Code Remotes?',
+    },
+    {
+      type: 'paragraph',
+      text: 'In the RF remote industry, you will also encounter a closely related static-ID category called EV1527 learning code (also seen as PT1527). Unlike a DIP switch remote, an EV1527 chip has no manual address switches; instead, it transmits a 24-bit code word consisting of a factory-programmed 20-bit unique address ID and 4 bits of button data. Each press still sends a non-hopping code, and a compatible receiver saves that transmitter’s ID into memory during pairing via its Learn button.',
+    },
+    {
+      type: 'image',
+      src: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/ev1527-learning-code-workflow.webp',
+      srcSet: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/ev1527-learning-code-workflow-320.webp 320w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/ev1527-learning-code-workflow-640.webp 640w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/ev1527-learning-code-workflow.webp 1024w',
+      alt: 'Conceptual diagram of an EV1527 learning code remote transmitting a preset 24-bit code word to a 433.92 MHz receiver with a LEARN button',
+      caption: 'Conceptual EV1527 learning-code workflow: the chip sends a factory-set static code (20-bit unique address plus 4-bit key data), which the receiver registers when you press its Learn button.',
+    },
+    {
+      type: 'heading',
+      id: 'what-is-rolling-code',
+      text: 'What Is a Rolling Code Remote?',
+    },
+    {
+      type: 'paragraph',
+      text: 'A rolling code (code-hopping) remote changes part of its encoded data every time you press a button. Rather than randomizing the entire radio frame, a rolling-code packet typically combines a static identification section with a dynamically changing encrypted section.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Take Microchip’s widely used HCS301 KeeLoq encoder as a concrete example. According to Microchip’s HCS301 data sheet, each 66-bit transmission is divided into a 34-bit fixed portion (28-bit serial number, 4-bit button information, and 2 status bits) and a 32-bit encrypted hopping portion generated from a shared cryptographic key and an incrementing synchronization counter.',
+      links: [
+        {
+          text: 'Microchip’s HCS301 data sheet',
+          href: 'https://ww1.microchip.com/downloads/en/devicedoc/21143c.pdf',
+        },
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'When the gate receiver decodes a valid transmission, it verifies the hopping counter against its expected synchronization window, updates its stored state, and rejects previously accepted codes. This resists simple replay attacks where an unauthorized device records an accepted signal and replays it later. For a deeper technical breakdown of counters and sync windows, see our guide on why rolling-code remotes resist simple copying.',
+      links: [
+        {
+          text: 'why rolling-code remotes resist simple copying',
+          href: '/blog/why-rolling-code-remotes-resist-copying',
+        },
+      ],
+    },
+    {
+      type: 'image',
+      src: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/rolling-code-hcs301-keeloq-overview.webp',
+      srcSet: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/rolling-code-hcs301-keeloq-overview-320.webp 320w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/rolling-code-hcs301-keeloq-overview-640.webp 640w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/rolling-code-hcs301-keeloq-overview.webp 1024w',
+      alt: 'Conceptual overview of an HCS301 KeeLoq rolling-code remote sending a new encrypted code on each button press to a compatible gate receiver',
+      caption: 'Conceptual rolling-code overview using HCS301 KeeLoq as an example: the encrypted hopping portion advances on every press, resisting simple replay of previously accepted transmissions. Actual packet formats and security guarantees depend on the receiver implementation.',
+    },
+    {
+      type: 'heading',
+      id: 'two-minute-check',
+      text: 'How to Identify Your Gate Remote in 2 Minutes',
+    },
+    {
+      type: 'paragraph',
+      text: 'Before reaching for specialized RF test instruments, run through this structured 2-minute check to narrow down whether your transmitter is fixed code, learning code, or rolling code:',
+    },
+    {
+      type: 'list',
+      items: [
+        '0–30 seconds — Find the remote model number: Check the back shell, inside the battery compartment, or the PCB silkscreen for a brand and exact model number. Official model documentation is the fastest way to verify frequency and coding protocol.',
+        '30–60 seconds — Inspect for DIP switches and IC markings: Open the case and look for a miniature row of 8, 10, or 12 numbered ON/OFF switches (confirming a DIP-switch fixed code remote). Also check the main encoder IC: markings such as PT2262 point to fixed code, EV1527 / PT1527 indicate learning code, and HCS301 (or other HCS-series chips) indicate KeeLoq rolling code. Many chips are unmarked or potted, and having no DIP switches never proves rolling code.',
+        '60–90 seconds — Check the gate receiver: If the remote is unbranded or worn, inspect the gate receiver or main control board inside the operator enclosure. Record its brand, model number, and any frequency or protocol labels. Do not treat a Learn or Prog button on the board as proof of rolling code—fixed, learning, and rolling code receivers all use Learn buttons.',
+        '90–120 seconds — Confirm the protocol in documentation (or decode properly): Match the remote and receiver model numbers against the manufacturer’s technical sheet. For unlabeled legacy hardware beyond the 2-minute check, technicians should use a protocol-compatible RF analyzer or decoder rather than relying on a basic raw pulse counter, since noise, multi-frame bursts, or button flags can make raw output look variable.',
+      ],
+    },
+    {
+      type: 'callout',
+      title: 'Scope of This Quick Check',
+      text: 'These four steps provide a practical initial identification. If the model number, IC marking, or receiver protocol cannot be verified, do not guess based on housing appearance or frequency alone.',
+    },
+    {
+      type: 'heading',
+      id: 'five-key-differences',
+      text: 'Fixed Code vs Rolling Code: 5 Key Differences',
+    },
+    {
+      type: 'paragraph',
+      text: 'In field maintenance and aftermarket sourcing, fixed-code and rolling-code transmitters differ across five practical dimensions:',
+    },
+    {
+      type: 'list',
+      items: [
+        'Transmitted code behavior: Fixed code transmits the same static binary code on every press; rolling code combines a fixed transmitter ID portion with an encrypted hopping portion that advances on every press.',
+        'Security characteristics: Fixed code provides basic access control and is vulnerable to simple recording and replay; rolling code resists basic replay attacks because previously accepted hopping codes are rejected by the receiver.',
+        'Duplication methods: Many standard fixed-code models can be copied with compatible duplicators or matched via DIP switches (though proprietary formats still need dedicated replacements). Rolling code cannot be duplicated by basic fixed-code cloners and normally requires protocol-compatible remotes enrolled at the receiver.',
+        'Pairing and programming: Fixed-code remotes are set via DIP switches, receiver Learn buttons (common in EV1527 systems), or compatible cloning; rolling-code remotes are paired directly at the gate receiver or via a manufacturer-supported enrollment sequence.',
+        'Replacement compatibility: Fixed-code replacements must match frequency, modulation, and fixed/learning format (e.g., PT2262 or EV1527); rolling-code replacements must match frequency, modulation, and the exact rolling-code protocol supported by the receiver (e.g., HCS301 KeeLoq or a brand-specific protocol).',
+      ],
+    },
+    {
+      type: 'quote',
+      text: 'Frequency is only the radio carrier channel. The coding protocol and receiver firmware determine whether a gate actually responds.',
+    },
+    {
+      type: 'heading',
+      id: 'four-common-mistakes',
+      text: '4 Common Mistakes When Identifying a Gate Remote',
+    },
+    {
+      type: 'paragraph',
+      text: 'Most replacement compatibility returns happen when buyers rely on visual or frequency shortcuts instead of verifying the underlying RF protocol:',
+    },
+    {
+      type: 'list',
+      items: [
+        'Assuming 433 MHz automatically means fixed code or rolling code: Fixed code, EV1527 learning code, and rolling code transmitters all operate widely at 433.92 MHz as well as other regional bands.',
+        'Assuming a remote without DIP switches must use rolling code: Many fixed-code boards use soldered address pads, and EV1527 learning-code remotes use factory-burned static IDs—neither has physical DIP switches.',
+        'Assuming a receiver with a Learn button must support rolling code: A Learn button is only a pairing trigger on the receiver board. Fixed-code, learning-code, and rolling-code receivers all commonly use a Learn button to register transmitters.',
+        'Assuming two remotes with identical shells are interchangeable: Standard plastic housings are routinely shared across different frequencies, fixed-code PCBs, EV1527 chips, and rolling-code models.',
+      ],
+    },
+    {
+      type: 'callout',
+      title: 'Technical Clarification: Fixed Code vs Learning Code vs Rolling Code',
+      text: 'Keep these three terms distinct: Fixed Code (e.g., PT2262) uses a static address set by DIP switches or soldered pins; Learning Code (e.g., EV1527 / PT1527) uses a factory-preset static ID saved into receiver memory; Rolling Code (e.g., HCS301 / KeeLoq) transmits a fixed ID alongside an encrypted hopping code synchronized with the receiver. A rolling-code receiver may also require pressing a Learn button—so the button describes the enrollment step, not the coding type.',
+    },
+    {
+      type: 'heading',
+      id: 'can-fixed-replace-rolling',
+      text: 'Can a Fixed Code Remote Replace a Rolling Code Remote?',
+    },
+    {
+      type: 'paragraph',
+      text: 'In general, a fixed code remote cannot directly replace a rolling code remote, and vice versa. The gate receiver determines which protocols it can decode and authorize. If your receiver expects a synchronized HCS301 rolling code or a brand-specific rolling algorithm, it will ignore a static fixed-code or EV1527 transmission even at the exact same operating frequency.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Some multi-protocol universal remotes support selected fixed-code, learning-code, and rolling-code formats, and external add-on receivers can occasionally expand compatibility on older operators. However, universal remotes only work with the exact protocols loaded into their firmware. If a copy remote blinks as if cloning succeeded yet fails to open the gate, see our guide on why a copy remote reports success but does not work. For custom hardware projects requiring specific encoders, frequencies, or housings, review our custom OEM/ODM remote development options.',
+      links: [
+        {
+          text: 'why a copy remote reports success but does not work',
+          href: '/blog/why-universal-remote-cannot-copy',
+        },
+        {
+          text: 'custom OEM/ODM remote development options',
+          href: '/oem-odm',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'pre-order-checklist',
+      text: 'What to Check Before Buying a Replacement Gate Remote',
+    },
+    {
+      type: 'paragraph',
+      text: 'Before ordering a replacement batch or sample, run through this six-point checklist to confirm complete RF remote compatibility:',
+    },
+    {
+      type: 'list',
+      items: [
+        'Original remote brand and model: Record the exact model printed on the casing, inside the battery bay, or on the PCB.',
+        'Operating frequency: Confirm the exact frequency listed on the remote, receiver label, or manual (for example, 433.92 MHz or another regional band).',
+        'Coding type and protocol: Confirm fixed code (e.g., PT2262), EV1527 learning code, or a specific rolling code protocol (e.g., HCS301 KeeLoq or a proprietary brand protocol).',
+        'Modulation method (if specified): Note whether the receiver requires ASK/OOK, FSK, or another modulation standard.',
+        'Receiver brand and model: Check the label on the gate control board or external radio receiver.',
+        'Verified compatibility support: Confirm that your exact remote or receiver model is supported before purchasing—or request a sample verification on our gate remote compatibility page.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'You can also cross-check common aftermarket brand references or send your original remote and receiver labels via our compatibility reference directory before ordering.',
+      links: [
+        {
+          text: 'compatibility reference directory',
+          href: '/compatibility',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'faq',
+      text: 'Frequently Asked Questions',
+    },
+    {
+      type: 'paragraph',
+      text: '1. How do I know if my gate remote is fixed code or rolling code? Start with the 2-minute check: look up the model numbers on your remote and gate receiver in the manufacturer’s datasheet, inspect for physical DIP switches or encoder IC markings (such as PT2262, EV1527, or HCS301), and confirm the supported protocol. When labels are missing, a technician can verify the protocol using a compatible RF decoder.',
+    },
+    {
+      type: 'paragraph',
+      text: '2. Can a 433 MHz remote use rolling code? Yes. Frequency and coding protocol are independent specifications. A 433 MHz gate remote can use fixed code, EV1527 learning code, or rolling code depending on its internal encoder chip and the receiver it pairs with.',
+    },
+    {
+      type: 'paragraph',
+      text: '3. Can a rolling code remote be copied? Standard fixed-code cloners cannot duplicate a rolling-code remote because the receiver requires synchronized counter and encryption data. However, protocol-compatible replacement or universal remotes can often be paired directly to the gate receiver—or added via manufacturer-supported enrollment procedures—to function as valid replacements. See our garage door remote cloning security guide for more detail.',
+      links: [
+        {
+          text: 'garage door remote cloning security guide',
+          href: '/blog/garage-door-remote-cloning-security-guide',
+        },
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: '4. Why will my replacement gate remote not pair with the receiver? Pairing failures usually stem from a mismatched coding protocol, an incompatible frequency or modulation method, full receiver memory, or using the wrong programming sequence. Even when the frequency matches, the receiver rejects a remote using an unsupported protocol.',
+    },
+    {
+      type: 'paragraph',
+      text: '5. Can one universal remote support both fixed code and rolling code? Some multi-protocol universal remotes support selected fixed-code, learning-code, and rolling-code formats, occasionally allowing individual buttons to operate different gate or garage systems. Always verify that your specific receiver or original remote protocol is listed as supported before buying.',
+    },
+    {
+      type: 'heading',
+      id: 'references',
+      text: 'Technical References',
+    },
+    {
+      type: 'paragraph',
+      text: 'Microchip Technology Inc. — HCS301 KeeLoq Code Hopping Encoder Data Sheet (66-bit transmission structure: 32-bit encrypted hopping portion and 34-bit fixed portion), alongside standard PT2262 fixed-code and EV1527 / PT1527 OTP learning-code encoder specifications.',
+      links: [
+        {
+          text: 'HCS301 KeeLoq Code Hopping Encoder Data Sheet',
+          href: 'https://ww1.microchip.com/downloads/en/devicedoc/21143c.pdf',
+        },
+      ],
+    },
+  ],
   'why-rolling-code-remotes-resist-copying': [
     {
       type: 'paragraph',

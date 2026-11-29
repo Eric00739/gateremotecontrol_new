@@ -1,12 +1,12 @@
 # WindChord Remote 网站改造执行计划
 
-最新状态（2026-11-28）：已完成服务端组件拆分与全局 `I18nProvider` 瘦身、字体与对比度修复、Next.js 升级至 `16.4.6`、六语 36 个主要页面标题/摘要精简、首页 `FAQPage` 结构化数据补齐，以及 4 篇核心采购指南的五语翻译与收录接入（`d56aa67` 已推送至 `main`，GitHub Pages 部署状态待线上核对）。
+最新状态（2026-11-29）：`d56aa67`、`0b45743` 与 `46c423c` 的 GitHub Pages 部署均已成功（Actions `4613504` / `4613570` / `4621160`）。2026-11-29 已按所有者授权接入 GA4（`G-MRJ1QXP0MK`）追踪访问与询盘点击、补齐 24 条 GSC 404 旧重定向（合计 67 条），并在 GSC 重新提交 `sitemap.xml`（118 个网址）；未收录页面索引请求已由所有者处理。同日已推送 `17d7896` 至 `main`：完成 DIY 文章向 `/oem-odm` 导流、`/en/oem-odm` 与 `/en/compatibility` 采购词标题/摘要/H1 优化、6 篇核心文章内链补强及工程文章询盘类型分流（GitHub Pages 部署状态待核对）。
+
+此前状态（2026-11-28）：已完成服务端组件拆分与全局 `I18nProvider` 瘦身、字体与对比度修复、Next.js 升级至 `16.4.6`、六语 36 个主要页面标题/摘要精简、首页 `FAQPage` 结构化数据补齐，以及 4 篇核心采购指南的五语翻译与收录接入。
 
 此前状态（2026-10-20）：第一性原理复盘后的手机首屏性能、首页去重、正文字号和依赖安全修补已按所有者授权直接发布，业务提交 `7001315` 的 GitHub Pages build/deploy 成功。见第 27 节。
 
-本地待发布（2026-10-06）：已按所有者明确的两条获客业务重写六语核心销售文案，并实现定制项目／品牌替代双询盘入口。lint、静态构建、导出校验和六语浏览器检查通过；本批未提交、推送或部署。文案与验收见 `COPY_POSITIONING_REVIEW.md` 和第 26 节。下方发布状态仍为此前版本。
-
-最新状态（2026-10-06）：全站 WindChord Remote 更名及六语 sitemap/robots 修复已发布，业务提交 `32f1801` 的 GitHub Pages build/deploy 成功，正式站复查通过。正式公司名称为 Dongguan Fengxian Electronics Technology Co., Ltd.（东莞市风弦电子科技有限公司），域名、联系方式与地址保持不变。实施与发布凭证见第 25 节；下方 2026-10-05 的状态为此前批次的历史记录。
+此前状态（2026-10-06）：已按两条获客业务重写六语核心销售文案，并实现定制项目／品牌替代双询盘入口（文案与验收见 `COPY_POSITIONING_REVIEW.md` 和第 26 节）；全站 WindChord Remote 更名及六语 sitemap/robots 修复已随 `32f1801` 发布。正式公司名称为 Dongguan Fengxian Electronics Technology Co., Ltd.（东莞市风弦电子科技有限公司），域名、联系方式与地址保持不变。实施与发布凭证见第 25 节。
 
 状态（2026-10-05）：第一阶段与 C01–C03 已发布；SEO 提交 `91a614e` 的线上复核见第 14 节。CTA 与品牌表述见第 15 节，视频帧和整站配图见第 16–19 节，当前配图显示规则见第 20 节，已发布的采购文案与询盘优化见第 21 节。本轮工厂实拍标题、汽车遥控器、12 类场景及 42 个品牌入口已发布，验收见第 22 节。本地验证与发布凭证分别记录，不沿用旧版本分数。B04、B05、B08、B09 与 C04 等待真实资料或决策。
 
@@ -67,7 +67,7 @@
 
 真实图片由站点所有者后续提供。图片到位前，工厂区域应采用真实可核验的文字流程，或暂时隐藏图库，不能继续把未确认图片称为 “Factory Evidence”。
 
-## 2. 当前技术事实（2026-11-28）
+## 2. 当前技术事实（2026-11-29）
 
 - 项目使用 Next.js `16.4.6` 和 App Router，依赖声明为 `^16.4.6`（2026-11-28 升级）。
 - `next.config.mjs` 设置了 `output: 'export'`，当前产物是纯静态网站。
@@ -75,11 +75,11 @@
 - 本地化页面由 `src/app/[locale]/layout.tsx` 统一包裹 `LeadModalProvider` 与精简后的 `I18nProvider`（仅向客户端传递 `header` 与 `leadModal`），子页面没有重复 Provider；旧英文入口通过 `LegacyEnglishShell` 保留自己的 Provider。
 - 当前本地首页依次展示双业务首屏、两条采购路径、产品分类、品牌替代参考、样品与订单流程、现有生产场景、应用、指南、FAQ 和双 CTA。纯展示区块已改为 Server Components，仅将视频延迟挂载（`HeroVideo`）、搜索表格（`CompatibilitySearchTable`）、FAQ 手风琴（`FaqAccordion`）、品牌参考（`BrandReferences`）、导航与询盘弹窗保留为客户端组件。旧 `FactoryEvidenceSection`、`StatsSection`、`QualitySection`、`OemOdmSection` 已删除；未恢复工厂证据图库。
 - 首页公开矩阵只有 4 条兼容性记录，兼容性详情数据只有 6 个品牌；新增的 42 个品牌询盘参考不代表已确认兼容或现货，见第 22 节。
-- 询盘支持 WhatsApp、`mailto:` 和复制内容，无附件选择器或站内上传；需求预填、草稿生命周期和邮箱要求见 README。
+- 询盘支持 WhatsApp、`mailto:` 和复制内容，无附件选择器或站内上传；需求预填、草稿生命周期和邮箱要求见 README。站点已通过 `src/lib/analytics.ts` 与 `src/app/layout.tsx` 接入 GA4（`G-MRJ1QXP0MK`），追踪 `inquiry_modal_open`、`inquiry_whatsapp_click`、`inquiry_email_click` 和 `inquiry_copy_click`（覆盖弹窗、页头与页脚）。
 - 六套词典通过 `Record<Locale, Dictionary>` 以英文键结构执行构建时类型检查；六语 36 个主要页面 title ≤ 65 字符、description ≤ 160 字符；品牌详情与目录卡片使用 `brandPage.brands` 的本地化文案，首页与品牌页 FAQ 可见内容与 `FAQPage` 结构化数据同源。明显西班牙语乱码已修正，未完成母语审核。
 - 普通询盘入口在每套词典共用 `inquiryCta`，英文为 `Start an Inquiry`；目录、定制与品牌替代保留专用动作。当前本地首屏两个按钮分别打开 `oem` 和 `compatibility` 询盘，两张业务卡另保留现有服务页浏览链接；通用入口使用 `quote`。表单提示随需求类型更新，导航 Contact 指向现有页脚联系方式。
-- 博客元数据在 `src/data/blog.ts`，英文正文在 `src/data/blog-content.ts`，4 篇核心采购指南的五语译文在 `src/data/blog-translations/`；构建执行正文完整性与锚点/链接检查，不为未核实文章编造日期。
-- `npm run build` 还执行旧 URL 重定向生成、HTML 语言修正、六语 sitemap/robots 静态文件生成及 `scripts/verify-export.mjs`；当前本地校验包含 118 个 sitemap URL（72 个主要页面、26 篇英文文章与 4 篇核心指南的 20 个多语言版本）、265 条尾斜杠重定向、43 条旧重定向、168 条 FAQ 及六语博客完整目录中的全部文章链接。首页另检查双业务直接询盘及每张卡的类型／链接对应。品牌与联系方式以 `src/data/site.ts` 为准；最终更名验收与发布凭证见 `BRAND_UPDATE_REVIEW.md`。
+- 博客元数据在 `src/data/blog.ts`，英文正文在 `src/data/blog-content.ts`，4 篇核心采购指南的五语译文在 `src/data/blog-translations/`；构建执行正文完整性与锚点/链接检查，不为未核实文章编造日期。DIY 与硬件工程类文章（6 篇）的询盘弹窗预选 `oem`，文章底部 CTA 同步提供对应业务页次级跳转链接；`/en/oem-odm` 与 `/en/compatibility` 英文标题、摘要和 H1 已围绕采购词更新。
+- `npm run build` 还执行旧 URL 重定向生成、HTML 语言修正、六语 sitemap/robots 静态文件生成及 `scripts/verify-export.mjs`；当前本地校验包含 118 个 sitemap URL（72 个主要页面、26 篇英文文章与 4 篇核心指南的 20 个多语言版本）、265 条尾斜杠重定向、67 条旧重定向、168 条 FAQ 及六语博客完整目录中的全部文章链接。首页另检查双业务直接询盘及每张卡的类型／链接对应。品牌与联系方式以 `src/data/site.ts` 为准；最终更名验收与发布凭证见 `BRAND_UPDATE_REVIEW.md`。
 - 首页视频、生产场景区域与质量页使用所有者指定的视频帧，通过 `EditorialImage` 及 `src/data/visuals.ts` 管理；来源与处理记录见第 16 节及 `public/images/video/README.md`，不作为公司归属证据。产品、应用、OEM、目录、兼容性及博客使用第 17、22 节的 AI 示意图，通过 `GeneratedImage` 和 `src/data/generated-visuals.ts` 管理。
 
 任何执行模型开始写代码前，必须重新核查这些事实，不得把本计划当作永远正确的代码快照。
@@ -111,7 +111,7 @@
 - 若保留静态托管，选择哪家经过审核的表单/文件上传服务。
 - 询盘发送到哪个邮箱或 CRM。
 - 附件允许的类型、大小、保留时间和删除规则。
-- 是否允许添加防垃圾服务、转化统计或访问分析。
+- 是否允许添加防垃圾服务（访问与询盘点击统计已按所有者 2026-11-29 授权接入 GA4 `G-MRJ1QXP0MK`）。
 
 ### D4：产品资料
 

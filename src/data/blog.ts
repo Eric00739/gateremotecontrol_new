@@ -111,6 +111,26 @@ export const popularGuides = [
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    title: 'Fixed Code vs Rolling Code: How to Identify Your Gate Remote in 2 Minutes',
+    seoTitle: 'Fixed vs Rolling Code: Identify Your Gate Remote',
+    category: 'rolling-code',
+    excerpt: 'Identify fixed code, EV1527 learning code, or rolling code gate remotes in 2 minutes using model labels, DIP switches, IC markings, and receiver specs.',
+    slug: 'fixed-code-vs-rolling-code-identify-gate-remote',
+    author: 'Eric Huang',
+    publishedAt: '2026-11-29',
+    readTime: '7 min read',
+    image: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-vs-rolling-code-comparison.webp',
+    thumbnail: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-vs-rolling-code-comparison-320.webp',
+    imageSrcSet: '/images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-vs-rolling-code-comparison-320.webp 320w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-vs-rolling-code-comparison-640.webp 640w, /images/blog/fixed-code-vs-rolling-code-identify-gate-remote/fixed-vs-rolling-code-comparison.webp 1024w',
+    imageAlt: 'Side-by-side conceptual comparison of fixed code sending the same static code every press versus rolling code sending a different encrypted code each press',
+    imageCaption: 'Conceptual comparison: fixed-code remotes transmit the same static code on every press, whereas rolling-code systems advance an encrypted hopping portion each time.',
+    relatedSlugs: [
+      'why-rolling-code-remotes-resist-copying',
+      'garage-door-remote-cloning-security-guide',
+      'why-universal-remote-cannot-copy',
+    ],
+  },
+  {
     title: 'Why Rolling-Code Remotes Resist Simple Copying',
     seoTitle: 'Rolling-Code Remote Security: Counters, Sync Windows and Replay',
     category: 'rolling-code',

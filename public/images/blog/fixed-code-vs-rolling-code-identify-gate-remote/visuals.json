@@ -1,0 +1,125 @@
+{
+  "slug": "fixed-code-vs-rolling-code-identify-gate-remote",
+  "createdAt": "2026-11-29",
+  "tool": "Owner-supplied technical illustrations; sharp WebP conversion",
+  "usage": "Conceptual RF identification and protocol diagrams, not specific SKU photos, RF captures, or compatibility guarantees.",
+  "processing": "4:3 preserved without cropping; 1024/640/320-pixel WebP at quality 88/86/84.",
+  "assets": [
+    {
+      "id": "fixed-vs-rolling-code-comparison",
+      "sourceFile": "media_1795918361818_fe091c37.jpg",
+      "sourceSha256": "9911a29a36e47013816054c94b29438a6d067170ef9eb58477f45e0ad8a54aa1",
+      "designIntent": "Side-by-side conceptual comparison showing repeated static codes for fixed-code remotes versus changing encrypted codes for rolling-code remotes.",
+      "files": [
+        {
+          "file": "fixed-vs-rolling-code-comparison.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 61750,
+          "sha256": "28b76ac5aee743136d8c5f199d821598f7a81537d4076d6e346d2c9ba0530d86"
+        },
+        {
+          "file": "fixed-vs-rolling-code-comparison-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 32318,
+          "sha256": "bbabb42dfe36144a5ae79f972fac3b8a73524d1658b44c8b60081b34ddabc5a6"
+        },
+        {
+          "file": "fixed-vs-rolling-code-comparison-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 12678,
+          "sha256": "d23c8215e219da71415ef94bb32f1df24cfc700a98144f578cb3644b3a342242"
+        }
+      ]
+    },
+    {
+      "id": "fixed-code-dip-switch-pcb",
+      "sourceFile": "media_1795918361867_ad4e5faf.jpg",
+      "sourceSha256": "79ed99fd28c946491d3cb95fef9c81f146f0f79e60ada4c93717a10edcad89a6",
+      "designIntent": "Conceptual PCB layout of a fixed-code gate remote with an 8-pin DIP switch bank, 433.92 MHz crystal, helical antenna, and 12V A23 battery.",
+      "files": [
+        {
+          "file": "fixed-code-dip-switch-pcb.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 167864,
+          "sha256": "a0e310acc5972535ffd8204816a8c4a8bd578983e9e5d5583e211831999f11a0"
+        },
+        {
+          "file": "fixed-code-dip-switch-pcb-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 72632,
+          "sha256": "629b1f7679bbfd8f340acd0ee9a943926ae4aabfa6ab3e8fd12c1d34c3ee7b35"
+        },
+        {
+          "file": "fixed-code-dip-switch-pcb-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 22616,
+          "sha256": "90ee3f85a87a1822d2d6eddeddf6a4eb1f9339aa544bd5f24d92db9037f57df7"
+        }
+      ]
+    },
+    {
+      "id": "ev1527-learning-code-workflow",
+      "sourceFile": "media_1795918361887_9e88858f.jpg",
+      "sourceSha256": "ebf55d33cc77497ded1c0de1b27e316ad794b57833f6a7b2733c897d9d1e3555",
+      "designIntent": "Conceptual EV1527 learning-code remote and receiver pairing workflow showing transmit, receiver Learn button press, and ID storage.",
+      "files": [
+        {
+          "file": "ev1527-learning-code-workflow.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 190696,
+          "sha256": "e7938c671625a9985d7db2a32db55f15657ff78cdf772527c4eb7753296f896a"
+        },
+        {
+          "file": "ev1527-learning-code-workflow-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 85640,
+          "sha256": "27908371def535ab87927c0b64ad0f63394c280095b4788a98a2bebec71686a8"
+        },
+        {
+          "file": "ev1527-learning-code-workflow-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 26200,
+          "sha256": "001a4bc4b3f6458758aaec1c475dd0ecfcf17cb76c4cc99a285427910df64099"
+        }
+      ]
+    },
+    {
+      "id": "rolling-code-hcs301-keeloq-overview",
+      "sourceFile": "media_1795918361902_f8beb61d.jpg",
+      "sourceSha256": "126823622179524650964fa3f7357a53ce2b5ed8676f9847cb00ae6d00d90093",
+      "designIntent": "Conceptual HCS301 KeeLoq rolling-code transmitter and receiver overview showing encrypted hopping codes advancing on each press.",
+      "files": [
+        {
+          "file": "rolling-code-hcs301-keeloq-overview.webp",
+          "width": 1024,
+          "height": 768,
+          "bytes": 177646,
+          "sha256": "e79d2024543e6fe2c27ca9df12b061e5f4a7c6761c931a19f004ef8ade4665d4"
+        },
+        {
+          "file": "rolling-code-hcs301-keeloq-overview-640.webp",
+          "width": 640,
+          "height": 480,
+          "bytes": 81170,
+          "sha256": "2f86f7967c10142b0408a79f77d7379c0f61906be0eb3e9e63bb9563f415db7c"
+        },
+        {
+          "file": "rolling-code-hcs301-keeloq-overview-320.webp",
+          "width": 320,
+          "height": 240,
+          "bytes": 25584,
+          "sha256": "a58096fa9fc4409414a8576a9c610429ec1f03202b3b34fcf0c42c6c25e42955"
+        }
+      ]
+    }
+  ]
+}

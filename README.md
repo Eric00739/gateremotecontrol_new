@@ -70,7 +70,7 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 ~/.codex/skills/playwright/scripts/playwright_cli.sh -s=windchord-inquiry close
 ```
 
-接入真实表单、附件上传、CRM、统计或其他第三方服务前，需要先确认托管、隐私和密钥方案。
+已按所有者 2026-11-29 授权接入 Google Analytics 4（`G-MRJ1QXP0MK`，通过 `src/lib/analytics.ts` 与 `src/app/layout.tsx` 延迟加载），追踪 `inquiry_modal_open`、`inquiry_whatsapp_click`、`inquiry_email_click` 和 `inquiry_copy_click`。接入真实表单提交、附件上传、CRM 或其他第三方服务前，仍需先确认托管、隐私和密钥方案。
 
 不要把未经站点所有者确认的公司身份、工厂关系、SKU、MOQ、认证、交期、客户案例或图片场景写成事实。真实产品和工厂图片到位前，不重新启用“工厂证据”图库。
 
