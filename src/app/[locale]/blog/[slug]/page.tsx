@@ -479,11 +479,24 @@ export default async function BlogPostPage({
     categoryLabels[post.category] ||
     blogCategories.find((category) => category.key === post.category)?.label ||
     post.category;
-  const inquiryPrefillType = post.category === 'oem-odm'
+  const oemEngineeringSlugs = new Set([
+    'build-your-own-rf-remote-control-beginner-guide',
+    'circuits-dont-act-good-enough-transmitter-modules',
+    'rf-receiver-module-selection-parameters',
+    'cr2032-rf-remote-battery-life',
+    'rf-remote-controller-application-scenarios',
+    'rf-wifi-dual-mode-smart-switch',
+  ]);
+  const inquiryPrefillType = post.category === 'oem-odm' || oemEngineeringSlugs.has(post.slug)
     ? 'oem'
     : post.category === 'buyer-checklist'
       ? 'quote'
       : 'compatibility';
+  const secondaryCtaLink = inquiryPrefillType === 'oem'
+    ? { href: `/${locale}/oem-odm`, label: dict.header.oemOdm }
+    : inquiryPrefillType === 'quote'
+      ? { href: `/${locale}/request-catalog`, label: dict.footer.requestCatalog }
+      : { href: `/${locale}/compatibility`, label: dict.header.compatibility };
   const articleSections = buildArticleSections(post.content);
   const publishedDateLabel = formatPublishedDate(post.publishedAt);
   const headingIdsByIndex = new Map(articleSections.map((section) => [section.blockIndex, section.id]));
@@ -571,12 +584,20 @@ export default async function BlogPostPage({
             <p className="mt-2 text-sm leading-7 text-[#C7D7E8]">
               {dict.blogPost.needHelpSubtitle}
             </p>
-            <LeadModalTrigger
-              prefillType={inquiryPrefillType}
-              className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#FF8A1F] px-5 py-2.5 text-sm font-bold text-[#062748] transition-colors hover:bg-[#F97316]"
-            >
-              {dict.blogPost.contactUs} <ArrowRight className="h-4 w-4" />
-            </LeadModalTrigger>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <LeadModalTrigger
+                prefillType={inquiryPrefillType}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#FF8A1F] px-5 py-2.5 text-sm font-bold text-[#062748] transition-colors hover:bg-[#F97316]"
+              >
+                {dict.blogPost.contactUs} <ArrowRight className="h-4 w-4" />
+              </LeadModalTrigger>
+              <Link
+                href={secondaryCtaLink.href}
+                className="inline-flex items-center gap-2 rounded-lg border border-[#2A587C] px-5 py-2.5 text-sm font-semibold text-[#C7D7E8] transition-colors hover:border-[#FF8A1F]/50 hover:text-[#F7FBFF]"
+              >
+                {secondaryCtaLink.label} <ArrowRight className="h-4 w-4 text-[#FF8A1F]" />
+              </Link>
+            </div>
           </div>
         </article>
 
