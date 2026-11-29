@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import LeadModalTrigger from './LeadModalTrigger';
 import { useDict, useLocale, locales, localeNames, type Locale } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -148,6 +149,11 @@ export default function Header() {
               href={`https://wa.me/${siteContact.whatsAppNumber}`}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('inquiry_whatsapp_click', {
+                placement: 'header',
+                locale: currentLocale,
+                source_page: pathname,
+              })}
               className="inline-flex h-9 w-9 items-center justify-center rounded-md text-[#22C55E] hover:bg-[#22C55E]/10 hover:text-[#16A34A] transition-colors"
               aria-label="WhatsApp"
             >

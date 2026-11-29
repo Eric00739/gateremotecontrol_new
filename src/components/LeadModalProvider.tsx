@@ -1,6 +1,7 @@
 'use client';
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import LeadModal from './LeadModal';
 
 export type PrefillType = 'quote' | 'catalog' | 'compatibility' | 'oem' | 'sample' | 'support';
@@ -55,6 +56,12 @@ export default function LeadModalProvider({ children }: { children: ReactNode })
     setSourceUrl(window.location.href);
     setReturnFocusElement(trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null));
     setOpen(true);
+    trackEvent('inquiry_modal_open', {
+      request_type: type,
+      source_page: window.location.pathname,
+      model_reference: context.modelReference,
+      product_interest: context.productInterest,
+    });
   }, []);
 
   const closeModal = useCallback(() => {

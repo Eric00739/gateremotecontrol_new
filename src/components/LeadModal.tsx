@@ -6,6 +6,7 @@ import { Check, Copy, X } from 'lucide-react';
 import { useLeadModal, type InquiryContext, type PrefillType } from './LeadModalProvider';
 import { localeNames, useDict, useLocale } from '@/i18n';
 import { siteContact } from '@/data/site';
+import { trackEvent } from '@/lib/analytics';
 
 const WHATSAPP_NUMBER = siteContact.whatsAppNumber;
 const EMAIL = siteContact.email;
@@ -158,6 +159,12 @@ function LeadModalContent() {
     const label = requestTypeOptions.find(o => o.value === draft.requestType)?.label || dict.leadModal.messageFallbackType;
     const subject = encodeURIComponent(`${dict.leadModal.messageSubjectPrefix}: ${label}`);
     const body = encodeURIComponent(text);
+    trackEvent('inquiry_email_click', {
+      placement: 'modal',
+      request_type: draft.requestType,
+      locale,
+      source_page: window.location.pathname,
+    });
     window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
     setCopiedSession(null);
   };
@@ -198,7 +205,15 @@ function LeadModalContent() {
       }
     }
 
-    if (copied) setCopiedSession(inquirySession);
+    if (copied) {
+      setCopiedSession(inquirySession);
+      trackEvent('inquiry_copy_click', {
+        placement: 'modal',
+        request_type: draft.requestType,
+        locale,
+        source_page: window.location.pathname,
+      });
+    }
     copyResetTimerRef.current = window.setTimeout(() => {
       if (operation === copyOperationRef.current) {
         setCopiedSession(current => current === inquirySession ? null : current);
@@ -313,6 +328,12 @@ function LeadModalContent() {
               type="button"
               onClick={() => {
                 const text = buildMessage();
+                trackEvent('inquiry_whatsapp_click', {
+                  placement: 'modal',
+                  request_type: draft.requestType,
+                  locale,
+                  source_page: window.location.pathname,
+                });
                 window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
                 setCopiedSession(null);
               }}

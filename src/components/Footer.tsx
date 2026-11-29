@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { companyName, siteContact, siteLogoSmall, siteName } from '@/data/site';
 import LeadModalTrigger from './LeadModalTrigger';
+import TrackedContactLink from './TrackedContactLink';
 import type { Locale } from '@/i18n';
 import type { Dictionary } from '@/i18n/dictionaries';
 import BrandReferences from './BrandReferences';
@@ -63,12 +64,26 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
               {dict.footer.sendModelList}
             </p>
             <div className="space-y-2 text-sm text-[#C7D7E8]">
-              <a href={`mailto:${siteContact.email}`} className="block break-words hover:text-[#FF8A1F] transition-colors">
+              <TrackedContactLink
+                href={`mailto:${siteContact.email}`}
+                eventName="inquiry_email_click"
+                placement="footer"
+                locale={locale}
+                className="block break-words hover:text-[#FF8A1F] transition-colors"
+              >
                 {siteContact.email}
-              </a>
-              <a href={`https://wa.me/${siteContact.whatsAppNumber}`} target="_blank" rel="noopener noreferrer" className="block hover:text-[#FF8A1F] transition-colors">
+              </TrackedContactLink>
+              <TrackedContactLink
+                href={`https://wa.me/${siteContact.whatsAppNumber}`}
+                eventName="inquiry_whatsapp_click"
+                placement="footer"
+                locale={locale}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block hover:text-[#FF8A1F] transition-colors"
+              >
                 WhatsApp: {siteContact.telephone}
-              </a>
+              </TrackedContactLink>
               <p className="text-xs leading-relaxed text-[#7F9AB7]">
                 {siteContact.address}
               </p>
