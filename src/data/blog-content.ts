@@ -11,6 +11,410 @@ export type BlogPost = BlogPostMeta & {
 /** Full article bodies, keyed by slug. Split from blog.ts so client list pages
  * ship only metadata instead of every article's full text. */
 export const blogContentBySlug: Record<string, BlogPostContentBlock[]> = {
+  'rf-remote-control-module-types': [
+    {
+      type: 'paragraph',
+      text: 'Consider a common engineering scenario: two 433.92 MHz wireless receivers sit side by side on the same test bench, tuned to the exact same frequency, yet behave completely differently once installed. In an illustrative field deployment, one receiver might trigger a driveway gate reliably from roughly 80 meters away in a residential area, while the other drops to around 15 meters whenever an LED streetlight driver or switching power supply operates nearby.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Operating frequency alone never defines wireless performance. When specifying an RF remote control module, practical range, interference tolerance, and production yield depend on five interacting variables: modulation scheme, receiver architecture, device-specific sensitivity under defined test conditions, channel bandwidth, and antenna integration.',
+    },
+    {
+      type: 'paragraph',
+      text: 'For OEM engineers and procurement teams, treating RF modules as interchangeable “433 MHz commodities” leads to avoidable field returns and redesigns. This guide separates modulation from receiver architecture, connects both to real RF ICs, and gives buyers a practical framework for qualifying the right module before production.',
+    },
+    {
+      type: 'heading',
+      id: 'what-is-an-rf-remote-control-module',
+      text: 'What Is an RF Remote Control Module?',
+    },
+    {
+      type: 'paragraph',
+      text: 'In OEM sourcing, the phrase “RF module” is routinely applied to four distinct hardware tiers. Clarifying the interface tier up front prevents misquotes and integration surprises:',
+    },
+    {
+      type: 'list',
+      items: [
+        'RF Transmitter Module (One-way TX — DATA input pin): Modulates digital pulses from an encoder IC or MCU onto an RF carrier.',
+        'RF Receiver Module (One-way RX — Raw TTL DATA pin): Demodulates RF signals only. Most bare ASK/OOK modules output continuous random noise on DATA when idle (as AGC maximizes gain), requiring host MCU filtering.',
+        'RF Transceiver Module (Two-way half-duplex — SPI / UART): Sends and receives packetized data; supports ACKs, status feedback, and hardware packet or CRC filtering.',
+        'Receiver Controller Board (One-way or two-way — Dry-contact Relay / MOSFET): Integrates an RF receiver module with an MCU/decoder, pairing memory, power regulation, and load-switching outputs.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Procurement takeaway: a bare RF receiver module does not know whether a signal comes from an authorized remote, nor can it switch a gate motor or lock directly. Before requesting quotes, define your required output tier (DATA, SPI/UART, or Relay), your encoding compatibility—such as fixed code, learning code, or rolling code encryption—and whether your engineering team will handle firmware decoding or prefers a turnkey controller board.',
+      links: [
+        {
+          text: 'fixed code, learning code, or rolling code encryption',
+          href: '/blog/fixed-code-vs-rolling-code-identify-gate-remote',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'ask-ook-vs-fsk-modulation',
+      text: 'ASK/OOK vs. FSK: Understanding RF Modulation',
+    },
+    {
+      type: 'paragraph',
+      text: 'Modulation defines how digital 1s and 0s are imprinted onto an RF carrier wave. Across sub-GHz remote controls (315 MHz, 433.92 MHz, 868 MHz, and 915 MHz), ASK/OOK and FSK (including 2-FSK and GFSK) cover most OEM applications.',
+    },
+    {
+      type: 'image',
+      src: '/images/blog/rf-remote-control-module-types/ask-ook-vs-fsk-waveforms.webp',
+      srcSet: '/images/blog/rf-remote-control-module-types/ask-ook-vs-fsk-waveforms-320.webp 320w, /images/blog/rf-remote-control-module-types/ask-ook-vs-fsk-waveforms-640.webp 640w, /images/blog/rf-remote-control-module-types/ask-ook-vs-fsk-waveforms.webp 1024w',
+      alt: 'Waveform diagram comparing ASK/OOK amplitude modulation and FSK frequency shift keying for RF remote control modules',
+      caption: 'ASK/OOK varies carrier amplitude (on for 1, off for 0); FSK holds amplitude constant and shifts carrier frequency between f1 and f0.',
+    },
+    {
+      type: 'heading',
+      id: 'ask-ook-explained',
+      text: 'ASK / OOK (Amplitude Shift Keying / On-Off Keying)',
+    },
+    {
+      type: 'paragraph',
+      text: 'ASK encodes digital data by varying carrier amplitude. Remote controls overwhelmingly use OOK (On-Off Keying), turning the carrier on for a 1 and completely off for a 0.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Advantages: Minimal transmitter circuitry, low BOM cost, and broad compatibility with legacy encoder chips. Because the transmitter emits no RF power during 0 bits, OOK minimizes average transmit current in coin-cell key fobs.',
+        'Limitations: Because information resides in amplitude, ASK/OOK receivers are more susceptible to amplitude-domain interference—such as motor arcing, switching-supply noise, and impulse bursts—as well as dynamic threshold tracking errors when signal strength varies rapidly (as detailed in Texas Instruments Design Note DN022).',
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'fsk-2fsk-gfsk-explained',
+      text: 'FSK (2-FSK and GFSK)',
+    },
+    {
+      type: 'paragraph',
+      text: 'FSK encodes digital bits by shifting the carrier frequency above or below a nominal center frequency (f1 for 1, f0 for 0). 2-FSK switches directly between two frequencies, while GFSK (Gaussian FSK) passes baseband pulses through a Gaussian filter first to smooth transitions, reducing occupied bandwidth and adjacent-channel spectral splatter—making GFSK common in tighter regional spectrum bands and higher-data-rate links.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Advantages: Because the carrier maintains a constant envelope, FSK receivers can use limiting amplifiers to strip away amplitude noise before demodulation. However, engineering teams should separate three distinct interference mechanisms: FSK improves immunity to amplitude noise, but co-channel interference inside the target passband degrades both ASK and FSK, and deep multipath fading nulls can drop either link if received signal power falls below the receiver’s noise floor.',
+        'Limitations: Reliable FSK links require controlled frequency stability and well-defined frequency deviation on both ends of the link. While the exact circuit implementation depends on transmitter architecture and channel bandwidth, meeting tighter frequency tolerances typically adds design complexity and BOM cost compared with basic OOK transmitters.',
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'ask-vs-fsk-comparison',
+      text: 'ASK/OOK vs. FSK: Key Engineering Differences',
+    },
+    {
+      type: 'list',
+      items: [
+        'Modulation Principle: ASK/OOK varies carrier amplitude (OOK switches carrier on/off); FSK shifts carrier frequency (GFSK adds Gaussian pulse shaping).',
+        'Interference Profile: ASK/OOK is more vulnerable to amplitude and impulse noise; FSK offers stronger immunity to amplitude noise, though still subject to co-channel interference and deep multipath nulls.',
+        'Power Consumption: ASK/OOK achieves low transmitter average current (zero RF output on 0 bits); FSK transmits a continuous carrier during active packets, with overall system draw depending on IC design and duty cycling.',
+        'Circuit Complexity & BOM Cost: ASK/OOK offers low complexity and lower BOM cost; FSK requires moderate-to-high complexity and tighter control of frequency stability and deviation, increasing BOM cost.',
+        'Typical Applications: ASK/OOK fits residential garage remotes, basic gate openers, and consumer wireless switches; FSK/GFSK fits commercial access control, industrial wireless telemetry, and two-way remotes.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Avoid the “FSK always goes farther” myth: under equal average transmit power and equivalent receiver noise bandwidth, theoretical non-coherent OOK and FSK link margins are close. Under equal peak transmit power, FSK can hold a theoretical sensitivity advantage because OOK transmits no energy during 0 bits. In practice, however, usable field range is heavily driven by receiver bandwidth, local interference, antenna efficiency, and operating band—factors that must be evaluated alongside your receiver sensitivity and range test conditions.',
+      links: [
+        {
+          text: 'receiver sensitivity and range test conditions',
+          href: '/blog/rf-receiver-sensitivity-range-spec',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'super-regenerative-vs-superheterodyne',
+      text: 'Super-Regenerative vs. Superheterodyne Receiver Architecture',
+    },
+    {
+      type: 'paragraph',
+      text: 'While modulation defines how data rides on the wave, receiver architecture defines how the hardware captures, filters, and demodulates that wave.',
+    },
+    {
+      type: 'image',
+      src: '/images/blog/rf-remote-control-module-types/super-regenerative-vs-superheterodyne.webp',
+      srcSet: '/images/blog/rf-remote-control-module-types/super-regenerative-vs-superheterodyne-320.webp 320w, /images/blog/rf-remote-control-module-types/super-regenerative-vs-superheterodyne-640.webp 640w, /images/blog/rf-remote-control-module-types/super-regenerative-vs-superheterodyne.webp 1024w',
+      alt: 'Block diagram comparing super-regenerative and superheterodyne RF receiver architectures with external or integrated IF filtering',
+      caption: 'Superheterodyne receivers translate signals to an intermediate frequency for sharp filtering via external, integrated, or digital channel filters (distinct from direct-conversion zero-IF architectures).',
+    },
+    {
+      type: 'heading',
+      id: 'super-regenerative-receiver',
+      text: 'Super-Regenerative Receiver',
+    },
+    {
+      type: 'paragraph',
+      text: 'A super-regenerative receiver uses a quenched oscillator—an RF oscillator biased near self-oscillation and periodically turned off (“quenched”) at an ultrasonic rate. Incoming RF energy accelerates oscillation buildup during each cycle, allowing the receiver to recover baseband data with minimal circuitry.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Advantages: Very low component count, small footprint, and lowest BOM cost.',
+        'Limitations: Wide LC tank bandwidth leads to weak selectivity and poor adjacent-channel rejection. Center frequency can drift with temperature, voltage shifts, or nearby metal/hands. Many budget boards rely on manually tuned inductor coils, creating batch-to-batch variance, and the oscillating front end can radiate unintended RF energy through the antenna, complicating EMC testing.',
+        'Actual sensitivity context: Super-regenerative sensitivity is not a fixed architectural bracket—it varies substantially by circuit design, tuning precision, bandwidth, data rate, and test conditions.',
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'superheterodyne-receiver-ic-examples',
+      text: 'Superheterodyne Receiver (and Real-World RF IC Examples)',
+    },
+    {
+      type: 'paragraph',
+      text: 'A superheterodyne receiver mixes the incoming RF signal with a Local Oscillator (LO) inside a Mixer to produce a fixed Intermediate Frequency (IF), where sharp channel filtering separates the target signal from nearby interferers. Importantly, modern superheterodyne receivers do not always require bulky external ceramic or SAW IF filters—depending on the RF IC, channel filtering can be implemented using external discrete IF filters, integrated on-chip analog IF filters, or digital channel filters:',
+    },
+    {
+      type: 'list',
+      items: [
+        'Integrated ASK/OOK Superheterodyne Example — Microchip MICRF219A: Designed for 300–450 MHz sub-GHz links, the MICRF219A integrates internal IF filtering—explicitly requiring no external IF filter—and achieves -110 dBm sensitivity at 1 kbps (0.1% BER) while minimizing external tuning components.',
+        'Multi-Modulation Digital-IF Example — Texas Instruments CC113L: Supporting 2-FSK, GFSK, and ASK/OOK across sub-GHz ISM bands, the CC113L uses programmable digital channel filtering and reaches sensitivity down to -116 dBm at 0.6 kbps under datasheet test conditions.',
+      ],
+    },
+    {
+      type: 'callout',
+      title: 'Why Headline dBm Cannot Be Compared Directly',
+      text: 'Notice why real ICs like the MICRF219A (-110 dBm) and CC113L (-116 dBm) cannot be compared by headline dBm alone: their data rates (1 kbps vs. 0.6 kbps), modulation schemes, channel bandwidths, and BER criteria differ.',
+    },
+    {
+      type: 'heading',
+      id: 'receiver-architecture-comparison',
+      text: 'Engineering Comparison: Super-Regenerative vs. Superheterodyne',
+    },
+    {
+      type: 'list',
+      items: [
+        'Sensitivity: Device-specific, not architecture-specific. Always compare sensitivity under identical data-rate, bandwidth, modulation, and BER/PER test conditions. Modern integrated superheterodyne ICs deliver repeatable sensitivity under tightly controlled bandwidths.',
+        'Selectivity & Adjacent-Channel Rejection: Super-regenerative designs have low selectivity (wide LC passband) and are easily desensitized by strong nearby signals; superheterodyne designs provide narrowband external, integrated, or digital IF filtering that sharply attenuates out-of-band interferers.',
+        'Frequency & Thermal Stability: Super-regenerative LC tank circuits drift across temperature and aging; superheterodyne crystal-referenced LO/PLL circuits maintain a tight center frequency.',
+        'Production Consistency: Lower in super-regenerative boards when manual coil tuning is used; high in superheterodyne designs using no-tune integrated RF ICs.',
+        'Power Consumption & BOM Cost: Power draw varies by circuit design, active current, and wake-on-radio/polling duty cycles in both architectures; super-regenerative carries the lowest BOM cost, while superheterodyne is moderate to higher.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Maintain perspective: super-regenerative receivers still serve cost-driven indoor consumer products where occasional retry presses are acceptable. Conversely, superheterodyne receivers are not immune to interference—co-channel noise directly on 433.92 MHz, noisy switching power rails, or a detuned antenna will still degrade reception.',
+    },
+    {
+      type: 'heading',
+      id: 'modulation-and-architecture-combinations',
+      text: 'How Modulation and Receiver Architecture Work Together',
+    },
+    {
+      type: 'paragraph',
+      text: 'Modulation and receiver architecture are independent design axes. Evaluating an RF remote control module requires looking at how both axes interact—and how closely receiver bandwidth matches transmitter accuracy:',
+    },
+    {
+      type: 'list',
+      items: [
+        'ASK + Super-Regenerative: Lowest BOM cost and simplest circuit, but wide passband limits selectivity and thermal stability. Fits ultra-low-cost indoor switches and short-range consumer devices; poor fit for electrically noisy outdoor sites.',
+        'ASK + Superheterodyne: Retains low-cost OOK transmitter compatibility while adding narrowband IF selectivity and production repeatability. Fits residential garage doors, aftermarket gate receivers, and legacy OOK upgrades; still susceptible to strong amplitude impulse noise.',
+        'FSK + Superheterodyne: Pairs amplitude-noise resilience with sharp channel filtering and crystal-referenced stability. Fits commercial gates, industrial controls, and two-way links; requires frequency-stable transmitters and a higher BOM budget.',
+      ],
+    },
+    {
+      type: 'callout',
+      title: 'Two Technical Clarifications Often Missed in Generic Guides',
+      text: 'First, FSK + Super-Regenerative is uncommon in conventional low-cost remote modules, though specialized narrowband FSK/MSK super-regenerative designs have been validated in IEEE literature—their extra calibration and circuit overhead typically erode the cost advantage. Second, modern sub-GHz receivers may use superheterodyne (including low-IF) or direct-conversion (zero-IF) architectures; zero-IF translates the carrier straight to baseband rather than an intermediate frequency, making it a distinct architecture from superheterodyne.',
+    },
+    {
+      type: 'paragraph',
+      text: 'Critical system trap — transmitter tolerance vs. receiver bandwidth: upgrading to a narrowband superheterodyne receiver without checking your transmitter’s frequency tolerance can break an existing link. If a legacy ASK remote drifts wider across temperature than the new receiver’s IF passband, communication fails in winter cold or summer heat. Receiver channel bandwidth must always match your RF transmitter output and repeatability tolerance plus modulation bandwidth.',
+      links: [
+        {
+          text: 'RF transmitter output and repeatability',
+          href: '/blog/circuits-dont-act-good-enough-transmitter-modules',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'five-common-buying-mistakes',
+      text: 'Five Common Mistakes When Buying RF Receiver Modules',
+    },
+    {
+      type: 'list',
+      items: [
+        '1. Comparing sensitivity specs without test conditions: Sensitivity shifts sharply with data rate, modulation index, bandwidth, and pass threshold (0.1% BER vs. 10% packet error rate). Fix: require conducted 50-ohm sensitivity reports specifying exact data rate, modulation, IF bandwidth, supply voltage, and BER/PER criteria.',
+        '2. Ignoring antenna matching and enclosure interference: Validating range on an open bench with a loose wire antenna, then installing the PCB inside a metal gate cabinet or next to a battery pack, detunes antenna impedance and distorts radiation patterns. Fix: define antenna type early (external 50-ohm SMA/IPEX coax vs. enclosure-tuned PCB/spring antenna) and validate radiated range inside the production housing.',
+        '3. Choosing receiver architecture on unit price alone: Saving a fraction of a dollar per board by placing a super-regenerative module into an outdoor or commercial product invites field complaints from LED drivers, solar inverters, or thermal drift. Fix: use crystal-referenced superheterodyne hardware for outdoor, commercial, or high-reliability products.',
+        '4. Overlooking supply noise and operating temperature: Switching-regulator ripple injected on VCC raises the receiver’s noise floor, while wide ambient temperature swings detune poorly stabilized oscillators. Fix: specify crystal tolerance across your full operating temperature range and isolate the RF VCC rail with dedicated LDO regulation or LC filtering.',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: '5. Treating regional RF compliance as an afterthought: Purchasing an unverified generic module assuming certification will pass automatically is risky. Standards such as FCC Part 15 (US) and CE RED / ETSI EN 300 220 (Europe) enforce strict limits on spurious emissions, receiver blocking, and unintentional LO radiation—causing costly late-stage redesigns if overlooked. Confirm destination markets early, request pre-compliance lab data, and vet regulatory capability during OEM remote control supplier qualification.',
+      links: [
+        {
+          text: 'FCC Part 15',
+          href: 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-15',
+        },
+        {
+          text: 'CE RED',
+          href: 'https://eur-lex.europa.eu/eli/dir/2014/53/oj',
+        },
+        {
+          text: 'OEM remote control supplier qualification',
+          href: '/blog/how-to-choose-oem-remote-control-supplier',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'how-to-choose-the-right-rf-module',
+      text: 'How to Choose the Right RF Remote Control Module',
+    },
+    {
+      type: 'image',
+      src: '/images/blog/rf-remote-control-module-types/superheterodyne-receiver-module-example.webp',
+      srcSet: '/images/blog/rf-remote-control-module-types/superheterodyne-receiver-module-example-320.webp 320w, /images/blog/rf-remote-control-module-types/superheterodyne-receiver-module-example-640.webp 462w',
+      alt: 'Annotated example of a 433.92 MHz superheterodyne RF receiver module showing RF receiver IC, 13.560 MHz crystal oscillator, matching network, pinout, and typical specifications',
+      caption: 'Physical verification points on a typical 433.92 MHz superheterodyne RF receiver module: crystal oscillator reference, RF receiver IC, input matching network, and standard VCC/DATA/GND/ANT pinout.',
+    },
+    {
+      type: 'heading',
+      id: 'application-based-selection-guide',
+      text: 'Application-Based Selection Guide',
+    },
+    {
+      type: 'list',
+      items: [
+        'Residential Garage Doors: Prioritize cost efficiency, backward compatibility with existing key fobs, and steady indoor/wall penetration. ASK/OOK + Superheterodyne is the standard choice, combining economical OOK transmitters with narrowband interference rejection.',
+        'Commercial Gate Systems: Steel gates, heavy vehicles, and urban RF clutter require strong adjacent-channel rejection and external antenna routing. Specify Superheterodyne (ASK for legacy fleets, or FSK/GFSK for new closed ecosystems) with a 50-ohm external antenna connector and wide-temperature crystal.',
+        'Industrial Wireless Controls: Factory floors introduce severe EMI from VFDs, motors, and contactors alongside wide thermal swings. Select FSK/GFSK + Superheterodyne (or an EMI-shielded sub-GHz transceiver) rated for industrial temperatures with hardware CRC verification.',
+        'Two-Way Remote Systems: When operators need confirmation LEDs, door-state telemetry, or battery alerts, specify a half-duplex RF Transceiver Module (typically FSK/GFSK over SPI/UART).',
+      ],
+    },
+    {
+      type: 'quote',
+      text: 'FSK does not equal encryption or anti-cloning protection. Modulation operates strictly at the physical radio layer—protection against unauthorized cloning depends on your encoding and cryptographic protocol (such as rolling code / KeeLoq or AES), regardless of whether the carrier uses ASK or FSK.',
+    },
+    {
+      type: 'heading',
+      id: 'oem-buyer-verification-gates',
+      text: 'What Should OEM Buyers Verify Before Approving an RF Receiver Module?',
+    },
+    {
+      type: 'paragraph',
+      text: 'Before signing off on samples or issuing a purchase order, run through four practical verification gates:',
+    },
+    {
+      type: 'list',
+      items: [
+        'Transmitter & protocol compatibility: Bare RF receiver modules are protocol-agnostic—they work with PT2262 (fixed code), EV1527 (learning code), or rolling-code remotes as long as frequency, modulation, data rate, and pulse timing match. Receiver controller boards, however, must explicitly support your decoder IC or firmware protocol. Also remember that even when an RF IC supports both 315 MHz and 433.92 MHz in silicon, passive matching networks, crystals, and antennas are tuned for one specific band.',
+        'PCB footprint and electrical drop-in checks: Verify footprint, pinout (VCC/GND/DATA), supply voltage, and logic levels before swapping suppliers—otherwise a “drop-in” change forces a PCB re-spin.',
+        'Antenna & enclosure compatibility: Compare external antennas (higher efficiency, clear of metal cabinets via 50-ohm coax) against compact PCB trace or helical spring antennas (lower cost, more sensitive to detuning). For metal enclosures, route an external antenna outside the housing or validate a custom-matched RF feedthrough.',
+        'Sensitivity, range & batch consistency: Never rely solely on an open-field “up to 300 m” claim. Request a 50-ohm conducted sensitivity test report (listing data rate, bandwidth, and BER) alongside repeatable radiated range test conditions, and confirm the supplier uses crystal-referenced ICs with 100% end-of-line RF frequency and sensitivity checks.',
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'oem-rfq-specification-checklist',
+      text: 'OEM RFQ Specification Checklist',
+    },
+    {
+      type: 'paragraph',
+      text: 'Include these six parameter groups in your RFQ so suppliers can quote accurately and match hardware on the first pass:',
+    },
+    {
+      type: 'list',
+      items: [
+        'Operating Frequency & Region: Exact band (e.g., 433.92 MHz for EU/Global; 315 MHz for North America) plus target regulatory frameworks (FCC, CE RED / EN 300 220).',
+        'Modulation & Protocol: ASK/OOK, 2-FSK, or GFSK plus legacy compatibility (EV1527, PT2262, rolling code, or custom MCU).',
+        'Receiver Architecture: Crystal-referenced Superheterodyne (external, integrated, or digital IF) vs. half-duplex Transceiver.',
+        'Sensitivity & Data Rate: Target dBm with full test conditions (data rate, channel bandwidth, BER/PER).',
+        'Power & Environment: Supply voltage, active/sleep current limits, ripple tolerance, and operating temperature range.',
+        'Interface & Antenna: DATA, SPI/UART, or Relay output plus 50-ohm IPEX/SMA external port or enclosure-tuned internal antenna.',
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'engineering-support-for-rf-systems',
+      text: 'Need Engineering Support for Your RF Remote System?',
+    },
+    {
+      type: 'paragraph',
+      text: 'Off-the-shelf modules accelerate early prototypes, but mass-production rollouts frequently require aligning transmitter frequency tolerance, receiver IF bandwidth, enclosure antenna matching, and regional compliance as one system. WindChord supports B2B hardware teams across:',
+    },
+    {
+      type: 'list',
+      items: [
+        'Custom transmitter and receiver matching (aligning legacy or new key fobs with optimized receiver front ends).',
+        'Frequency and modulation customization (315 / 433.92 / 868 / 915 MHz across ASK/OOK, FSK, and GFSK).',
+        'Receiver PCB and antenna optimization (minimizing detuning inside plastic or metal enclosures).',
+        'OEM/ODM production support (from engineering samples to batch-tested mass manufacturing).',
+      ],
+    },
+    {
+      type: 'paragraph',
+      text: 'Explore our OEM/ODM RF remote control and receiver engineering services to share your RFQ specs or request our product catalog to review baseline models and evaluation options.',
+      links: [
+        {
+          text: 'OEM/ODM RF remote control and receiver engineering services',
+          href: '/oem-odm',
+        },
+        {
+          text: 'request our product catalog',
+          href: '/request-catalog',
+        },
+      ],
+    },
+    {
+      type: 'heading',
+      id: 'faq',
+      text: 'RF Remote Control Module: Frequently Asked Questions',
+    },
+    {
+      type: 'paragraph',
+      text: '1. What is the difference between an RF module and an RF receiver module? “RF module” covers transmitters, receivers, and bidirectional transceivers. An RF receiver module specifically refers to the receive-only front-end board that demodulates incoming signals and outputs raw digital data (DATA pin) to an external decoder or microcontroller—unlike a receiver controller board, which includes decoding and relay switching.',
+    },
+    {
+      type: 'paragraph',
+      text: '2. Is ASK or FSK better for a 433 MHz remote control? It depends on BOM cost, legacy compatibility, and local noise. Choose ASK/OOK for cost-sensitive one-way remotes, coin-cell battery efficiency, and compatibility with existing OOK key fobs. Choose FSK/GFSK when operating in electrically noisy commercial/industrial sites, higher data rates, or two-way systems where amplitude-noise resistance justifies higher hardware cost.',
+    },
+    {
+      type: 'paragraph',
+      text: '3. Does a superheterodyne receiver always provide longer range? No. While sharp IF filtering typically yields better usable range in noisy real-world environments, actual distance depends on the complete link: transmit power, receiver bandwidth, data rate, antenna matching inside the enclosure, and co-channel interference.',
+    },
+    {
+      type: 'paragraph',
+      text: '4. Can ASK and FSK remote controls communicate with each other? No. An ASK/OOK transmitter cannot communicate with a receiver locked to FSK demodulation, or vice versa. Both ends must match in frequency, modulation, data rate, and encoding protocol—unless a multi-mode RF transceiver IC is explicitly configured to switch modes.',
+    },
+    {
+      type: 'paragraph',
+      text: '5. Can one RF receiver module replace my old module without redesigning the PCB? Only if the physical footprint, pinout (VCC, GND, DATA), supply voltage, logic level, and receiver bandwidth match your existing board and transmitters. Switching from a wide-band super-regenerative board to a narrowband superheterodyne module also requires verifying that your existing transmitters stay within the new receiver’s IF passband across temperature.',
+    },
+    {
+      type: 'paragraph',
+      text: '6. What information should I send when requesting custom RF receiver samples? Provide your target frequency and destination markets, modulation type and legacy transmitter specs (if any), output interface (DATA, SPI/UART, or relay board), supply voltage and current limits, enclosure material and antenna constraints, operating temperature range, and expected annual volume.',
+    },
+    {
+      type: 'heading',
+      id: 'technical-references',
+      text: 'Technical References',
+    },
+    {
+      type: 'paragraph',
+      text: 'Primary semiconductor datasheets, application notes, and receiver-architecture references cited in this guide: Texas Instruments Design Note DN022 (SWRA215) on CC110x/CC111x/CC430 OOK/ASK register settings and threshold behavior; Microchip MICRF219A product page and datasheet (300–450 MHz integrated ASK/OOK superheterodyne receiver, -110 dBm at 1 kbps, 0.1% BER); Texas Instruments CC113L product page and datasheet (sub-1 GHz 2-FSK/GFSK/ASK receiver with digital channel filtering down to -116 dBm at 0.6 kbps); peer-reviewed IEEE literature on narrowband FSK/MSK super-regenerative receivers; and Analog Devices technical documentation comparing superheterodyne, low-IF, and direct-conversion (zero-IF) receiver architectures.',
+      links: [
+        {
+          text: 'Texas Instruments Design Note DN022 (SWRA215)',
+          href: 'https://www.ti.com/lit/pdf/swra215',
+        },
+        {
+          text: 'Microchip MICRF219A product page and datasheet',
+          href: 'https://www.microchip.com/en-us/product/MICRF219A',
+        },
+        {
+          text: 'Texas Instruments CC113L product page and datasheet',
+          href: 'https://www.ti.com/product/CC113L',
+        },
+      ],
+    },
+  ],
   'how-to-choose-oem-remote-control-supplier': [
     {
       type: 'paragraph',

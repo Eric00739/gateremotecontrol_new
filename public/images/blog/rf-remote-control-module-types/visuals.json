@@ -1,0 +1,130 @@
+{
+  "slug": "rf-remote-control-module-types",
+  "createdAt": "2026-11-29",
+  "kind": "diagram",
+  "tool": "Owner-supplied technical diagram; sharp WebP conversion",
+  "usage": "Technical or conceptual diagram for explanation; not a guaranteed specification for every model.",
+  "processing": "EXIF auto-oriented; aspect ratio preserved without cropping; responsive WebP (1280px/640px/320px).",
+  "assets": [
+    {
+      "id": "rf-module-types-overview",
+      "kind": "diagram",
+      "sourceFile": "media_1795950818873_95f0f31d.jpg",
+      "sourceSha256": "06c57bd0b3f06dd14e00947d886cf3fb03b375658707ba563eaf85d547602909",
+      "designIntent": "Visual overview comparing ASK/OOK vs FSK modulation waveforms, super-regenerative vs superheterodyne receiver architectures, and a 433.92 MHz RF receiver module",
+      "files": [
+        {
+          "file": "rf-module-types-overview.webp",
+          "width": 1024,
+          "height": 682,
+          "bytes": 111514,
+          "sha256": "7ca9e09cac0c39c05733646d6736d52125a51f0849d4f2dfb8cd4ae5d298cbac"
+        },
+        {
+          "file": "rf-module-types-overview-640.webp",
+          "width": 640,
+          "height": 426,
+          "bytes": 53856,
+          "sha256": "01fbea57aa12c40fd6873dbad905216a5a651c2fc075bc11c574b9a8a7df9d39"
+        },
+        {
+          "file": "rf-module-types-overview-320.webp",
+          "width": 320,
+          "height": 213,
+          "bytes": 16378,
+          "sha256": "006c7b202df49944903c46f74939237f3b2b0554ff8b5aa2fd9d9f98c07ccdbd"
+        }
+      ]
+    },
+    {
+      "id": "ask-ook-vs-fsk-waveforms",
+      "kind": "diagram",
+      "sourceFile": "fig1-ask-vs-fsk.png",
+      "sourceSha256": "eb24f09b3850473b204454a0c35d0903d383a190df3b2267657498abba027f1f",
+      "designIntent": "Waveform diagram comparing ASK/OOK amplitude modulation and FSK frequency shift keying for RF remote control modules",
+      "files": [
+        {
+          "file": "ask-ook-vs-fsk-waveforms.webp",
+          "width": 1024,
+          "height": 236,
+          "bytes": 37730,
+          "sha256": "36db22a5f57315a61ba8e3f144cdc0d20f838798ab90f5d82252bf2a216a75e7"
+        },
+        {
+          "file": "ask-ook-vs-fsk-waveforms-640.webp",
+          "width": 640,
+          "height": 148,
+          "bytes": 18508,
+          "sha256": "160d20e07bc7bf443d50a2ab88ac3d61697914ff23056706d1d91ba288b2afcc"
+        },
+        {
+          "file": "ask-ook-vs-fsk-waveforms-320.webp",
+          "width": 320,
+          "height": 74,
+          "bytes": 5912,
+          "sha256": "75b8f27fd747da58b008837836b5a75936b8d2f371bd574659c64a0dce196a16"
+        }
+      ]
+    },
+    {
+      "id": "super-regenerative-vs-superheterodyne",
+      "kind": "diagram",
+      "sourceFile": "fig2-receiver-arch.png",
+      "sourceSha256": "1918bd678c15c5c962046175c75f5c6176e925a4e869152dc4f5b52bfcdeb463",
+      "designIntent": "Block diagram comparing super-regenerative and superheterodyne RF receiver architectures with external or integrated IF filtering",
+      "files": [
+        {
+          "file": "super-regenerative-vs-superheterodyne.webp",
+          "width": 1024,
+          "height": 228,
+          "bytes": 36210,
+          "sha256": "71833cad4d686cafd94b359d08bfbd4a0e7a7a005e1a498c09c6606d1c6265e6"
+        },
+        {
+          "file": "super-regenerative-vs-superheterodyne-640.webp",
+          "width": 640,
+          "height": 143,
+          "bytes": 18252,
+          "sha256": "1a28c7b5a5db1a08b214da419073bba3367f4ca9f02a221966f041473abb3072"
+        },
+        {
+          "file": "super-regenerative-vs-superheterodyne-320.webp",
+          "width": 320,
+          "height": 71,
+          "bytes": 5504,
+          "sha256": "ff8f9c703d75131c6e2f7f4a1d382baf63859d75cf973694c546f5733d746b48"
+        }
+      ]
+    },
+    {
+      "id": "superheterodyne-receiver-module-example",
+      "kind": "diagram",
+      "sourceFile": "fig3-superhet-module.png",
+      "sourceSha256": "c02cdb0eb6493c62469332a26292092833c23106ee6702bf3575f60732eda109",
+      "designIntent": "Annotated example of a 433.92 MHz superheterodyne RF receiver module showing RF receiver IC, 13.560 MHz crystal oscillator, matching network, pinout, and typical specifications",
+      "files": [
+        {
+          "file": "superheterodyne-receiver-module-example.webp",
+          "width": 462,
+          "height": 408,
+          "bytes": 37660,
+          "sha256": "bf10248fae24f9e85fb2eba26fa814a8c8c97658181f43cc62e26470a9046a8c"
+        },
+        {
+          "file": "superheterodyne-receiver-module-example-640.webp",
+          "width": 462,
+          "height": 408,
+          "bytes": 34606,
+          "sha256": "0ac368e28d44c7d2af7abb6eb04643d7f73a76abf99f37cc1aef3f0f63b20883"
+        },
+        {
+          "file": "superheterodyne-receiver-module-example-320.webp",
+          "width": 320,
+          "height": 283,
+          "bytes": 19422,
+          "sha256": "c889de3ffb5fd8aeeeca1d8bec7ac049476e426c1bd54fe9d741d4f8a5c1e26c"
+        }
+      ]
+    }
+  ]
+}

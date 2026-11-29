@@ -111,6 +111,26 @@ export const popularGuides = [
 
 export const blogPosts: BlogPostMeta[] = [
   {
+    title: 'RF Remote Control Modules Explained: ASK vs FSK and Receiver Types',
+    seoTitle: 'RF Remote Modules: ASK vs FSK & Receiver Types',
+    category: 'rf-engineering',
+    excerpt: 'Compare ASK/OOK vs FSK and superheterodyne vs super-regenerative receivers to choose the right RF remote control module for range, noise, and cost.',
+    slug: 'rf-remote-control-module-types',
+    author: 'Eric Huang',
+    publishedAt: '2026-11-29',
+    readTime: '12 min read',
+    image: '/images/blog/rf-remote-control-module-types/rf-module-types-overview.webp',
+    thumbnail: '/images/blog/rf-remote-control-module-types/rf-module-types-overview-320.webp',
+    imageSrcSet: '/images/blog/rf-remote-control-module-types/rf-module-types-overview-320.webp 320w, /images/blog/rf-remote-control-module-types/rf-module-types-overview-640.webp 640w, /images/blog/rf-remote-control-module-types/rf-module-types-overview.webp 1024w',
+    imageAlt: 'Visual overview comparing ASK/OOK vs FSK modulation waveforms, super-regenerative vs superheterodyne receiver architectures, and a 433.92 MHz RF receiver module',
+    imageCaption: 'Overview of RF remote control module modulation schemes, receiver architectures, and a 433.92 MHz superheterodyne receiver module.',
+    relatedSlugs: [
+      'rf-receiver-module-selection-parameters',
+      'rf-receiver-sensitivity-range-spec',
+      'how-to-choose-oem-remote-control-supplier',
+    ],
+  },
+  {
     title: 'How to Choose an OEM Remote Control Supplier: A 12-Point Audit Checklist',
     seoTitle: 'How to Choose an OEM Remote Control Supplier',
     category: 'oem-odm',
