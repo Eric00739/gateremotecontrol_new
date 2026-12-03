@@ -24,7 +24,7 @@ npm run lint
 npm run build
 ```
 
-`npm run build` 完成 Next.js 构建、旧 URL 重定向生成、HTML 语言标记修正、六语 sitemap/robots 静态文件生成，以及 sitemap、canonical、博客完整目录和重定向目标校验。SEO 校验覆盖重复或遗漏的规范 URL、noindex、HTML/XML hreflang、语言标记及文章日期保留规则。还会检查六套词典的键与数组结构、OEM 页面本地化、FAQ 正文与结构化数据的一致性，全站品牌／公司／Logo、联系方式及链接目标，并防止已撤下的无依据宣传陈述恢复。首页检查要求定制和品牌替代均有直接询盘入口，每张业务卡的按钮须对应正确需求类型和指南链接。任何校验失败都会令构建失败。
+`npm run build` 完成 Next.js 构建、旧 URL 重定向生成、HTML 语言标记修正、六语 sitemap/robots 静态文件生成，以及全量导出校验。校验覆盖重复或遗漏的规范 URL、noindex、HTML/XML hreflang、语言标记、`BlogPosting.datePublished` 与六语发布日期一致性（同时继续禁止输出修改日期）、定制 `404.html` 品牌与联系挽回入口、六套词典同构、OEM 页面本地化、FAQ 正文与结构化数据一致性、全站品牌／公司／Logo、联系方式及链接目标，并防止已撤下的无依据宣传陈述恢复。首页检查要求定制和品牌替代均有直接询盘入口，每张业务卡的按钮须对应正确需求类型和指南链接。任何校验失败都会令构建失败。
 
 项目使用 Next.js `output: 'export'`，不要运行 `next start`。完整的本地交互检查使用 `npm run dev`；直接查看构建产物可运行：
 
@@ -40,7 +40,7 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 
 ## 目录说明
 
-- `src/app/`：Next.js App Router 路由与元数据。
+- `src/app/`：Next.js App Router 路由、元数据与纯静态自定义 `not-found.tsx`（品牌与 WhatsApp/邮箱挽回入口）。
 - `src/components/`：首页、询盘、导航和内容组件。
 - `src/i18n/`：六种语言词典；以 `en.ts` 为键结构基准。
 - `src/data/`：兼容性、博客、服务页和站点数据。博客索引使用 `blog.ts` 的元数据，正文独立在 `blog-content.ts`，4 篇核心采购指南的五语译文在 `blog-translations/`；正文完整性与链接在构建时检查。
@@ -70,7 +70,7 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 ~/.codex/skills/playwright/scripts/playwright_cli.sh -s=windchord-inquiry close
 ```
 
-已按所有者 2026-11-29 授权接入 Google Analytics 4（`G-MRJ1QXP0MK`，通过 `src/lib/analytics.ts` 与 `src/app/layout.tsx` 延迟加载），追踪 `inquiry_modal_open`、`inquiry_whatsapp_click`、`inquiry_email_click` 和 `inquiry_copy_click`。接入真实表单提交、附件上传、CRM 或其他第三方服务前，仍需先确认托管、隐私和密钥方案。
+已按所有者 2026-11-29 授权接入 Google Analytics 4（`G-MRJ1QXP0MK`，通过 `src/lib/analytics.ts` 与 `src/app/layout.tsx` 延迟加载），追踪 `inquiry_modal_open`、`inquiry_whatsapp_click`、`inquiry_email_click` 和 `inquiry_copy_click`（覆盖询盘弹窗、页头、页脚与博客文末提问框 `BlogCommentBox`）。博客文末提问框同步提供 WhatsApp、邮件草稿与复制草稿三种渠道。接入真实表单提交、附件上传、CRM 或其他第三方服务前，仍需先确认托管、隐私和密钥方案。
 
 不要把未经站点所有者确认的公司身份、工厂关系、SKU、MOQ、认证、交期、客户案例或图片场景写成事实。真实产品和工厂图片到位前，不重新启用“工厂证据”图库。
 
@@ -82,7 +82,7 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 
 场景取舍按设备动作及接收接口，而不是有无“远程”字样：[Somfy](https://www.somfy.co.uk/help-me-choose/rts-products) 的无线应用包含室内窗饰及室外遮阳；[SONOFF 4CHPRO](https://sonoff.tech/en-uk/products/sonoff-4chr3-4chpror3-4-gang-wi-fi-smart-switch-with-rf-control) 的继电器应用涉及灯光、泵和电动设备；[HBC](https://www.hbc-radiomatic.com/en/products/transmitters/overview.html) 和 [Tele Radio 设备说明](https://www.tele-radio.com/app/uploads/IM-PN-RX107-ENv06-1.pdf) 展示专门的工业／升降无线控制及设备评估要求。这些是应用成立的依据，不证明本站可供产品的适用性。[Axis PTZ 文档](https://developer.axis.com/vapix/network-video/pantiltzoom-api/) 所述网络摄像头控制不能等同于普通 RF 遥控适配，因此撤下主场景的摄像头卡片。
 
-品牌询盘参考由 `src/data/brandReferences.ts` 统一管理，首页、兼容目录和页脚展示 42 个原系统名称；其中 8 个为巴西市场参考。新增参考只预填兼容性询盘，不增加未经验证的兼容型号或品牌详情页。现有六个品牌指南的 URL 保留。列表旁明确独立售后替代、非原装、无关联／授权／背书以及型号、接收器和样品核对要求；名称以文字展示，不用作产品标识或合作标识。
+品牌询盘参考由 `src/data/brandReferences.ts` 统一管理，首页、兼容目录和页脚展示 42 个原系统名称（其中 8 个为巴西市场参考），兼容总页另提供品牌与型号快速检索（`CompatibilityDirectorySearch`）。正文目录与页脚中现有 6 个品牌指南（FAAC、Nice、BFT、DoorHan、CAME、LiftMaster）直连对应详情页，其余 36 个参考品牌预填兼容性询盘，不增加未经验证的兼容型号或品牌详情页。列表旁明确独立售后替代、非原装、无关联／授权／背书以及型号、接收器和样品核对要求；名称以文字展示，不用作产品标识或合作标识。
 
 本轮巴西品牌核对来源：[Rossi](https://www.rossiportoes.com.br/produtos/placas-e-acessorios)、[PPA](https://www.ppa.com.br/brasil/segments/industrias)、[Garen](https://garen.com.br/produtos/)、[Peccinin / Nice](https://www.niceforyou.com/pt-br/quem-somos)、[Intelbras](https://apploja.intelbras.com.br/controle-de-acesso/automatizadores-de-portao)、[AGL](https://loja.aglbrasil.com/)、[JFL 官方产品资料](https://jflalarmes.com.br/wp-content/uploads/dlm_uploads/2024/01/portfolio-ed-9-2.pdf)、[RCG](https://rcg.com.br/?id=74&pg=Produto)。请求中的 ECHO 暂按 GENIUS 的 ECHO 系列呈现，待所有者澄清；[GENIUS 原厂说明书副本](https://www.intelligentsecurity.org/resources/access-control/Genius-Echo-TX4-Remote-Control.pdf) 将 ECHO TX4 标为 GENIUS 产品。其他新增重点参考：[CENTURION](https://www.centurionsystems.co.za/smart-ecosystems/)、[Hörmann](https://www.hormann.co.uk/media-centre/)、[SOMMER](https://shop.sommer.eu/en/radio-technology/transmitters)、[Marantec](https://www.marantec.com/en/faq)、[Ditec](https://www.ditecautomations.com/en/products/automatic-pedestrian-doors/accessories/controls/remote-controls)。这些来源确认原系统标识，不证明本站替代产品已兼容。
 
@@ -98,10 +98,10 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 
 品牌页的正文、摘要、核对清单和 FAQ 由六套词典的 `brandPage` 提供；FAQ 可见内容与结构化数据使用同一份文案。技术型号和频率是核对线索，不能改写成已经验证的兼容承诺。
 
-首页与博客中 4 篇核心采购指南（`same-shell-hidden-downgrade-remote-manufacturing-quality`、`third-party-rf-remote-brand-receiver-pairing`、`rf-remote-wholesale-price-cost-drivers`、`why-universal-remote-cannot-copy`）已发布六语正文，开放自规范 canonical、六语及 `x-default` hreflang 并纳入 sitemap；其余 25 篇技术文章目前仍只发布英文正文，非英文入口继续 `noindex,follow` 并 canonical 到英文，待后续翻译完成后再调整收录。
+首页与博客中 4 篇核心采购指南（`same-shell-hidden-downgrade-remote-manufacturing-quality`、`third-party-rf-remote-brand-receiver-pairing`、`rf-remote-wholesale-price-cost-drivers`、`why-universal-remote-cannot-copy`）已发布六语正文，开放自规范 canonical、六语及 `x-default` hreflang 并纳入 sitemap；其余 25 篇技术文章目前仍只发布英文正文，非英文入口展示本地化原文提示条并继续 `noindex,follow` + canonical 到英文，博客目录与正文 UI 已全量六语化。
 
-2026-10-05 完成 18 篇英文博客的内容与事实修订，保留原布局、字体、发布日期、URL 和旧章节锚点。逐篇主要修正、资料入口及验证记录见 [BLOG_CONTENT_REVIEW.md](BLOG_CONTENT_REVIEW.md)；9 张修订概念图的提示词与校验和见 [reviewed-visuals.json](public/images/blog/reviewed-visuals.json)。导出检查覆盖正文资料链接、稳定锚点和邮件提问入口。
+2026-10-05 完成 18 篇英文博客的内容与事实修订，保留原布局、字体、发布日期、URL 和旧章节锚点。逐篇主要修正、资料入口及验证记录见 [BLOG_CONTENT_REVIEW.md](BLOG_CONTENT_REVIEW.md)；9 张修订概念图的提示词与校验和见 [reviewed-visuals.json](public/images/blog/reviewed-visuals.json)。导出检查覆盖正文资料链接、稳定锚点和提问入口。
 
-`src/lib/seo.ts` 的 `pageUpdatedAt` 按页面路径记录实质修改日期，构建不会自动刷新日期。修改同一页面的六语内容时一起更新对应记录；各语言更新日不同时应拆开登记。未知日期的页面或文章省略 lastmod，不修改原发布日期制造更新。按所有者 2026-10-06 的要求，保留文章最早一批的原发布日期数据，本次不新增文章 `lastmod`、BlogPosting `dateModified` 或 Open Graph 修改日期。
+`src/lib/seo.ts` 的 `pageUpdatedAt` 按页面路径记录实质修改日期，构建不会自动刷新日期。修改同一页面的六语内容时一起更新对应记录；各语言更新日不同时应拆开登记。未知日期的页面或文章省略 lastmod，不修改原发布日期制造更新。文章结构化数据 `BlogPosting` 与 Open Graph 分别输出已核实的 `datePublished` 和 `article:published_time`，继续不写入文章 `lastmod`、`dateModified` 或 `article:modified_time`。
 
 Search Console 提交根目录的 `https://www.gateremotesource.com/sitemap.xml` 即可。六语 sitemap 是兼容入口，内容与根文件一致，无需分别提交。SEO 检查结果、待办和发布后复核步骤见 [SEO_REVIEW.md](SEO_REVIEW.md)。

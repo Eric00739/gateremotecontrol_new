@@ -6,6 +6,7 @@ import EditorialImage from './EditorialImage';
 import ImageSourceLabel from './ImageSourceLabel';
 
 const stepVisuals = ['matching', 'learning', 'rfModule', null, 'garage', 'oemKit'] as const;
+const stepAltKeys = ['matchingAlt', 'learningAlt', 'controllerAlt', null, 'remotesAlt', 'oemAlt'] as const;
 
 export default function CompatibilityWorkflowSection({ dict }: { dict: Dictionary }) {
   const steps = dict.workflowSteps || workflowSteps;
@@ -38,12 +39,13 @@ export default function CompatibilityWorkflowSection({ dict }: { dict: Dictionar
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 lg:gap-4">
             {steps.map((step: { step?: number; title: string; description: string }, i: number) => {
               const visual = stepVisuals[i];
+              const altKey = stepAltKeys[i];
               const stepNumber = step.step || i + 1;
               return (
                 <div key={stepNumber} className="relative min-w-0 text-center">
                   <div className="relative z-10 mx-auto mb-4 h-16 w-24">
                     {visual ? (
-                      <GeneratedImage visual={visual} alt={step.title} copy={dict.generatedVisuals} kind={visual === 'oemKit' ? 'packaging' : 'editorial'} compact caption={false} sizes="96px" smallLabel />
+                      <GeneratedImage visual={visual} alt={altKey ? dict.generatedVisuals[altKey] : step.title} copy={dict.generatedVisuals} kind={visual === 'oemKit' ? 'packaging' : 'editorial'} compact caption={false} sizes="96px" smallLabel />
                     ) : (
                       <>
                         <div className="pt-1"><EditorialImage visual="engineering" copy={dict.visuals} compact sizes="96px" /></div>

@@ -11,7 +11,7 @@ import LeadModalTrigger from '@/components/LeadModalTrigger';
 import AuthorBio from '@/components/AuthorBio';
 import BlogCommentBox from '@/components/BlogCommentBox';
 import { defaultLocale, type Locale, locales } from '@/i18n';
-import { getDictSync } from '@/i18n/dictionaries';
+import { getDictSync, type Dictionary } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
 import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, jsonLd, localizedAlternates } from '@/lib/seo';
 import { getLocalizedBlogMeta, getLocalizedBlogPost, isTranslatedBlogSlug } from '@/data/blog-translations';
@@ -36,12 +36,12 @@ function slugifyHeading(text: string) {
     .replace(/^-+|-+$/g, '');
 }
 
-function formatPublishedDate(date?: string) {
+function formatPublishedDate(date: string | undefined, locale: Locale) {
   if (!date) return null;
   const parsed = new Date(`${date}T00:00:00.000Z`);
   if (Number.isNaN(parsed.getTime())) return null;
 
-  return new Intl.DateTimeFormat('en', {
+  return new Intl.DateTimeFormat(locale, {
     year: 'numeric',
     month: 'long',
     day: '2-digit',
@@ -147,10 +147,12 @@ function RelatedArticles({
   currentPost,
   locale,
   categoryLabels,
+  copy,
 }: {
   currentPost: BlogPost;
   locale: Locale;
   categoryLabels: Record<string, string>;
+  copy: Dictionary['blogPost'];
 }) {
   const relatedPosts = getRelatedPosts(currentPost);
   if (relatedPosts.length === 0) return null;
@@ -163,21 +165,21 @@ function RelatedArticles({
             className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
             style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
           >
-            Keep reading
+            {copy.keepReading}
           </p>
           <h2
             id="related-articles"
             className="mt-2 text-xl font-bold text-[#0F172A]"
             style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
           >
-            Related articles
+            {copy.relatedArticles}
           </h2>
         </div>
         <Link
           href={`/${locale}/blog`}
-          className="inline-flex items-center gap-2 text-sm font-bold text-[#FF8A1F] transition-colors hover:text-[#F97316]"
+          className="inline-flex items-center gap-2 text-sm font-bold text-[#9A3F00] transition-colors hover:text-[#C2410C]"
         >
-          View library <ArrowRight className="h-4 w-4" />
+          {copy.viewLibrary} <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
@@ -207,8 +209,8 @@ function RelatedArticles({
               <p className="mt-3 text-sm leading-6 text-[#64748B]">
                 {localizedRelated.excerpt}
               </p>
-              <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#FF8A1F]">
-                Read next <ArrowRight className="h-4 w-4" />
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#9A3F00]">
+                {copy.readNext} <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </span>
             </Link>
           );
@@ -221,17 +223,19 @@ function RelatedArticles({
 function ArticleSectionsNav({
   sections,
   readTime,
+  copy,
   variant = 'desktop',
 }: {
   sections: ArticleSection[];
   readTime?: string;
+  copy: Dictionary['blogPost'];
   variant?: 'desktop' | 'mobile';
 }) {
   if (sections.length === 0) return null;
 
   const maxSections = variant === 'desktop' ? 9 : 12;
   const hiddenSections = Math.max(sections.length - maxSections, 0);
-  const sectionCountLabel = `${sections.length} ${sections.length === 1 ? 'section' : 'sections'}`;
+  const sectionCountLabel = `${sections.length} ${sections.length === 1 ? copy.sectionSingular : copy.sectionPlural}`;
 
   if (variant === 'mobile') {
     return (
@@ -242,24 +246,24 @@ function ArticleSectionsNav({
               className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
               style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
             >
-              <ListChecks className="h-4 w-4" />
-              Reading map
+              <ListChecks className="h-4 w-4" aria-hidden="true" />
+              {copy.readingMap}
             </span>
             <span
               className="mt-1 block text-base font-bold text-[#0F172A]"
               style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
             >
-              Article sections
+              {copy.articleSections}
             </span>
           </span>
           <span className="flex shrink-0 items-center gap-2">
             <span className="rounded-full border border-[#F7C88B] bg-white px-3 py-1 text-[11px] font-bold text-[#9A3F00]">
               {sectionCountLabel}
             </span>
-            <ChevronDown className="h-4 w-4 text-[#9A3F00] transition-transform group-open:rotate-180" />
+            <ChevronDown className="h-4 w-4 text-[#9A3F00] transition-transform group-open:rotate-180" aria-hidden="true" />
           </span>
         </summary>
-        <nav aria-label="Article sections" className="grid gap-1 border-t border-[#E2E8F0] px-3 py-3">
+        <nav aria-label={copy.articleSections} className="grid gap-1 border-t border-[#E2E8F0] px-3 py-3">
           {sections.slice(0, maxSections).map((section, index) => (
             <a
               key={section.id}
@@ -274,7 +278,7 @@ function ArticleSectionsNav({
           ))}
           {hiddenSections > 0 && (
             <p className="px-2 py-2 text-xs leading-5 text-[#64748B]">
-              +{hiddenSections} more sections in the article body
+              {copy.moreSections.replace('{count}', String(hiddenSections))}
             </p>
           )}
         </nav>
@@ -289,15 +293,15 @@ function ArticleSectionsNav({
           className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
           style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
         >
-          <ListChecks className="h-4 w-4" />
-          Reading map
+          <ListChecks className="h-4 w-4" aria-hidden="true" />
+          {copy.readingMap}
         </p>
         <div className="mt-2 flex items-end justify-between gap-3">
           <h2
             className="text-base font-bold text-[#0F172A]"
             style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
           >
-            Article sections
+            {copy.articleSections}
           </h2>
           <span className="shrink-0 rounded-full border border-[#F7C88B] bg-white px-2.5 py-1 text-[11px] font-bold text-[#9A3F00]">
             {sectionCountLabel}
@@ -305,7 +309,7 @@ function ArticleSectionsNav({
         </div>
         {readTime && <p className="mt-1 text-xs text-[#64748B]">{readTime}</p>}
       </div>
-      <nav aria-label="Article sections" className="grid max-h-[46vh] gap-1 overflow-y-auto p-3 pr-2">
+      <nav aria-label={copy.articleSections} className="grid max-h-[46vh] gap-1 overflow-y-auto p-3 pr-2">
         {sections.slice(0, maxSections).map((section, index) => (
           <a
             key={section.id}
@@ -322,7 +326,7 @@ function ArticleSectionsNav({
         ))}
         {hiddenSections > 0 && (
           <p className="px-2 py-2 text-xs leading-5 text-[#64748B]">
-            +{hiddenSections} more sections in the article body
+            {copy.moreSections.replace('{count}', String(hiddenSections))}
           </p>
         )}
       </nav>
@@ -331,7 +335,7 @@ function ArticleSectionsNav({
           href="#rf-question"
           className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#F7C88B] bg-[#FFF7ED] px-4 py-2.5 text-xs font-bold text-[#9A3F00] transition-colors hover:border-[#FF8A1F] hover:bg-[#FFE8CC]"
         >
-          RF question <MessageSquare className="h-4 w-4" />
+          {copy.rfQuestionNav} <MessageSquare className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
     </section>
@@ -444,6 +448,7 @@ export async function generateMetadata({
     url: canonicalPath,
     title,
     description: post.excerpt,
+    publishedTime: post.publishedAt,
     authors: post.author ? [post.author] : undefined,
   };
 
@@ -484,7 +489,7 @@ export default async function BlogPostPage({
 
   const categoryLabels: Record<string, string> = {
     all: dict.blog.categories.all,
-    'rf-engineering': 'RF Engineering',
+    'rf-engineering': dict.blog.categories.rfEngineering,
     compatibility: dict.blog.categories.compatibility,
     'rolling-code': dict.blog.categories.rollingCode,
     'oem-odm': dict.blog.categories.oemOdm,
@@ -514,10 +519,10 @@ export default async function BlogPostPage({
       ? { href: `/${locale}/request-catalog`, label: dict.footer.requestCatalog }
       : { href: `/${locale}/compatibility`, label: dict.header.compatibility };
   const articleSections = buildArticleSections(post.content);
-  const publishedDateLabel = formatPublishedDate(post.publishedAt);
-  const headingIdsByIndex = new Map(articleSections.map((section) => [section.blockIndex, section.id]));
   const isIndexableArticle = locale === defaultLocale || isTranslated;
   const articleLocale = isTranslated ? locale : defaultLocale;
+  const publishedDateLabel = formatPublishedDate(post.publishedAt, locale);
+  const headingIdsByIndex = new Map(articleSections.map((section) => [section.blockIndex, section.id]));
   const articleJsonLd = blogPostingJsonLd({ post, locale: articleLocale, categoryLabel });
   const breadcrumb = breadcrumbJsonLd([
     { name: dict.brandPage.breadcrumb.home, url: absoluteUrl(`/${articleLocale}`) },
@@ -581,14 +586,25 @@ export default async function BlogPostPage({
 
       <main className="mx-auto grid w-full max-w-[1120px] gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_280px] lg:px-8 lg:py-12">
         <article className="min-w-0">
-          <p className="break-words border-b border-[#FF8A1F] pb-4 text-base leading-8 text-[#1E293B] sm:text-lg">
+          {locale !== defaultLocale && !isTranslated && (
+            <div className="mb-6 flex flex-col gap-3 rounded-lg border border-[#F7C88B] bg-[#FFF7ED] px-4 py-3.5 text-xs leading-6 text-[#9A3412] sm:flex-row sm:items-center sm:justify-between">
+              <p>{dict.blogPost.englishOriginalNotice}</p>
+              <Link
+                href={`/${locale}/blog`}
+                className="inline-flex shrink-0 items-center gap-1.5 font-bold text-[#9A3F00] underline decoration-[#F7C88B] underline-offset-4 hover:text-[#7C3200]"
+              >
+                {dict.blogPost.browseTranslatedCta} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            </div>
+          )}
+          <p lang={articleLocale} className="break-words border-b border-[#FF8A1F] pb-4 text-base leading-8 text-[#1E293B] sm:text-lg">
             {post.excerpt}
           </p>
-          <ArticleSectionsNav sections={articleSections} readTime={post.readTime} variant="mobile" />
-          <div>{post.content.map((block, index) => renderBlock(block, index, locale, headingIdsByIndex.get(index)))}</div>
-          <BlogCommentBox articleTitle={post.title} />
-          <AuthorBio contactLabel={dict.blogPost.contactUs} />
-          <RelatedArticles currentPost={post} locale={locale} categoryLabels={categoryLabels} />
+          <ArticleSectionsNav sections={articleSections} readTime={post.readTime} copy={dict.blogPost} variant="mobile" />
+          <div lang={articleLocale}>{post.content.map((block, index) => renderBlock(block, index, locale, headingIdsByIndex.get(index)))}</div>
+          <BlogCommentBox articleTitle={post.title} locale={locale} copy={dict.blogPost.commentBox} />
+          <AuthorBio contactLabel={dict.blogPost.contactUs} copy={dict.blogPost} />
+          <RelatedArticles currentPost={post} locale={locale} categoryLabels={categoryLabels} copy={dict.blogPost} />
 
           <div className="mt-12 rounded-lg bg-[#062748] p-6">
             <h2
@@ -619,10 +635,10 @@ export default async function BlogPostPage({
 
         <aside className="hidden lg:block">
           <div className="sticky top-24 space-y-5">
-            <ArticleSectionsNav sections={articleSections} readTime={post.readTime} />
+            <ArticleSectionsNav sections={articleSections} readTime={post.readTime} copy={dict.blogPost} />
 
             <div className="rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5 shadow-sm">
-              <AuthorBio variant="compact" />
+              <AuthorBio variant="compact" copy={dict.blogPost} />
             </div>
 
             <div className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-sm">

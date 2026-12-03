@@ -80,7 +80,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
 
   const categoryLabels: Record<string, string> = {
     all: dict.blog.categories.all,
-    'rf-engineering': 'RF Engineering',
+    'rf-engineering': dict.blog.categories.rfEngineering,
     compatibility: dict.blog.categories.compatibility,
     'rolling-code': dict.blog.categories.rollingCode,
     'oem-odm': dict.blog.categories.oemOdm,
@@ -89,7 +89,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
   };
 
   const topicDescriptions: Record<string, string> = {
-    'rf-engineering': 'Transmitters, receivers, antennas, power budgets and repeatable bench checks.',
+    'rf-engineering': dict.blog.topicHubs.rfEngineering.description,
     compatibility: dict.blog.topicHubs.compatibility.description,
     'rolling-code': dict.blog.topicHubs.rollingCode.description,
     'oem-odm': dict.blog.topicHubs.oemOdm.description,
@@ -172,10 +172,11 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
   const startHerePosts = sortedBlogPosts.slice(0, 2);
   const startHereSlugs = new Set(startHerePosts.map((post) => post.slug));
   const popularPosts = popularGuides
-    .map((slug) => blogPosts.find((post) => post.slug === slug))
+    .map((slug) => localizedBlogPosts.find((post) => post.slug === slug))
     .filter((post): post is BlogPostMeta => Boolean(post))
     .filter((post) => !startHereSlugs.has(post.slug));
   const activeCategoryLabel = categoryLabels[selectedCategory] || selectedCategory;
+  const ui = dict.blog.ui;
 
   const handleCategorySelect = (categoryKey: string) => {
     setSelectedCategory(categoryKey);
@@ -229,7 +230,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
               className="mb-4 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#6B7F96]"
               style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
             >
-              Editorial
+              {ui.editorial}
             </p>
             <h1
               className="text-4xl font-extrabold leading-[0.98] text-[#0F172A] sm:text-5xl lg:text-[56px]"
@@ -255,7 +256,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
           <div className="grid grid-cols-3 gap-2 self-end sm:gap-3 lg:grid-cols-1">
             <div className="min-w-0 rounded-lg border border-[#D7E2EE] bg-white px-3 py-2.5 shadow-sm sm:px-4 sm:py-3 shadow-[#0F172A]/5">
               <p className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B] sm:text-[11px] sm:tracking-[0.16em]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
-                Articles
+                {ui.articlesLabel}
               </p>
               <p className="mt-1 truncate text-xl font-extrabold text-[#0F172A] sm:text-2xl" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
                 {blogPosts.length}
@@ -263,7 +264,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
             </div>
             <div className="min-w-0 rounded-lg border border-[#D7E2EE] bg-white px-3 py-2.5 shadow-sm sm:px-4 sm:py-3 shadow-[#0F172A]/5">
               <p className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B] sm:text-[11px] sm:tracking-[0.16em]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
-                Topics
+                {ui.topicsLabel}
               </p>
               <p className="mt-1 truncate text-xl font-extrabold text-[#0F172A] sm:text-2xl" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
                 {activeCategories.length - 1}
@@ -271,7 +272,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
             </div>
             <div className="min-w-0 rounded-lg border border-[#D7E2EE] bg-white px-3 py-2.5 shadow-sm sm:px-4 sm:py-3 shadow-[#0F172A]/5">
               <p className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-[#64748B] sm:text-[11px] sm:tracking-[0.16em]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
-                Current view
+                {ui.currentView}
               </p>
               <p className="mt-1 truncate text-base font-bold leading-7 text-[#0F172A] sm:leading-8" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
                 {activeCategoryLabel}
@@ -289,15 +290,15 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                 <div className="flex flex-col gap-4 border-b border-[#E2E8F0] pb-5 sm:flex-row sm:items-end sm:justify-between">
                   <div>
                     <p className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
-                      <Search className="h-4 w-4" />
-                      Library
+                      <Search className="h-4 w-4" aria-hidden="true" />
+                      {ui.library}
                     </p>
                     <h2 className="mt-2 text-2xl font-extrabold text-[#0F172A]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
-                      {activeCategoryLabel} articles
+                      {activeCategoryLabel} · {ui.articlesSuffix}
                     </h2>
                   </div>
                   <p className="text-sm text-[#64748B]">
-                    {filteredPosts.length} {filteredPosts.length === 1 ? 'article' : 'articles'}
+                    {filteredPosts.length} {filteredPosts.length === 1 ? ui.articleSingular : ui.articlesSuffix}
                   </p>
                 </div>
 
@@ -306,13 +307,13 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                     {activeCategories.map((category) => renderCategoryButton(category))}
                   </div>
                   <label className="relative block">
-                    <span className="sr-only">Search blog articles</span>
-                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" />
+                    <span className="sr-only">{ui.searchSrLabel}</span>
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#94A3B8]" aria-hidden="true" />
                     <input
                       type="search"
                       value={searchQuery}
                       onChange={(event) => handleSearchChange(event.target.value)}
-                      placeholder="Search title, topic, problem..."
+                      placeholder={ui.searchInputPlaceholder}
                       className="h-10 w-full rounded-lg border border-[#D7E2EE] bg-white pl-10 pr-3 text-sm font-medium text-[#0F172A] outline-none transition-colors placeholder:text-[#94A3B8] focus:border-[#FF8A1F]"
                     />
                   </label>
@@ -320,7 +321,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
 
                 {isFirstPage && featuredPost ? (
                   <Link
-                    href={`/${defaultLocale}/blog/${featuredPost.slug}`}
+                    href={articleHref(featuredPost.slug)}
                     className="group mt-6 grid overflow-hidden rounded-lg border border-[#D7E2EE] bg-[#F8FAFC] shadow-sm shadow-[#0F172A]/5 transition-all hover:-translate-y-0.5 hover:border-[#FF8A1F]/60 hover:shadow-md md:grid-cols-[minmax(0,1fr)_280px]"
                   >
                     <div className="p-5 sm:p-6">
@@ -328,16 +329,16 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                         className="inline-flex rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#9A3F00]"
                         style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
                       >
-                        Featured guide
+                        {ui.featuredGuide}
                       </span>
                       <h3
-                        lang="en"
+                        lang={articleLang(featuredPost.slug)}
                         className="mt-4 text-2xl font-extrabold leading-tight text-[#0F172A] sm:text-3xl"
                         style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
                       >
                         {featuredPost.title}
                       </h3>
-                      <p lang="en" className="mt-4 text-sm leading-7 text-[#475569]">
+                      <p lang={articleLang(featuredPost.slug)} className="mt-4 text-sm leading-7 text-[#475569]">
                         {featuredPost.excerpt}
                       </p>
                       <div className="mt-5">
@@ -372,15 +373,16 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                         className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#64748B]"
                         style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
                       >
-                        Article index
+                        {ui.articleIndex}
                       </p>
                       <p className="text-xs text-[#64748B]">
-                        Choose a guide by the problem you need to solve.
+                        {ui.articleIndexHint}
                       </p>
                     </div>
                     <div className="divide-y divide-[#E2E8F0]">
                       {paginatedArticleList.map((post) => {
                         const categoryLabel = categoryLabels[post.category] || post.category;
+                        const targetLang = articleLang(post.slug);
 
                         return (
                           <Link
@@ -411,13 +413,13 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                                 {categoryLabel}
                               </span>
                               <h3
-                                lang="en"
+                                lang={targetLang}
                                 className="mt-3 text-lg font-bold leading-snug text-[#0F172A] group-hover:text-[#9A3F00] sm:text-xl"
                                 style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
                               >
                                 {post.title}
                               </h3>
-                              <p lang="en" className="mt-2 text-sm leading-6 text-[#475569]">
+                              <p lang={targetLang} className="mt-2 text-sm leading-6 text-[#475569]">
                                 {post.excerpt}
                               </p>
                               <div className="mt-5">
@@ -434,7 +436,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                     {totalPages > 1 && (
                       <div className="flex flex-col gap-4 border-t border-[#E2E8F0] bg-[#F8FAFC] px-4 py-4 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-xs font-medium text-[#64748B]">
-                          Page {currentPage} of {totalPages}
+                          {ui.pageOf.replace('{current}', String(currentPage)).replace('{total}', String(totalPages))}
                         </p>
                         <div className="flex flex-wrap items-center gap-2">
                           <button
@@ -487,7 +489,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                 {!featuredPost && (
                   <div className="mt-6 rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-6 py-10 text-center">
                     <p className="text-sm text-[#64748B]">
-                      {searchQuery.trim() ? 'No articles match this search yet.' : 'No articles in this topic yet.'}
+                      {searchQuery.trim() ? ui.noSearchMatch : ui.noTopicMatch}
                     </p>
                   </div>
                 )}
@@ -500,8 +502,8 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                       className="flex items-center gap-2 text-sm font-bold text-[#0F172A]"
                       style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
                     >
-                      <Radio className="h-4 w-4 text-[#FF8A1F]" />
-                      Topic map
+                      <Radio className="h-4 w-4 text-[#FF8A1F]" aria-hidden="true" />
+                      {ui.topicMap}
                     </h2>
                     <div className="mt-4 space-y-4">
                       {blogCategories
@@ -532,7 +534,7 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                         })}
                       {emptyCategoryCount > 0 && (
                         <p className="rounded-md bg-[#F8FAFC] px-3 py-2 text-xs leading-5 text-[#64748B]">
-                          {emptyCategoryCount} more topics are being prepared.
+                          {ui.moreTopicsPreparing.replace('{count}', String(emptyCategoryCount))}
                         </p>
                       )}
                     </div>
@@ -543,19 +545,19 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                       className="text-sm font-bold text-[#0F172A]"
                       style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
                     >
-                      Start here
+                      {ui.startHere}
                     </h2>
                     <div className="mt-4 grid gap-3">
                       {startHerePosts.map((post, index) => (
                         <Link
                           key={post.slug}
-                          href={`/${defaultLocale}/blog/${post.slug}`}
+                          href={articleHref(post.slug)}
                           className="group grid grid-cols-[28px_1fr] gap-3 rounded-md p-2 transition-colors hover:bg-[#F8FAFC]"
                         >
                           <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#FFF7ED] text-[11px] font-bold text-[#9A3F00]">
                             {String(index + 1).padStart(2, '0')}
                           </span>
-                          <span lang="en" className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#9A3F00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+                          <span lang={articleLang(post.slug)} className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#9A3F00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
                             {post.title}
                           </span>
                         </Link>
@@ -569,19 +571,19 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                         className="text-sm font-bold text-[#0F172A]"
                         style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
                       >
-                        Selected guides
+                        {ui.selectedGuides}
                       </h2>
                       <div className="mt-4 grid gap-3">
                         {popularPosts.map((post) => (
                           <Link
                             key={post.slug}
-                            href={`/${defaultLocale}/blog/${post.slug}`}
+                            href={articleHref(post.slug)}
                             className="group flex items-start justify-between gap-3 rounded-md p-2 transition-colors hover:bg-[#F8FAFC]"
                           >
-                            <span lang="en" className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#9A3F00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+                            <span lang={articleLang(post.slug)} className="min-w-0 text-sm font-bold leading-5 text-[#0F172A] group-hover:text-[#9A3F00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
                               {post.title}
                             </span>
-                            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#FF8A1F]" />
+                            <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-[#FF8A1F]" aria-hidden="true" />
                           </Link>
                         ))}
                       </div>
@@ -599,22 +601,22 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
                       />
                       <div className="min-w-0">
                         <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#FFB15A]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
-                          <UserRound className="h-3.5 w-3.5" />
-                          Ask Eric
+                          <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
+                          {ui.askEric}
                         </p>
                         <h2 className="mt-1 text-sm font-bold text-[#F7FBFF]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
-                          RF sourcing question?
+                          {ui.rfQuestionHeading}
                         </h2>
                       </div>
                     </div>
                     <p className="mt-4 text-xs leading-6 text-[#C7D7E8]">
-                      Send the remote and receiver models, your country, and what you need to replace or develop.
+                      {ui.rfQuestionDesc}
                     </p>
                     <LeadModalTrigger
                       prefillType="quote"
                       className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#FF8A1F] px-4 py-2.5 text-sm font-bold text-[#062748] transition-colors hover:bg-[#F97316]"
                     >
-                      Ask a question <MessageSquare className="h-4 w-4" />
+                      {ui.askQuestionCta} <MessageSquare className="h-4 w-4" aria-hidden="true" />
                     </LeadModalTrigger>
                   </section>
                 </div>
@@ -623,16 +625,16 @@ export default function BlogIndexClient({ locale, localizedMeta = {}, dict }: Bl
           ) : (
             <div className="mx-auto max-w-2xl rounded-lg border border-dashed border-[#CBD5E1] bg-[#F8FAFC] px-6 py-12 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-lg bg-white text-[#FF8A1F] shadow-sm">
-                <FileText className="h-6 w-6" />
+                <FileText className="h-6 w-6" aria-hidden="true" />
               </div>
               <h2
                 className="mt-6 text-2xl font-bold text-[#0F172A]"
                 style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
               >
-                No articles published yet
+                {ui.noPublishedTitle}
               </h2>
               <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[#64748B]">
-                Browse the other resources, or send your remote and receiver details for a compatibility check.
+                {ui.noPublishedDesc}
               </p>
             </div>
           )}

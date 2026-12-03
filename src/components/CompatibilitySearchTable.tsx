@@ -54,7 +54,7 @@ export default function CompatibilitySearchTable({
           <button
             type="button"
             onClick={() => setQuery('')}
-            aria-label="×"
+            aria-label={copy.clearSearch}
             className="absolute right-2.5 top-1/2 -translate-y-1/2 inline-flex h-7 w-7 items-center justify-center rounded-md text-[#64748B] transition-colors hover:bg-[#E2E8F0] hover:text-[#0F172A]"
           >
             <X className="h-4 w-4" />

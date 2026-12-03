@@ -56,7 +56,16 @@ export default function BrandReferences({
           <div key={group.key}>
             <p className="mb-2 text-xs font-semibold text-[#475569]">{copy[group.key]}</p>
             <div className="flex flex-wrap gap-1.5 sm:gap-2">
-              {brandReferences.filter((brand) => brand.group === group.key).map((brand) => (
+              {brandReferences.filter((brand) => brand.group === group.key).map((brand) => brand.guideSlug ? (
+                <Link
+                  key={brand.name}
+                  href={`/${locale}/compatibility/${brand.guideSlug}`}
+                  className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-[#F7C88B] bg-[#FFF7ED] px-2.5 py-2 text-[13px] font-semibold text-[#9A3F00] transition-colors hover:border-[#FF8A1F] hover:bg-[#FFE8CC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A3F00] sm:px-3 sm:text-sm"
+                >
+                  {brand.name}
+                  <span aria-hidden="true" className="text-xs">&rarr;</span>
+                </Link>
+              ) : (
                 <LeadModalTrigger key={brand.name} prefillType="compatibility" inquiryContext={{ modelReference: brand.modelReference }} className="inline-flex min-h-11 items-center rounded-md border border-[#D8E4F0] bg-white px-2.5 py-2 text-[13px] font-semibold sm:px-3 sm:text-sm text-[#153A5C] transition-colors hover:border-[#9A3F00] hover:text-[#9A3F00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9A3F00]">
                   {brand.name}
                 </LeadModalTrigger>

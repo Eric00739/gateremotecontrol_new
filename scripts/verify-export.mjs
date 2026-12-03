@@ -40,12 +40,12 @@ async function readTextIfExists(filePath) {
 
 const problems = [];
 
-const translatedBlogSlugs = new Set([
-  'same-shell-hidden-downgrade-remote-manufacturing-quality',
-  'third-party-rf-remote-brand-receiver-pairing',
-  'rf-remote-wholesale-price-cost-drivers',
-  'why-universal-remote-cannot-copy',
-]);
+const translationsIndexSource = await readFile('src/data/blog-translations/index.ts', 'utf8');
+const translatedSlugsBlock = translationsIndexSource.match(/export const translatedBlogSlugs\s*=\s*\[([\s\S]*?)\]/)?.[1] ?? '';
+const translatedBlogSlugs = new Set([...translatedSlugsBlock.matchAll(/'([^']+)'/g)].map((match) => match[1]));
+if (translatedBlogSlugs.size === 0) {
+  problems.push('Could not extract translatedBlogSlugs from src/data/blog-translations/index.ts');
+}
 
 function visibleText(html) {
   return html
@@ -394,25 +394,31 @@ for (const name of ['generated-visuals', 'blog', 'blog-content']) {
 }
 const articleData = articleModules.get('blog-content');
 articleData.assertBlogContentIntegrity();
-function verifyPublishedDate(html, post, route) {
+function verifyPublishedDate(html, post, route, locale = 'en') {
   const date = post.publishedAt;
   const parsed = new Date(`${date}T00:00:00.000Z`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? '') || Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
     problems.push(`Article publication date missing or invalid: ${post.slug}`);
     return;
   }
+  const expectedText = new Intl.DateTimeFormat(locale, {
+    year: 'numeric',
+    month: 'long',
+    day: '2-digit',
+    timeZone: 'UTC',
+  }).format(parsed);
   const header = html.match(/<section\b[^>]*>(?:(?!<\/section>)[\s\S])*<h1\b(?:(?!<\/section>)[\s\S])*<\/section>/)?.[0] ?? '';
   const times = [...header.matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/g)]
     .filter((match) => 'data-blog-published' in attributes(match[1]));
   const text = times.length === 1 ? visibleText(times[0][2]) : '';
   if (times.length !== 1 || attributes(times[0][1]).datetime !== date ||
-      !text || Date.parse(`${text} UTC`) !== parsed.getTime()) {
+      !text || text !== expectedText) {
     problems.push(`Article header publication date missing or mismatched: ${route}`);
   }
 }
 
 for (const post of articleData.getAllBlogPosts()) {
-  verifyPublishedDate((await readTextIfExists(pathToHtmlFile(`/blog/${post.slug}`))) ?? '', post, `/blog/${post.slug}`);
+  verifyPublishedDate((await readTextIfExists(pathToHtmlFile(`/blog/${post.slug}`))) ?? '', post, `/blog/${post.slug}`, 'en');
   const headings = post.content.filter((block) => block.type === 'heading');
   const anchorIds = headings.map((block) => block.id);
   if (anchorIds.some((id) => !id || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) || new Set(anchorIds).size !== anchorIds.length) {
@@ -435,7 +441,7 @@ for (const post of articleData.getAllBlogPosts()) {
   const isTranslatedSlug = translatedBlogSlugs.has(post.slug);
   for (const locale of supportedLocales) {
     const articleHtml = (await readTextIfExists(pathToHtmlFile(`/${locale}/blog/${post.slug}`))) ?? '';
-    verifyPublishedDate(articleHtml, post, `/${locale}/blog/${post.slug}`);
+    verifyPublishedDate(articleHtml, post, `/${locale}/blog/${post.slug}`, locale);
     const canonicalUrl = `${siteUrl}/${isTranslatedSlug ? locale : 'en'}/blog/${post.slug}`;
     if (articleHtml.match(/<link rel="canonical" href="([^"]*)"/)?.[1] !== canonicalUrl ||
         (!isTranslatedSlug && locale !== 'en' && (!hasNoindex(articleHtml) || sitemapUrlSet.has(`${siteUrl}/${locale}/blog/${post.slug}`))) ||
@@ -450,9 +456,10 @@ for (const post of articleData.getAllBlogPosts()) {
         .map((match) => attributes(match[0]))
         .find((tag) => tag.property === 'article:modified_time')?.content;
       if (!sitemapUrlSet.has(canonicalUrl) || !structuredArticle ||
+          structuredArticle.datePublished !== post.publishedAt ||
           sitemapByUrl.get(canonicalUrl)?.lastModified !== undefined ||
           structuredArticle.dateModified !== undefined || modifiedTime !== undefined) {
-        problems.push(`Article modification dates must remain omitted: ${locale}/${post.slug}`);
+        problems.push(`Article dates policy mismatch (require datePublished, omit dateModified): ${locale}/${post.slug}`);
       }
     }
     const articleBody = articleHtml.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)?.[1] ?? '';
@@ -675,6 +682,10 @@ if (generatedManifestText) {
 const rootHtml = await readTextIfExists(path.join(outputDir, 'index.html'));
 if (!rootHtml || isRedirectStub(rootHtml)) {
   problems.push('Root / must stay a real page and must not redirect');
+}
+const notFoundHtml = (await readTextIfExists(path.join(outputDir, '404.html'))) ?? '';
+if (!notFoundHtml.includes(site.siteName) || !notFoundHtml.includes(`https://wa.me/${site.siteContact.whatsAppNumber}`) || !notFoundHtml.includes(`mailto:${site.siteContact.email}`)) {
+  problems.push('Custom 404 page must render branding and direct contact recovery links');
 }
 
 let trailingSlashPages = 0;

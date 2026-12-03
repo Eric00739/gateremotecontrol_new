@@ -173,7 +173,7 @@ export default function Header() {
               type="button"
               className="xl:hidden inline-flex h-10 w-10 items-center justify-center rounded-md text-[#153A5C] hover:bg-[#F1F5F9] transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
+              aria-label={dict.header.toggleMenu}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation"
             >

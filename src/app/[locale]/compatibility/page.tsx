@@ -9,6 +9,7 @@ import { type Locale, locales } from '@/i18n';
 import { getDictSync, type Dictionary } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
 import BrandReferences from '@/components/BrandReferences';
+import CompatibilityDirectorySearch from '@/components/CompatibilityDirectorySearch';
 import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, jsonLd, localizedAlternates } from '@/lib/seo';
 
 export function generateStaticParams() {
@@ -74,6 +75,18 @@ export default async function CompatibilityPage({
     { name: dict.brandPage.breadcrumb.home, url: absoluteUrl(`/${locale}`) },
     { name: dict.compatibility.title, url: absoluteUrl(`/${locale}/compatibility`) },
   ]);
+  const modelKeywordsBySlug = Object.fromEntries(
+    compatibilityBrands.map((brand) => {
+      const localized = getLocalizedBrandCopy(dict, brand.slug);
+      return [
+        brand.slug,
+        [
+          ...localized.models.map((item) => `${item.model} ${item.frequency} ${item.codeType}`),
+          ...localized.buyerIntents,
+        ].join(' '),
+      ];
+    }),
+  );
 
   return (
     <>
@@ -116,6 +129,15 @@ export default async function CompatibilityPage({
       </section>
 
       <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-14 lg:pt-16">
+        <CompatibilityDirectorySearch
+          locale={locale}
+          placeholder={dict.compatibility.searchPlaceholder}
+          clearLabel={dict.compatibilityTable.clearSearch}
+          emptyTemplate={dict.compatibility.searchEmpty}
+          sendModelDetailsLabel={dict.compatibility.sendModelDetails}
+          guideBadge={dict.compatibility.guideBadge}
+          modelKeywordsBySlug={modelKeywordsBySlug}
+        />
         <BrandReferences locale={locale} copy={dict.brandReferences} />
       </section>
 

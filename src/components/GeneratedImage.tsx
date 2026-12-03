@@ -22,6 +22,10 @@ export default function GeneratedImage({ visual, alt, copy, kind = 'product', co
     ? '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) 45vw, 380px'
     : '(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), 620px');
 
+  const normalizedAlt = alt.toLowerCase().includes(copy.illustrationLabel.toLowerCase())
+    ? alt
+    : `${copy.illustrationLabel}: ${alt}`;
+
   return (
     <figure>
       <div className="relative">
@@ -29,7 +33,7 @@ export default function GeneratedImage({ visual, alt, copy, kind = 'product', co
           <source srcSet={generatedSrcSet(visual)} sizes={sizes} />
           <Image
             src={generatedPhoto(visual, compact ? 640 : 1280)}
-            alt={`${copy.illustrationLabel}: ${alt}`}
+            alt={normalizedAlt}
             fill
             sizes={sizes}
             loading={eager ? 'eager' : 'lazy'}

@@ -1,15 +1,33 @@
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 import { authorProfile } from '@/data/author';
+import type { Dictionary } from '@/i18n/dictionaries';
 import LeadModalTrigger from './LeadModalTrigger';
+
+type AuthorBioCopy = Pick<
+  Dictionary['blogPost'],
+  'authorLabel' | 'authorTitle' | 'authorExperience' | 'authorBio' | 'authorClosing'
+>;
 
 type AuthorBioProps = {
   variant?: 'article' | 'compact' | 'footer';
   className?: string;
   contactLabel?: string;
+  copy?: AuthorBioCopy;
 };
 
-export default function AuthorBio({ variant = 'article', className = '', contactLabel = 'Start an Inquiry' }: AuthorBioProps) {
+export default function AuthorBio({
+  variant = 'article',
+  className = '',
+  contactLabel = 'Start an Inquiry',
+  copy,
+}: AuthorBioProps) {
+  const label = copy?.authorLabel ?? 'About the Author';
+  const title = copy?.authorTitle ?? authorProfile.title;
+  const experience = copy?.authorExperience ?? authorProfile.experience;
+  const bio = copy?.authorBio ?? authorProfile.bio;
+  const closing = copy?.authorClosing ?? authorProfile.closing;
+
   if (variant === 'footer') {
     return (
       <div className={`flex items-center gap-3 ${className}`}>
@@ -25,7 +43,7 @@ export default function AuthorBio({ variant = 'article', className = '', contact
             {authorProfile.name}
           </p>
           <p className="mt-1 text-xs leading-5 text-[#9FB4CC]">
-            {authorProfile.experience}
+            {experience}
           </p>
         </div>
       </div>
@@ -47,7 +65,7 @@ export default function AuthorBio({ variant = 'article', className = '', contact
             {authorProfile.name}
           </p>
           <p className="mt-1 max-w-[260px] text-xs leading-5 text-[#64748B]">
-            {authorProfile.experience}
+            {experience}
           </p>
         </div>
       </div>
@@ -70,7 +88,7 @@ export default function AuthorBio({ variant = 'article', className = '', contact
               className="mb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9A3F00]"
               style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
             >
-              About the Author
+              {label}
             </p>
             <h2
               id="about-author"
@@ -80,19 +98,19 @@ export default function AuthorBio({ variant = 'article', className = '', contact
               {authorProfile.name}
             </h2>
             <p className="mt-1 text-sm font-semibold text-[#475569]">
-              {authorProfile.title}
+              {title}
             </p>
             <p className="mt-3 text-sm leading-6 text-[#334155]">
-              {authorProfile.bio}
+              {bio}
             </p>
             <p className="mt-2 text-sm leading-6 text-[#334155]">
-              {authorProfile.closing}
+              {closing}
             </p>
             <LeadModalTrigger
               prefillType="quote"
               className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[#FF8A1F] px-4 py-2 text-sm font-bold text-[#062748] transition-colors hover:bg-[#F97316]"
             >
-              {contactLabel} <ArrowRight className="h-4 w-4" />
+              {contactLabel} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </LeadModalTrigger>
           </div>
         </div>

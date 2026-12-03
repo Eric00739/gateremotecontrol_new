@@ -5,18 +5,18 @@ import { defaultLocale, locales, type Locale } from '@/i18n';
 
 // Record meaningful page changes explicitly; rebuilding does not update dates.
 const pageUpdatedAt: Partial<Record<string, string>> = {
-  '': '2026-10-20',
-  '/compatibility': '2026-10-06',
-  '/compatibility/faac': '2026-10-06',
-  '/compatibility/nice': '2026-10-06',
-  '/compatibility/bft': '2026-10-06',
-  '/compatibility/doorhan': '2026-10-06',
-  '/compatibility/came': '2026-10-06',
-  '/compatibility/liftmaster': '2026-10-06',
-  '/oem-odm': '2026-10-06',
-  '/factory-quality': '2026-10-06',
-  '/request-catalog': '2026-10-06',
-  '/blog': '2026-10-06',
+  '': '2026-11-28',
+  '/compatibility': '2026-11-29',
+  '/compatibility/faac': '2026-12-03',
+  '/compatibility/nice': '2026-12-03',
+  '/compatibility/bft': '2026-12-03',
+  '/compatibility/doorhan': '2026-12-03',
+  '/compatibility/came': '2026-12-03',
+  '/compatibility/liftmaster': '2026-12-03',
+  '/oem-odm': '2026-11-29',
+  '/factory-quality': '2026-11-28',
+  '/request-catalog': '2026-11-28',
+  '/blog': '2026-12-03',
 };
 
 export function pageLastModified(path: string): string | undefined {
@@ -140,6 +140,7 @@ export function blogPostingJsonLd({
     alternativeHeadline: post.title,
     description: post.excerpt,
     image: [image],
+    ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
     author: {
       '@type': 'Person',
       name: post.author || 'Eric Huang',
