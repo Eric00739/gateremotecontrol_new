@@ -5,7 +5,10 @@ import { notFound } from 'next/navigation';
 import LeadModalTrigger from '@/components/LeadModalTrigger';
 import GeneratedImage from '@/components/GeneratedImage';
 import { compatibilityBrands, getCompatibilityBrand } from '@/data/compatibility';
-import { type Locale, locales } from '@/i18n';
+import { brandFieldNotesByLocale, brandRelatedGuideSlugs, type BrandGuideSlug } from '@/data/brandFieldNotes';
+import { blogPosts } from '@/data/blog';
+import { getLocalizedBlogMeta, isTranslatedBlogSlug } from '@/data/blog-translations';
+import { defaultLocale, type Locale, locales } from '@/i18n';
 import { getDictSync, type Dictionary } from '@/i18n/dictionaries';
 import { siteName } from '@/data/site';
 import { absoluteUrl, breadcrumbJsonLd, defaultOgImage, jsonLd, localizedAlternates } from '@/lib/seo';
@@ -71,6 +74,23 @@ export default async function BrandCompatibilityPage({
   if (!brand) notFound();
 
   const localizedBrand = getLocalizedBrandCopy(dict, brand.slug);
+  const brandSlug = brand.slug as BrandGuideSlug;
+  const fieldNotesCopy = brandFieldNotesByLocale[locale];
+  const fieldNotes = fieldNotesCopy.brands[brandSlug];
+  const relatedGuides = brandRelatedGuideSlugs[brandSlug]
+    .map((guideSlug) => blogPosts.find((item) => item.slug === guideSlug))
+    .filter((item): item is (typeof blogPosts)[number] => Boolean(item))
+    .map((guide) => {
+      const targetLocale = isTranslatedBlogSlug(guide.slug) ? locale : defaultLocale;
+      const localized = getLocalizedBlogMeta(guide, targetLocale);
+      return {
+        slug: guide.slug,
+        href: `/${targetLocale}/blog/${guide.slug}`,
+        lang: targetLocale,
+        title: localized.title,
+        excerpt: localized.excerpt,
+      };
+    });
   const relatedBrands = compatibilityBrands.filter((item) => item.slug !== brand.slug).slice(0, 5);
   const faqItems = dict.brandPage.faqItems.map((item) => ({
     question: item.question.replaceAll('{brand}', brand.name),
@@ -133,9 +153,8 @@ export default async function BrandCompatibilityPage({
                 >
                   {dict.compatibility.cta}
                 </LeadModalTrigger>
-                <Link href="/en/blog/why-universal-remote-cannot-copy" className="inline-flex items-center gap-2 rounded-lg border border-[#2A587C] px-6 py-3 text-sm font-semibold text-[#C7D7E8] transition-colors hover:border-[#FF8A1F]/50 hover:text-[#F7FBFF]">
+                <Link href={`/${locale}/blog/why-universal-remote-cannot-copy`} className="inline-flex items-center gap-2 rounded-lg border border-[#2A587C] px-6 py-3 text-sm font-semibold text-[#C7D7E8] transition-colors hover:border-[#FF8A1F]/50 hover:text-[#F7FBFF]">
                   {dict.compatibility.checklistLabel}
-                  {locale !== 'en' && <span className="text-xs font-normal">({dict.blog.englishLabel})</span>}
                   <ArrowRight className="w-4 h-4 text-[#FF8A1F]" />
                 </Link>
               </div>
@@ -208,6 +227,64 @@ export default async function BrandCompatibilityPage({
               {dict.compatibility.cta}
             </LeadModalTrigger>
           </aside>
+        </div>
+      </section>
+
+      <section className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pb-14 lg:pb-16">
+        <div className="mb-8 max-w-3xl">
+          <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF8A1F]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
+            {fieldNotesCopy.eyebrow}
+          </p>
+          <h2 className="mt-3 text-2xl lg:text-3xl font-bold" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+            {fieldNotesCopy.heading.replaceAll('{brand}', brand.name)}
+          </h2>
+          <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+            {fieldNotesCopy.subtitle}
+          </p>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {fieldNotes.map((note) => (
+            <article key={note.title} className="rounded-lg border border-[#E2E8F0] bg-white p-6">
+              <h3 className="text-base font-bold text-[#0F172A]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+                {note.title}
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                {note.detail}
+              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-lg border border-[#E2E8F0] bg-white p-6">
+          <div className="mb-5">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#FF8A1F]" style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}>
+              {fieldNotesCopy.guidesLabel}
+            </p>
+            <h2 className="mt-2 text-xl font-bold text-[#0F172A]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+              {fieldNotesCopy.guidesHeading}
+            </h2>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {relatedGuides.map((guide) => (
+              <Link
+                key={guide.slug}
+                href={guide.href}
+                lang={guide.lang}
+                className="group rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-4 transition-colors hover:border-[#FF8A1F]/50 hover:bg-white"
+              >
+                <p className="text-sm font-bold text-[#0F172A] transition-colors group-hover:text-[#9A3F00]" style={{ fontFamily: 'var(--font-outfit), sans-serif' }}>
+                  {guide.title}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#64748B]">
+                  {guide.excerpt}
+                </p>
+                <span className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-[#FF8A1F]">
+                  {guide.lang !== locale ? `${dict.blog.englishLabel}` : dict.header.blog}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

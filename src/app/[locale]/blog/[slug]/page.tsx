@@ -76,10 +76,20 @@ function buildArticleSections(content: BlogPostContentBlock[]) {
 }
 
 function resolveInternalHref(href: string, locale: Locale) {
-  if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return href;
-  if (href.startsWith(`/${locale}/`) || href === `/${locale}` || href.startsWith(`/${locale}#`)) return href;
-  if (href.startsWith('/')) return `/${locale}${href}`;
-  if (href.startsWith('#')) return href;
+  if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('#')) {
+    return href;
+  }
+
+  const normalized = href.replace(/^\/(en|it|pt|es|ru|fr)(?=\/|$|#)/, '') || '/';
+  const blogMatch = normalized.match(/^\/blog\/([^/#?]+)(.*)$/);
+  if (blogMatch) {
+    const [, targetSlug, suffix] = blogMatch;
+    const targetLocale = isTranslatedBlogSlug(targetSlug) ? locale : defaultLocale;
+    return `/${targetLocale}/blog/${targetSlug}${suffix}`;
+  }
+
+  if (normalized === '/') return `/${locale}`;
+  if (normalized.startsWith('/')) return `/${locale}${normalized}`;
   return href;
 }
 
@@ -130,7 +140,7 @@ function getRelatedPosts(post: BlogPostMeta) {
     (item) => item.slug !== post.slug && !relatedSlugs.has(item.slug) && !sameCategory.some((same) => same.slug === item.slug),
   );
 
-  return [...relatedBySlug, ...sameCategory, ...fallback].slice(0, 3);
+  return [...relatedBySlug, ...sameCategory, ...fallback].slice(0, 4);
 }
 
 function RelatedArticles({
@@ -171,32 +181,38 @@ function RelatedArticles({
         </Link>
       </div>
       <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        {relatedPosts.map((relatedPost) => (
-          <Link
-            key={relatedPost.slug}
-            href={`/${locale}/blog/${relatedPost.slug}`}
-            className="group rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5 transition-all hover:-translate-y-0.5 hover:border-[#FF8A1F]/50 hover:bg-white hover:shadow-sm"
-          >
-            <span
-              className="inline-flex rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A3F00]"
-              style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
+        {relatedPosts.map((relatedPost) => {
+          const targetLocale = isTranslatedBlogSlug(relatedPost.slug) ? locale : defaultLocale;
+          const localizedRelated = getLocalizedBlogMeta(relatedPost, targetLocale);
+
+          return (
+            <Link
+              key={relatedPost.slug}
+              href={`/${targetLocale}/blog/${relatedPost.slug}`}
+              lang={targetLocale}
+              className="group rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-5 transition-all hover:-translate-y-0.5 hover:border-[#FF8A1F]/50 hover:bg-white hover:shadow-sm"
             >
-              {categoryLabels[relatedPost.category] || relatedPost.category}
-            </span>
-            <h3
-              className="mt-4 text-lg font-bold leading-tight text-[#0F172A] transition-colors group-hover:text-[#9A3F00]"
-              style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
-            >
-              {relatedPost.title}
-            </h3>
-            <p className="mt-3 text-sm leading-6 text-[#64748B]">
-              {relatedPost.excerpt}
-            </p>
-            <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#FF8A1F]">
-              Read next <ArrowRight className="h-4 w-4" />
-            </span>
-          </Link>
-        ))}
+              <span
+                className="inline-flex rounded-full border border-[#FF8A1F]/25 bg-[#FFF7ED] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#9A3F00]"
+                style={{ fontFamily: 'var(--font-jetbrains-mono), monospace' }}
+              >
+                {categoryLabels[relatedPost.category] || relatedPost.category}
+              </span>
+              <h3
+                className="mt-4 text-lg font-bold leading-tight text-[#0F172A] transition-colors group-hover:text-[#9A3F00]"
+                style={{ fontFamily: 'var(--font-outfit), sans-serif' }}
+              >
+                {localizedRelated.title}
+              </h3>
+              <p className="mt-3 text-sm leading-6 text-[#64748B]">
+                {localizedRelated.excerpt}
+              </p>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#FF8A1F]">
+                Read next <ArrowRight className="h-4 w-4" />
+              </span>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

@@ -104,9 +104,8 @@ export default async function CompatibilityPage({
                 >
                   {dict.compatibility.cta}
                 </LeadModalTrigger>
-                <Link href="/en/blog/why-universal-remote-cannot-copy" className="inline-flex items-center gap-2 rounded-lg border border-[#2A587C] px-6 py-3 text-sm font-semibold text-[#C7D7E8] transition-colors hover:border-[#FF8A1F]/50 hover:text-[#F7FBFF]">
+                <Link href={`/${locale}/blog/why-universal-remote-cannot-copy`} className="inline-flex items-center gap-2 rounded-lg border border-[#2A587C] px-6 py-3 text-sm font-semibold text-[#C7D7E8] transition-colors hover:border-[#FF8A1F]/50 hover:text-[#F7FBFF]">
                   {dict.compatibility.checklistLabel}
-                  {locale !== 'en' && <span className="text-xs font-normal">({dict.blog.englishLabel})</span>}
                   <ArrowRight className="w-4 h-4 text-[#FF8A1F]" />
                 </Link>
               </div>

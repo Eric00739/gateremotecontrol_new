@@ -205,9 +205,10 @@ export const blogPosts: BlogPostMeta[] = [
     imageSrcSet: '/images/blog/rf-receiver-module-selection-parameters/receiver-selection-320.webp 320w, /images/blog/rf-receiver-module-selection-parameters/receiver-selection-640.webp 640w, /images/blog/rf-receiver-module-selection-parameters/receiver-selection.webp 1280w',
     imageCaption: 'Compare the complete configuration rather than one headline specification.',
     relatedSlugs: [
+      'rf-remote-control-module-types',
       'rf-receiver-sensitivity-range-spec',
       'wireless-receiver-controller-factory-testing',
-      'rf-remote-control-concurrency-anti-collision',
+      'rf-wifi-dual-mode-smart-switch',
     ],
   },
   {
@@ -226,7 +227,8 @@ export const blogPosts: BlogPostMeta[] = [
     imageCaption: 'A frequency match covers only part of the radio layer.',
     relatedSlugs: [
       'third-party-rf-remote-brand-receiver-pairing',
-      'one-to-many-many-to-one-rf-remote-control',
+      'rf-remote-pairing-field-checklist',
+      'fixed-code-vs-rolling-code-identify-gate-remote',
       'why-universal-remote-cannot-copy',
     ],
   },
@@ -349,7 +351,8 @@ export const blogPosts: BlogPostMeta[] = [
     ...illustratedBlogPhotos['same-shell-hidden-downgrade-remote-manufacturing-quality'],
     relatedSlugs: [
       'rf-remote-wholesale-price-cost-drivers',
-      '433mhz-remote-short-range-diagnostics',
+      'third-party-rf-remote-brand-receiver-pairing',
+      'how-to-choose-oem-remote-control-supplier',
       'build-your-own-rf-remote-control-beginner-guide',
     ],
   },
@@ -366,9 +369,10 @@ export const blogPosts: BlogPostMeta[] = [
     readTime: '7 min read',
     ...illustratedBlogPhotos['build-your-own-rf-remote-control-beginner-guide'],
     relatedSlugs: [
+      'rf-remote-control-module-types',
+      'how-to-choose-oem-remote-control-supplier',
       'rf-remote-range-real-world-test-data',
       '433mhz-remote-short-range-diagnostics',
-      'garage-door-remote-cloning-security-guide',
     ],
   },
   {
@@ -385,8 +389,9 @@ export const blogPosts: BlogPostMeta[] = [
     ...illustratedBlogPhotos['third-party-rf-remote-brand-receiver-pairing'],
     relatedSlugs: [
       'why-universal-remote-cannot-copy',
-      'garage-door-remote-cloning-security-guide',
-      'rf-receiver-sensitivity-range-spec',
+      'rf-remote-wholesale-price-cost-drivers',
+      'rf-remote-pairing-field-checklist',
+      'rf-remote-buttons-not-working',
     ],
   },
   {
@@ -438,9 +443,10 @@ export const blogPosts: BlogPostMeta[] = [
     readTime: '6 min read',
     ...illustratedBlogPhotos['garage-door-remote-cloning-security-guide'],
     relatedSlugs: [
+      'fixed-code-vs-rolling-code-identify-gate-remote',
+      'why-rolling-code-remotes-resist-copying',
       'why-universal-remote-cannot-copy',
       '433mhz-remote-short-range-diagnostics',
-      'rf-remote-controller-application-scenarios',
     ],
   },
   {
@@ -492,9 +498,10 @@ export const blogPosts: BlogPostMeta[] = [
     readTime: '7 min read',
     ...illustratedBlogPhotos['rf-remote-wholesale-price-cost-drivers'],
     relatedSlugs: [
-      '433mhz-remote-short-range-diagnostics',
+      'same-shell-hidden-downgrade-remote-manufacturing-quality',
+      'how-to-choose-oem-remote-control-supplier',
+      'third-party-rf-remote-brand-receiver-pairing',
       'rf-receiver-sensitivity-range-spec',
-      'exporting-wifi-switches-eu-ce-requirements',
     ],
   },
   {
@@ -510,9 +517,10 @@ export const blogPosts: BlogPostMeta[] = [
     readTime: '7 min read',
     ...illustratedBlogPhotos['433mhz-remote-short-range-diagnostics'],
     relatedSlugs: [
+      'rf-remote-buttons-not-working',
+      'rf-remote-range-real-world-test-data',
       'rf-receiver-sensitivity-range-spec',
       'cr2032-rf-remote-battery-life',
-      'why-universal-remote-cannot-copy',
     ],
   },
   {
@@ -614,7 +622,12 @@ export const blogPosts: BlogPostMeta[] = [
     updatedAt: '2026-10-05',
     readTime: '6 min read',
     ...illustratedBlogPhotos['oem-odm-hardware-future'],
-    relatedSlugs: ['circuits-dont-act-good-enough-transmitter-modules', 'rf-remote-control-concurrency-anti-collision'],
+    relatedSlugs: [
+      'how-to-choose-oem-remote-control-supplier',
+      'rf-remote-wholesale-price-cost-drivers',
+      'same-shell-hidden-downgrade-remote-manufacturing-quality',
+      'rf-remote-control-module-types',
+    ],
   },
   {
     title: 'RF Remote Collisions: Check the Hardware and Protocol',
@@ -642,6 +655,11 @@ export const blogPosts: BlogPostMeta[] = [
     updatedAt: '2026-10-05',
     readTime: '7 min read',
     ...illustratedBlogPhotos['why-universal-remote-cannot-copy'],
-    relatedSlugs: ['rf-remote-control-concurrency-anti-collision', 'circuits-dont-act-good-enough-transmitter-modules'],
+    relatedSlugs: [
+      'third-party-rf-remote-brand-receiver-pairing',
+      'fixed-code-vs-rolling-code-identify-gate-remote',
+      'why-rolling-code-remotes-resist-copying',
+      'rf-remote-pairing-field-checklist',
+    ],
   },
 ];
