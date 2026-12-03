@@ -98,7 +98,7 @@ GitHub Actions 工作流 [`.github/workflows/deploy.yml`](.github/workflows/depl
 
 品牌页的正文、摘要、核对清单和 FAQ 由六套词典的 `brandPage` 提供；FAQ 可见内容与结构化数据使用同一份文案。技术型号和频率是核对线索，不能改写成已经验证的兼容承诺。
 
-首页与博客中 4 篇核心采购指南（`same-shell-hidden-downgrade-remote-manufacturing-quality`、`third-party-rf-remote-brand-receiver-pairing`、`rf-remote-wholesale-price-cost-drivers`、`why-universal-remote-cannot-copy`）已发布六语正文，开放自规范 canonical、六语及 `x-default` hreflang 并纳入 sitemap；其余 22 篇技术文章目前仍只发布英文正文，非英文入口继续 `noindex,follow` 并 canonical 到英文，待后续翻译完成后再调整收录。
+首页与博客中 4 篇核心采购指南（`same-shell-hidden-downgrade-remote-manufacturing-quality`、`third-party-rf-remote-brand-receiver-pairing`、`rf-remote-wholesale-price-cost-drivers`、`why-universal-remote-cannot-copy`）已发布六语正文，开放自规范 canonical、六语及 `x-default` hreflang 并纳入 sitemap；其余 25 篇技术文章目前仍只发布英文正文，非英文入口继续 `noindex,follow` 并 canonical 到英文，待后续翻译完成后再调整收录。
 
 2026-10-05 完成 18 篇英文博客的内容与事实修订，保留原布局、字体、发布日期、URL 和旧章节锚点。逐篇主要修正、资料入口及验证记录见 [BLOG_CONTENT_REVIEW.md](BLOG_CONTENT_REVIEW.md)；9 张修订概念图的提示词与校验和见 [reviewed-visuals.json](public/images/blog/reviewed-visuals.json)。导出检查覆盖正文资料链接、稳定锚点和邮件提问入口。
 

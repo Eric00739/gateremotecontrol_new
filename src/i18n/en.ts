@@ -146,7 +146,7 @@ const en = {
     morePages: 'More Brand Pages',
     brands: {
       faac: {
-        shortDescription: 'Replacement remote matching for selected FAAC gate systems.',
+        shortDescription: 'Aftermarket FAAC gate remote matching for XT2/XT4 (433.92 MHz), SLH and fixed-code references. Confirm by photo and sample testing.',
         description: 'Aftermarket remote options for selected FAAC gate systems. Final matching depends on model, frequency, receiver version, chip, and coding protocol.',
         buyerIntents: [
           'FAAC remote replacement',
@@ -182,7 +182,7 @@ const en = {
         ],
       },
       nice: {
-        shortDescription: 'Compatible replacement remote sourcing for selected Nice gate operators.',
+        shortDescription: 'Aftermarket Nice gate remote matching for FLO2R-S (433.92 MHz), ON/ON-E and fixed-code references. Confirm receiver and sample fit.',
         description: 'Compatibility support for selected Nice remote control references, including model matching, sample verification, and private-label supply.',
         buyerIntents: [
           'Nice gate remote replacement',
@@ -218,7 +218,7 @@ const en = {
         ],
       },
       bft: {
-        shortDescription: 'Aftermarket BFT-style replacement remotes and RF matching support.',
+        shortDescription: 'Aftermarket BFT gate remote matching for MITTO 2 and MITTO 4 (433.92 MHz) rolling-code references. Confirm receiver and sample fit.',
         description: 'Remote replacement matching for selected BFT gate systems, focused on buyer verification, sample testing, and wholesale sourcing.',
         buyerIntents: [
           'BFT remote replacement',
@@ -254,7 +254,7 @@ const en = {
         ],
       },
       doorhan: {
-        shortDescription: 'DoorHan remote replacement matching for selected gate and garage door systems.',
+        shortDescription: 'Aftermarket DoorHan gate and garage remote matching for 2-button (433.92 MHz) and 4-button references. Confirm model and receiver.',
         description: 'Support for selected DoorHan remote control replacement requests, with model matching, frequency confirmation, and sample verification.',
         buyerIntents: [
           'DoorHan remote control replacement',
@@ -290,7 +290,7 @@ const en = {
         ],
       },
       came: {
-        shortDescription: 'Compatible replacement remote references for selected CAME gate systems.',
+        shortDescription: 'Aftermarket CAME gate remote matching for TOP (433.92 MHz), TAM and TWIN references. Confirm code type, receiver and sample testing.',
         description: 'Aftermarket sourcing support for selected CAME remote references, including model comparison, sample testing, and OEM packaging options.',
         buyerIntents: [
           'CAME remote replacement',
@@ -326,7 +326,7 @@ const en = {
         ],
       },
       liftmaster: {
-        shortDescription: 'Selected LiftMaster-compatible remote replacement and wholesale support.',
+        shortDescription: 'Aftermarket LiftMaster garage and gate remote matching for 893MAX, 315 MHz and 390 MHz references. Confirm opener version and sample.',
         description: 'Replacement remote support for selected LiftMaster garage door and gate operator references, with careful frequency and protocol verification.',
         buyerIntents: [
           'LiftMaster remote replacement',

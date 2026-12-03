@@ -19,7 +19,7 @@ Flexible end-to-end publishing workflow for **all article types** (technical exp
 ---
 
 ## Step 1: Identify Article Type, Slug & Metadata
-- Check [BLOG_CONTENT_PLAN.md](../../../BLOG_CONTENT_PLAN.md) if the draft maps to a planned item (e.g. `A2`, `B1`, `C1`, `D1`, `E3`).
+- Check `BLOG_CONTENT_PLAN.md` (if present locally) if the draft maps to a planned item (e.g. `A2`, `B1`, `C1`, `D1`, `E3`).
 - Choose a clean lowercase kebab-case `slug` (4–8 words).
 - Choose one valid `category` from `src/data/blog.ts`:
   `'rf-engineering' | 'compatibility' | 'rolling-code' | 'oem-odm' | 'buyer-checklist' | 'troubleshooting'`

@@ -1,6 +1,8 @@
 # WindChord Remote 网站改造执行计划
 
-最新状态（2026-11-29）：`d56aa67`、`0b45743` 与 `46c423c` 的 GitHub Pages 部署均已成功（Actions `4613504` / `4613570` / `4621160`）。2026-11-29 已按所有者授权接入 GA4（`G-MRJ1QXP0MK`）追踪访问与询盘点击、补齐 24 条 GSC 404 旧重定向（合计 67 条），并在 GSC 重新提交 `sitemap.xml`（118 个网址）；未收录页面索引请求已由所有者处理。同日已推送 `17d7896` 至 `main`：完成 DIY 文章向 `/oem-odm` 导流、`/en/oem-odm` 与 `/en/compatibility` 采购词标题/摘要/H1 优化、6 篇核心文章内链补强及工程文章询盘类型分流（GitHub Pages 部署状态待核对）。
+最新状态（2026-12-03）：`11-29` 批次（`17d7896`、`876dfe8`、`e796597`、`2c30bd2`、`e1b1d25`）已在线上实测生效；GA4（`G-MRJ1QXP0MK`）后台已完成 4 个询盘关键事件配置（`inquiry_whatsapp_click`、`inquiry_email_click`、`inquiry_copy_click`、`inquiry_modal_open`）并验证上报正常；同日依据近 28 天 GSC 数据完成 4 篇高曝光低点击英文博客标题/摘要与 6 个品牌兼容页英文摘要优化并推送部署，待在 GSC 重提交根 `sitemap.xml`（121 条）及手动请求索引 3 篇 `11-29` 新博客。
+
+此前状态（2026-11-29）：`d56aa67`、`0b45743` 与 `46c423c` 的 GitHub Pages 部署均已成功（Actions `4613504` / `4613570` / `4621160`）。已接入 GA4 追踪访问与询盘点击、补齐 24 条 GSC 404 旧重定向（合计 67 条），并在 GSC 重新提交 `sitemap.xml`（当时 118 个网址）；同日陆续推送 DIY 导流与采购词优化及 3 篇新英文博客，并将 `publish-blog-post` skill 入库、移除 `BLOG_CONTENT_PLAN.md` 跟踪。
 
 此前状态（2026-11-28）：已完成服务端组件拆分与全局 `I18nProvider` 瘦身、字体与对比度修复、Next.js 升级至 `16.4.6`、六语 36 个主要页面标题/摘要精简、首页 `FAQPage` 结构化数据补齐，以及 4 篇核心采购指南的五语翻译与收录接入。
 
@@ -79,7 +81,7 @@
 - 六套词典通过 `Record<Locale, Dictionary>` 以英文键结构执行构建时类型检查；六语 36 个主要页面 title ≤ 65 字符、description ≤ 160 字符；品牌详情与目录卡片使用 `brandPage.brands` 的本地化文案，首页与品牌页 FAQ 可见内容与 `FAQPage` 结构化数据同源。明显西班牙语乱码已修正，未完成母语审核。
 - 普通询盘入口在每套词典共用 `inquiryCta`，英文为 `Start an Inquiry`；目录、定制与品牌替代保留专用动作。当前本地首屏两个按钮分别打开 `oem` 和 `compatibility` 询盘，两张业务卡另保留现有服务页浏览链接；通用入口使用 `quote`。表单提示随需求类型更新，导航 Contact 指向现有页脚联系方式。
 - 博客元数据在 `src/data/blog.ts`，英文正文在 `src/data/blog-content.ts`，4 篇核心采购指南的五语译文在 `src/data/blog-translations/`；构建执行正文完整性与锚点/链接检查，不为未核实文章编造日期。DIY 与硬件工程类文章（6 篇）的询盘弹窗预选 `oem`，文章底部 CTA 同步提供对应业务页次级跳转链接；`/en/oem-odm` 与 `/en/compatibility` 英文标题、摘要和 H1 已围绕采购词更新。
-- `npm run build` 还执行旧 URL 重定向生成、HTML 语言修正、六语 sitemap/robots 静态文件生成及 `scripts/verify-export.mjs`；当前本地校验包含 118 个 sitemap URL（72 个主要页面、26 篇英文文章与 4 篇核心指南的 20 个多语言版本）、265 条尾斜杠重定向、67 条旧重定向、168 条 FAQ 及六语博客完整目录中的全部文章链接。首页另检查双业务直接询盘及每张卡的类型／链接对应。品牌与联系方式以 `src/data/site.ts` 为准；最终更名验收与发布凭证见 `BRAND_UPDATE_REVIEW.md`。
+- `npm run build` 还执行旧 URL 重定向生成、HTML 语言修正、六语 sitemap/robots 静态文件生成及 `scripts/verify-export.mjs`；当前本地校验包含 121 个 sitemap URL（72 个主要页面、29 篇英文文章与 4 篇核心指南的 20 个多语言版本）、286 条尾斜杠重定向、67 条旧重定向、168 条 FAQ 及六语博客完整目录中的全部文章链接。首页另检查双业务直接询盘及每张卡的类型／链接对应。品牌与联系方式以 `src/data/site.ts` 为准；最终更名验收与发布凭证见 `BRAND_UPDATE_REVIEW.md`。
 - 首页视频、生产场景区域与质量页使用所有者指定的视频帧，通过 `EditorialImage` 及 `src/data/visuals.ts` 管理；来源与处理记录见第 16 节及 `public/images/video/README.md`，不作为公司归属证据。产品、应用、OEM、目录、兼容性及博客使用第 17、22 节的 AI 示意图，通过 `GeneratedImage` 和 `src/data/generated-visuals.ts` 管理。
 
 任何执行模型开始写代码前，必须重新核查这些事实，不得把本计划当作永远正确的代码快照。

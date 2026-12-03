@@ -212,9 +212,9 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     title: 'New to RF Remotes? Start with the System, Not the Frequency',
-    seoTitle: 'RF Remote Compatibility, Coding and Pairing: A Beginner Guide',
+    seoTitle: 'RF Remote Compatibility: Frequency & Coding',
     category: 'compatibility',
-    excerpt: 'Use the installed system, radio link, receiver identity checks and enrollment process to turn a frequency-only inquiry into a compatibility decision you can verify.',
+    excerpt: 'Matching frequency alone is not enough. Check the installed system, radio link, code type, and receiver enrollment to confirm RF remote compatibility.',
     slug: 'rf-remote-compatibility-beginner-guide',
     author: 'Eric Huang',
     publishedAt: '2026-10-06',
@@ -355,10 +355,10 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     title: 'Build a Low-Voltage RF Remote with Matched Modules',
-    seoTitle: 'DIY RF Remote: Receiver, Decoder and Relay Wiring',
+    seoTitle: 'How to Build a DIY RF Transmitter & Receiver',
     category: 'rf-engineering',
     excerpt:
-      'Choose a matched transmitter and decoded receiver, check the control interface, and test one low-voltage load before adding more functions.',
+      'Build a working DIY RF transmitter and receiver remote step by step: match the decoder and relay driver, wire one low-voltage load, and bench-test the link.',
     slug: 'build-your-own-rf-remote-control-beginner-guide',
     author: 'Eric Huang',
     publishedAt: '2026-05-10',
@@ -427,10 +427,10 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     title: 'Garage Remote Security: Replay and Lost Remotes',
-    seoTitle: 'Garage Remote Security: Fixed and Rolling Code',
+    seoTitle: 'Fixed vs Rolling Code: Garage Remote Security',
     category: 'rolling-code',
     excerpt:
-      'Check what fixed and rolling code protect, why chip markings are incomplete evidence, and how the installed receiver handles a lost remote.',
+      'Compare fixed code vs rolling code garage remote security: why static codes can be replayed, what rolling code checks, and how to remove a lost remote.',
     slug: 'garage-door-remote-cloning-security-guide',
     author: 'Eric Huang',
     publishedAt: '2026-05-10',
@@ -499,10 +499,10 @@ export const blogPosts: BlogPostMeta[] = [
   },
   {
     title: 'Diagnose Short Range on a 433 MHz Remote',
-    seoTitle: '433 MHz Remote: Battery, Antenna and Interference Checks',
+    seoTitle: '433 MHz Remote Short Range: Causes & Fixes',
     category: 'troubleshooting',
     excerpt:
-      'Use controlled substitutions and supply, antenna and decoding checks to find why a remote works at one installation but fails at another.',
+      '433 MHz remote only works close up? Run controlled battery, antenna position, interference and receiver decoding checks to isolate and fix short range.',
     slug: '433mhz-remote-short-range-diagnostics',
     author: 'Eric Huang',
     publishedAt: '2026-05-10',

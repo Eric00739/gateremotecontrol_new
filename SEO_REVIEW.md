@@ -25,13 +25,13 @@ sitemap 修复阶段收尾时，同一工作区的聊天“翻译并发布遥控
 | 优先级 | 项目 | 下一步 |
 | --- | --- | --- |
 | 已完成 | 发布本轮静态文件修复 | `32f1801` 部署成功，根及六语 sitemap/robots 线上复查通过 |
-| P1 | Search Console 收录与搜索表现 | 2026-11-29 已排查 GSC（截至 11-23：71 已索引、85 未索引；近 3 个月 53 点击 / 5,395 展示），重提交根 `sitemap.xml`（成功读取 118 个网址），补齐 24 条 404 旧重定向（共 67 条，提交 `46c423c`）；未收录页面索引请求已由所有者处理。同日已推送 `17d7896`：DIY 文章向 `/oem-odm` 导流、`/en/oem-odm` 与 `/en/compatibility` 采购词标题/摘要/H1 优化、6 篇核心文章内链补强（GitHub Pages 部署状态待线上核对）。待办：在 GA4 后台将 `inquiry_whatsapp_click`、`inquiry_email_click`、`inquiry_copy_click` 设为关键事件并观察 2–4 周；为 6 个品牌兼容页补充差异化技术排查内容 |
+| P1 | Search Console 收录与搜索表现 | 2026-11-29 已排查 GSC、补齐 24 条 404 旧重定向（共 67 条，提交 `46c423c`）并推送导流优化（`17d7896`）及 3 篇新英文博客（`876dfe8` / `e796597` / `2c30bd2`）。2026-12-03 已完成线上核验与跟进：确认 `11-29` 版本已部署生效、GA4 后台已将 4 个询盘事件（`inquiry_whatsapp_click`、`inquiry_email_click`、`inquiry_copy_click`、`inquiry_modal_open`）设为 Key events 并实测上报正常；发现 GSC `sitemap.xml` 上次读取仍停留在 `11-29` 的 118 条 URL（尚未读到新增至 121 条的 3 篇博客），且请求编入索引遇到 reCAPTCHA 需手动点过；同日已按近 28 天 GSC 表现（16 点击 / 2,428 展示 / CTR 0.7%）优化 4 篇高曝光低点击英文博客及 6 个品牌兼容页英文摘要并推送发布。待办：在 GSC 重新提交根 `sitemap.xml`（同步至 121 条）并手动请求索引 3 篇 `11-29` 新博客；为 6 个品牌兼容页补充差异化技术排查内容；2 周后复看自然点击与询盘关键事件；后续博客增量选题见本地 `BLOG_CONTENT_PLAN.md`（不入库） |
 | P1 | 真实产品详情 | 按执行计划 D4/B05，先准备 3–5 个真实系列：编号、频率、协议、适用接收器、图片及确认过的商业条件，再建立详情页 |
 | P1 | 公司与作者身份 | 公司名称与品牌已发布；按 D1/D5/B04 补可公开核验的工厂关系、联系人、完整地址和审核过的法律文本，再扩充 About/Contact |
 | 已完成 | 标题与摘要长度 | 2026-11-28 已精简六语 36 个主要页面的 `title`（≤ 65 字符）与 `description`（≤ 160 字符），并补齐各页 `openGraph.images`、`twitter: summary_large_image` 及首页 `FAQPage` JSON-LD |
 | P2 | 博客目录摘要 | 首次检查的五种非英文目录摘要为 174–203 字符，是历史测量。后续复核当前摘要，压缩重复说明并保持搜索与社交摘要同源 |
 | 已完成 | 尾斜杠旧链接 | PR `#2`（`9d2c679`）已补齐 265 条尾斜杠重定向至无斜杠规范页 |
-| 进行中 | 多语言文章 | 4 篇核心采购指南已完成五语翻译并接入六语 sitemap（共 118 条 URL）与 `hreflang`；其余 22 篇文章保留 `noindex,follow` 并 canonical 到英文，待后续翻译及审核后再开放收录 |
+| 进行中 | 多语言文章 | 4 篇核心采购指南已完成五语翻译并接入六语 sitemap（共 121 条 URL）与 `hreflang`；其余 25 篇文章保留 `noindex,follow` 并 canonical 到英文，待后续翻译及审核后再开放收录 |
 | P2 | 性能与搜索结果展示 | 发布后测代表页面的移动性能，并用 Rich Results Test 检查文章；本次未运行新的 Lighthouse 或取得 Search Console 数据 |
 
 标题和摘要的字符数是排查线索，不是 Google 的硬限制。Google 会依据设备宽度截断标题；先保证主题清楚和各页内容独立。[Google 标题说明](https://developers.google.com/search/docs/appearance/title-link)
